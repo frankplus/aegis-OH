@@ -1,0 +1,897 @@
+{
+  "name": "Aegis",
+  "bundle": "com.oniro.factory.aegis",
+  "summary": "A two-factor authenticator: the accounts and their one-time codes, kept in an encrypted Aegis vault. This first slice covers the intro wizard, the password lock, the entry list with its codes, and adding, editing and acting on accounts by hand.",
+  "screens": [
+    {
+      "name": "Intro",
+      "title": "Aegis",
+      "purpose": "The first launch: a short wizard that explains the app, lets an Aegis vault be imported, chooses how the vault is protected and sets a password, and finishes into the entry list.",
+      "home": true,
+      "mustShow": [
+        "id=intro_next",
+        "id=intro_welcome"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.IntroActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/IntroActivity.java",
+          "app/src/main/java/com/beemdevelopment/aegis/ui/slides/SecurityPickerSlide.java",
+          "app/src/main/java/com/beemdevelopment/aegis/ui/slides/SecuritySetupSlide.java",
+          "app/src/main/res/layout/activity_intro.xml"
+        ],
+        "states": [
+          "s01",
+          "s03",
+          "s04",
+          "s05"
+        ]
+      }
+    },
+    {
+      "name": "Unlock",
+      "title": "Aegis",
+      "purpose": "Unlock a vault that has a password: type it (later, biometrics too) to reach the entry list.",
+      "mustShow": [
+        "id=unlock_password",
+        "id=unlock_submit"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.AuthActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/AuthActivity.java",
+          "app/src/main/res/layout/activity_auth.xml"
+        ]
+      }
+    },
+    {
+      "name": "EntryList",
+      "title": "Aegis",
+      "purpose": "The accounts and their one-time codes, newest changes first: tap a row to copy its code, long-press to select rows and act on them; a button adds an account; the menu searches, sorts, locks and opens the settings.",
+      "mustShow": [
+        "id=add_entry",
+        "id=empty_state"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.MainActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/MainActivity.java",
+          "app/src/main/java/com/beemdevelopment/aegis/ui/views/EntryListView.java",
+          "app/src/main/res/layout/card_entry.xml",
+          "app/src/main/res/menu/menu_main.xml",
+          "app/src/main/res/menu/menu_action_mode.xml"
+        ],
+        "states": [
+          "s06",
+          "s07",
+          "s08",
+          "s09",
+          "s10",
+          "s11",
+          "s12",
+          "s13",
+          "s14",
+          "s15",
+          "s16",
+          "s18"
+        ]
+      }
+    },
+    {
+      "name": "EntryEditor",
+      "title": "Add entry",
+      "purpose": "One account: its issuer, name, secret, note and (under Advanced) its type, algorithm, digits and period or counter. Save keeps it; Delete removes it.",
+      "mustShow": [
+        "id=entry_name",
+        "id=entry_issuer",
+        "id=entry_secret",
+        "id=save_entry"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.EditEntryActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/EditEntryActivity.java",
+          "app/src/main/res/layout/activity_edit_entry.xml",
+          "app/src/main/res/menu/menu_edit.xml"
+        ],
+        "states": [
+          "s21"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "Intro",
+      "to": "EntryList",
+      "trigger": "id=intro_next",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "click",
+          "selector": "id=security_password"
+        },
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password",
+          "text": "test"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password_confirm",
+          "text": "test"
+        }
+      ]
+    },
+    {
+      "from": "EntryList",
+      "to": "Unlock",
+      "trigger": "id=lock_action",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=menu_button"
+        }
+      ]
+    },
+    {
+      "from": "Unlock",
+      "to": "EntryList",
+      "trigger": "id=unlock_submit",
+      "setup": [
+        {
+          "action": "inputText",
+          "selector": "id=unlock_password",
+          "text": "test"
+        }
+      ]
+    },
+    {
+      "from": "EntryList",
+      "to": "EntryEditor",
+      "trigger": "id=add_manual",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=add_entry"
+        }
+      ]
+    }
+  ],
+  "entities": [],
+  "fPoints": [
+    {
+      "id": "F1",
+      "screen": "Unlock",
+      "description": "The vault unlocks with its password and the entry list appears.",
+      "steps": [
+        {
+          "action": "inputText",
+          "selector": "id=unlock_password",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=unlock_submit",
+          "expect": "id=entry_list"
+        }
+      ],
+      "given": "seed",
+      "trajectory": "s21",
+      "feature": "unlock-the-vault-with-a-password-and-lock-it-again",
+      "parts": [
+        "setting:pref_password"
+      ]
+    },
+    {
+      "id": "F2",
+      "screen": "EntryList",
+      "description": "The list shows every account with a one-time code and its issuer and name.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_code_0"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_row_6"
+        },
+        {
+          "action": "wait",
+          "selector": "text*=Boeing"
+        },
+        {
+          "action": "wait",
+          "selector": "text*=Deno"
+        }
+      ],
+      "given": "seed",
+      "trajectory": "s06",
+      "feature": "the-entry-list-and-one-time-codes"
+    },
+    {
+      "id": "F3",
+      "screen": "EntryList",
+      "description": "Tapping an account copies its code and a message says so.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=entry_row_0",
+          "expect": "text*=Copied"
+        }
+      ],
+      "given": "seed",
+      "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
+      "parts": [
+        "menu:menu_action_mode/action_copy"
+      ]
+    },
+    {
+      "id": "F4",
+      "screen": "EntryList",
+      "description": "A new account added by hand appears in the list with its issuer.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_entry"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_manual"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_issuer",
+          "text": "Example"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_name",
+          "text": "alice"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_secret",
+          "text": "JBSWY3DPEHPK3PXP"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_entry",
+          "expect": "text*=Example"
+        }
+      ],
+      "given": "seed",
+      "trajectory": "s21",
+      "feature": "add-or-edit-an-entry-by-hand",
+      "parts": [
+        "menu:menu_edit/action_save"
+      ]
+    },
+    {
+      "id": "F5",
+      "screen": "EntryList",
+      "description": "An account's issuer and name can be edited and the change shows in the list.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_name",
+          "text": "Renamed",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_entry",
+          "expect": "text*=Renamed"
+        }
+      ],
+      "given": "seed",
+      "trajectory": "s21",
+      "feature": "add-or-edit-an-entry-by-hand"
+    },
+    {
+      "id": "F6",
+      "screen": "EntryList",
+      "description": "Selecting an account and deleting it removes it from the list after a confirmation.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_delete"
+        },
+        {
+          "action": "click",
+          "selector": "text=Delete"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_row_0",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
+      "parts": [
+        "menu:menu_action_mode/action_delete"
+      ]
+    },
+    {
+      "id": "F7",
+      "screen": "EntryList",
+      "description": "Select-all marks every account in the list.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_select_all"
+        },
+        {
+          "action": "wait",
+          "selector": "id=selection_count"
+        }
+      ],
+      "given": "seed",
+      "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
+      "parts": [
+        "menu:menu_action_mode/action_select_all"
+      ]
+    },
+    {
+      "id": "F8",
+      "screen": "EntryList",
+      "description": "An account can be marked a favourite.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_favorite"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_fav_0"
+        }
+      ],
+      "given": "seed",
+      "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
+      "parts": [
+        "menu:menu_action_mode/action_toggle_favorite"
+      ]
+    },
+    {
+      "id": "F9",
+      "screen": "Intro",
+      "description": "The intro wizard sets a password and lands on an empty entry list.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "click",
+          "selector": "id=security_password"
+        },
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password",
+          "text": "test"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password_confirm",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=intro_next",
+          "expect": "id=empty_state"
+        }
+      ],
+      "feature": "first-run-setup-the-intro-wizard"
+    },
+    {
+      "id": "F10",
+      "screen": "EntryList",
+      "description": "The list survives a restart: an added account is still there after the app is closed and opened again.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_entry"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_manual"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_issuer",
+          "text": "Persist"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_name",
+          "text": "bob"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_secret",
+          "text": "JBSWY3DPEHPK3PXP"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_entry",
+          "expect": "text*=Persist"
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=unlock_password",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=unlock_submit"
+        },
+        {
+          "action": "wait",
+          "selector": "text*=Persist"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-entry-list-and-one-time-codes"
+    },
+    {
+      "id": "F11",
+      "screen": "EntryList",
+      "description": "Locking the vault from the list returns to the unlock screen.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=menu_button"
+        },
+        {
+          "action": "click",
+          "selector": "id=lock_action",
+          "expect": "id=unlock_password"
+        }
+      ],
+      "given": "seed",
+      "trajectory": "s11",
+      "feature": "unlock-the-vault-with-a-password-and-lock-it-again",
+      "parts": [
+        "menu:menu_main/action_lock"
+      ]
+    }
+  ],
+  "seed": {
+    "description": "the test vault: password `test`, and the 7 accounts of the original's aegis_plain.json (three TOTP, three HOTP, one Steam)",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "id=intro_next"
+      },
+      {
+        "action": "click",
+        "selector": "id=security_password"
+      },
+      {
+        "action": "click",
+        "selector": "id=intro_next"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=intro_password",
+        "text": "test"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=intro_password_confirm",
+        "text": "test"
+      },
+      {
+        "action": "click",
+        "selector": "id=intro_next"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "Deno"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "Mason"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "4SJHB4GSD43FZBAI7C2HLRJGPQ"
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "wait",
+        "selector": "id=entry_row_0"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "SPDX"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "James"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "5OM4WOOGPLQEF6UGN3CPEOOLWU"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_algo"
+      },
+      {
+        "action": "click",
+        "selector": "id=algo_sha256"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_digits",
+        "text": "7",
+        "clear": true
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_period",
+        "text": "20",
+        "clear": true
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "Airbnb"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "Elijah"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "7ELGJSGXNCCTV3O6LKJWYFV2RA"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_algo"
+      },
+      {
+        "action": "click",
+        "selector": "id=algo_sha512"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_digits",
+        "text": "8",
+        "clear": true
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_period",
+        "text": "50",
+        "clear": true
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "Issuu"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "James"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "YOOMIXWS5GN6RTBPUFFWKTW5M4"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_type"
+      },
+      {
+        "action": "click",
+        "selector": "id=type_hotp"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_counter",
+        "text": "1",
+        "clear": true
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "Air Canada"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "Benjamin"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "KUVJJOM753IHTNDSZVCNKL7GII"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_type"
+      },
+      {
+        "action": "click",
+        "selector": "id=type_hotp"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_algo"
+      },
+      {
+        "action": "click",
+        "selector": "id=algo_sha256"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_digits",
+        "text": "7",
+        "clear": true
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_counter",
+        "text": "50",
+        "clear": true
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "WWE"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "Mason"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "5VAML3X35THCEBVRLV24CGBKOY"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_type"
+      },
+      {
+        "action": "click",
+        "selector": "id=type_hotp"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_algo"
+      },
+      {
+        "action": "click",
+        "selector": "id=algo_sha512"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_digits",
+        "text": "8",
+        "clear": true
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_counter",
+        "text": "10300",
+        "clear": true
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "Boeing"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "Sophia"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "JRZCL47CMXVOQMNPZR2F7J4RGI"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_type"
+      },
+      {
+        "action": "click",
+        "selector": "id=type_steam"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_digits",
+        "text": "5",
+        "clear": true
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "wait",
+        "selector": "id=entry_row_6",
+        "shows": "s06"
+      }
+    ],
+    "opens": "Unlock"
+  },
+  "design": {
+    "look": {
+      "type": {
+        "display": 24,
+        "title": 20,
+        "subtitle": 18,
+        "body": 16,
+        "secondary": 14,
+        "caption": 13
+      },
+      "space": {
+        "l": 16
+      },
+      "radius": {
+        "m": 4
+      },
+      "size": {
+        "icon": 24
+      }
+    }
+  }
+}

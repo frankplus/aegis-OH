@@ -1,0 +1,194 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "ViewPager",
+    "id": "pager",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.8917
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "main",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.6675
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Security",
+    "b": [
+     0.0778,
+     0.1213,
+     0.9222,
+     0.1567
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Aegis is a security-focused 2FA app. Tokens are stored in a vault, that can optionally be encrypted with a password of your choosing. If an attacker obtains your encrypted vault file, they will not be able to access the contents without knowing the password.\n\nWe've preselected the option that we think would fit best for your device.",
+    "b": [
+     0.0778,
+     0.1829,
+     0.9222,
+     0.3296
+    ],
+    "leaf": true
+   },
+   {
+    "type": "RadioGroup",
+    "id": "rg_authenticationMethod",
+    "b": [
+     0.0778,
+     0.3558,
+     0.9222,
+     0.6325
+    ]
+   },
+   {
+    "type": "RadioButton",
+    "id": "rb_none",
+    "text": "None",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.0778,
+     0.3558,
+     0.25,
+     0.4083
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "No password is needed to unlock the vault and it will not be encrypted. This option is not recommended.",
+    "b": [
+     0.1556,
+     0.4029,
+     0.9222,
+     0.46
+    ],
+    "leaf": true
+   },
+   {
+    "type": "RadioButton",
+    "id": "rb_password",
+    "text": "Password",
+    "click": true,
+    "checked": true,
+    "b": [
+     0.0778,
+     0.46,
+     0.9222,
+     0.5125
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "A password is needed to unlock the vault.",
+    "b": [
+     0.1556,
+     0.5071,
+     0.9222,
+     0.5283
+    ],
+    "leaf": true
+   },
+   {
+    "type": "RadioButton",
+    "id": "rb_biometrics",
+    "text": "Biometrics",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.0778,
+     0.5283,
+     0.9222,
+     0.5808
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "text_rb_biometrics",
+    "text": "In addition to a password, biometrics registered on this device, like a fingerprint or your face, can be used to unlock the vault.",
+    "b": [
+     0.1556,
+     0.5754,
+     0.9222,
+     0.6325
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Button",
+    "id": "btnPrevious",
+    "click": true,
+    "b": [
+     0.0491,
+     0.8917,
+     0.2074,
+     0.9629
+    ]
+   },
+   {
+    "type": "View",
+    "id": "slideIndicator",
+    "b": [
+     0.2074,
+     0.8917,
+     0.7926,
+     0.9629
+    ]
+   },
+   {
+    "type": "Button",
+    "id": "btnNext",
+    "click": true,
+    "b": [
+     0.7926,
+     0.8917,
+     0.9509,
+     0.9629
+    ]
+   }
+  ]
+ }
+}

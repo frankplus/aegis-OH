@@ -1,0 +1,1412 @@
+{
+  "version": 1,
+  "app": "Aegis",
+  "original": {
+    "repo": "/home/francesco/Desktop/oniro/factory-apps/aegis/src/aegis",
+    "commit": "d6f4e5925a97e4e91593f1542085eae03432a759",
+    "package": "${packageName}"
+  },
+  "seeds": [
+    {
+      "ref": "activity:TransferEntriesActivity",
+      "kind": "activity",
+      "label": "TransferEntriesActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/TransferEntriesActivity.java"
+    },
+    {
+      "ref": "activity:AboutActivity",
+      "kind": "activity",
+      "label": "AboutActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/AboutActivity.java"
+    },
+    {
+      "ref": "activity:ImportEntriesActivity",
+      "kind": "activity",
+      "label": "ImportEntriesActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/ImportEntriesActivity.java"
+    },
+    {
+      "ref": "activity:MainActivity",
+      "kind": "activity",
+      "label": "MainActivity (the launcher), handles VIEW, SEND, SEND_MULTIPLE",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/MainActivity.java"
+    },
+    {
+      "ref": "activity:ScannerActivity",
+      "kind": "activity",
+      "label": "ScannerActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/ScannerActivity.java"
+    },
+    {
+      "ref": "activity:EditEntryActivity",
+      "kind": "activity",
+      "label": "EditEntryActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/EditEntryActivity.java"
+    },
+    {
+      "ref": "activity:IntroActivity",
+      "kind": "activity",
+      "label": "IntroActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/IntroActivity.java"
+    },
+    {
+      "ref": "activity:AuthActivity",
+      "kind": "activity",
+      "label": "AuthActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/AuthActivity.java"
+    },
+    {
+      "ref": "activity:PreferencesActivity",
+      "kind": "activity",
+      "label": "PreferencesActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/PreferencesActivity.java"
+    },
+    {
+      "ref": "activity:GroupManagerActivity",
+      "kind": "activity",
+      "label": "GroupManagerActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/GroupManagerActivity.java"
+    },
+    {
+      "ref": "activity:AssignIconsActivity",
+      "kind": "activity",
+      "label": "AssignIconsActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/AssignIconsActivity.java"
+    },
+    {
+      "ref": "activity:LicensesActivity",
+      "kind": "activity",
+      "label": "LicensesActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/LicensesActivity.java"
+    },
+    {
+      "ref": "activity:PanicResponderActivity",
+      "kind": "activity",
+      "label": "PanicResponderActivity, handles TRIGGER",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/PanicResponderActivity.java"
+    },
+    {
+      "ref": "activity:ExitActivity",
+      "kind": "activity",
+      "label": "ExitActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/ExitActivity.java"
+    },
+    {
+      "ref": "fragment:IntroActivity",
+      "kind": "fragment",
+      "label": "IntroActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/IntroActivity.java"
+    },
+    {
+      "ref": "fragment:MainActivity",
+      "kind": "fragment",
+      "label": "MainActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/MainActivity.java"
+    },
+    {
+      "ref": "fragment:PreferencesActivity",
+      "kind": "fragment",
+      "label": "PreferencesActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/PreferencesActivity.java"
+    },
+    {
+      "ref": "fragment:SimpleWebViewDialog",
+      "kind": "fragment",
+      "label": "SimpleWebViewDialog",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/dialogs/SimpleWebViewDialog.java"
+    },
+    {
+      "ref": "fragment:AppearancePreferencesFragment",
+      "kind": "fragment",
+      "label": "AppearancePreferencesFragment",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/AppearancePreferencesFragment.java"
+    },
+    {
+      "ref": "fragment:AuditLogPreferencesFragment",
+      "kind": "fragment",
+      "label": "AuditLogPreferencesFragment",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/AuditLogPreferencesFragment.java"
+    },
+    {
+      "ref": "fragment:BackupsPreferencesFragment",
+      "kind": "fragment",
+      "label": "BackupsPreferencesFragment",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/BackupsPreferencesFragment.java"
+    },
+    {
+      "ref": "fragment:BehaviorPreferencesFragment",
+      "kind": "fragment",
+      "label": "BehaviorPreferencesFragment",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/BehaviorPreferencesFragment.java"
+    },
+    {
+      "ref": "fragment:IconPacksManagerFragment",
+      "kind": "fragment",
+      "label": "IconPacksManagerFragment",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/IconPacksManagerFragment.java"
+    },
+    {
+      "ref": "fragment:ImportExportPreferencesFragment",
+      "kind": "fragment",
+      "label": "ImportExportPreferencesFragment",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/ImportExportPreferencesFragment.java"
+    },
+    {
+      "ref": "fragment:MainPreferencesFragment",
+      "kind": "fragment",
+      "label": "MainPreferencesFragment",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/MainPreferencesFragment.java"
+    },
+    {
+      "ref": "fragment:SecurityPreferencesFragment",
+      "kind": "fragment",
+      "label": "SecurityPreferencesFragment",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/SecurityPreferencesFragment.java"
+    },
+    {
+      "ref": "fragment:IntroActivityInterface",
+      "kind": "fragment",
+      "label": "IntroActivityInterface",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/intro/IntroActivityInterface.java"
+    },
+    {
+      "ref": "fragment:IntroBaseActivity",
+      "kind": "fragment",
+      "label": "IntroBaseActivity",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/intro/IntroBaseActivity.java"
+    },
+    {
+      "ref": "fragment:SlideFragment",
+      "kind": "fragment",
+      "label": "SlideFragment",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/intro/SlideFragment.java"
+    },
+    {
+      "ref": "fragment:DoneSlide",
+      "kind": "fragment",
+      "label": "DoneSlide",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/slides/DoneSlide.java"
+    },
+    {
+      "ref": "fragment:SecurityPickerSlide",
+      "kind": "fragment",
+      "label": "SecurityPickerSlide",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/slides/SecurityPickerSlide.java"
+    },
+    {
+      "ref": "fragment:SecuritySetupSlide",
+      "kind": "fragment",
+      "label": "SecuritySetupSlide",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/slides/SecuritySetupSlide.java"
+    },
+    {
+      "ref": "fragment:WelcomeSlide",
+      "kind": "fragment",
+      "label": "WelcomeSlide",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/slides/WelcomeSlide.java"
+    },
+    {
+      "ref": "fragment:EntryListView",
+      "kind": "fragment",
+      "label": "EntryListView",
+      "file": "app/src/main/java/com/beemdevelopment/aegis/ui/views/EntryListView.java"
+    },
+    {
+      "ref": "menu:menu_action_mode/action_toggle_favorite",
+      "kind": "menu",
+      "label": "Favorite (menu menu_action_mode)",
+      "file": "res/menu/menu_action_mode.xml"
+    },
+    {
+      "ref": "menu:menu_action_mode/action_copy",
+      "kind": "menu",
+      "label": "Copy (menu menu_action_mode)",
+      "file": "res/menu/menu_action_mode.xml"
+    },
+    {
+      "ref": "menu:menu_action_mode/action_edit",
+      "kind": "menu",
+      "label": "Edit (menu menu_action_mode)",
+      "file": "res/menu/menu_action_mode.xml"
+    },
+    {
+      "ref": "menu:menu_action_mode/action_select_all",
+      "kind": "menu",
+      "label": "Select all (menu menu_action_mode)",
+      "file": "res/menu/menu_action_mode.xml"
+    },
+    {
+      "ref": "menu:menu_action_mode/action_assign_icons",
+      "kind": "menu",
+      "label": "Assign icons (menu menu_action_mode)",
+      "file": "res/menu/menu_action_mode.xml"
+    },
+    {
+      "ref": "menu:menu_action_mode/action_assign_groups",
+      "kind": "menu",
+      "label": "Assign to group (menu menu_action_mode)",
+      "file": "res/menu/menu_action_mode.xml"
+    },
+    {
+      "ref": "menu:menu_action_mode/action_share_qr",
+      "kind": "menu",
+      "label": "Transfer (menu menu_action_mode)",
+      "file": "res/menu/menu_action_mode.xml"
+    },
+    {
+      "ref": "menu:menu_action_mode/action_delete",
+      "kind": "menu",
+      "label": "Delete (menu menu_action_mode)",
+      "file": "res/menu/menu_action_mode.xml"
+    },
+    {
+      "ref": "menu:menu_assign_icons/action_save",
+      "kind": "menu",
+      "label": "Save (menu menu_assign_icons)",
+      "file": "res/menu/menu_assign_icons.xml"
+    },
+    {
+      "ref": "menu:menu_edit/action_save",
+      "kind": "menu",
+      "label": "Save (menu menu_edit)",
+      "file": "res/menu/menu_edit.xml"
+    },
+    {
+      "ref": "menu:menu_edit/action_edit_icon",
+      "kind": "menu",
+      "label": "Edit icon (menu menu_edit)",
+      "file": "res/menu/menu_edit.xml"
+    },
+    {
+      "ref": "menu:menu_edit/action_reset_usage_count",
+      "kind": "menu",
+      "label": "Reset usage count (menu menu_edit)",
+      "file": "res/menu/menu_edit.xml"
+    },
+    {
+      "ref": "menu:menu_edit/action_default_icon",
+      "kind": "menu",
+      "label": "Restore default icon (menu menu_edit)",
+      "file": "res/menu/menu_edit.xml"
+    },
+    {
+      "ref": "menu:menu_edit/action_delete",
+      "kind": "menu",
+      "label": "Delete (menu menu_edit)",
+      "file": "res/menu/menu_edit.xml"
+    },
+    {
+      "ref": "menu:menu_groups/action_delete_unused_groups",
+      "kind": "menu",
+      "label": "Delete unused groups (menu menu_groups)",
+      "file": "res/menu/menu_groups.xml"
+    },
+    {
+      "ref": "menu:menu_groups/action_save",
+      "kind": "menu",
+      "label": "Save (menu menu_groups)",
+      "file": "res/menu/menu_groups.xml"
+    },
+    {
+      "ref": "menu:menu_import_entries/toggle_checkboxes",
+      "kind": "menu",
+      "label": "Toggle checkboxes (menu menu_import_entries)",
+      "file": "res/menu/menu_import_entries.xml"
+    },
+    {
+      "ref": "menu:menu_import_entries/toggle_wipe_vault",
+      "kind": "menu",
+      "label": "Wipe vault contents (menu menu_import_entries)",
+      "file": "res/menu/menu_import_entries.xml"
+    },
+    {
+      "ref": "menu:menu_main/mi_search",
+      "kind": "menu",
+      "label": "Search (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_main/action_lock",
+      "kind": "menu",
+      "label": "Lock (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_main/action_sort",
+      "kind": "menu",
+      "label": "Sort (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_main/menu_sort_custom",
+      "kind": "menu",
+      "label": "Custom (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_main/menu_sort_alphabetically_name",
+      "kind": "menu",
+      "label": "Account (A to Z) (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_main/menu_sort_alphabetically_name_reverse",
+      "kind": "menu",
+      "label": "Account (Z to A) (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_main/menu_sort_alphabetically",
+      "kind": "menu",
+      "label": "Issuer (A to Z) (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_main/menu_sort_alphabetically_reverse",
+      "kind": "menu",
+      "label": "Issuer (Z to A) (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_main/menu_sort_usage_count",
+      "kind": "menu",
+      "label": "Usage count (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_main/menu_sort_last_used",
+      "kind": "menu",
+      "label": "Last used (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_main/action_settings",
+      "kind": "menu",
+      "label": "Settings (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_main/action_about",
+      "kind": "menu",
+      "label": "About (menu menu_main)",
+      "file": "res/menu/menu_main.xml"
+    },
+    {
+      "ref": "menu:menu_scanner/action_camera",
+      "kind": "menu",
+      "label": "Switch camera (menu menu_scanner)",
+      "file": "res/menu/menu_scanner.xml"
+    },
+    {
+      "ref": "setting:Appearance",
+      "kind": "setting",
+      "label": "Appearance (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:Behavior",
+      "kind": "setting",
+      "label": "Behavior (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:Icon packs",
+      "kind": "setting",
+      "label": "Icon packs (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:Security",
+      "kind": "setting",
+      "label": "Security (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:Backups",
+      "kind": "setting",
+      "label": "Backups (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:Import & Export",
+      "kind": "setting",
+      "label": "Import & Export (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:Audit log",
+      "kind": "setting",
+      "label": "Audit log (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_dark_mode",
+      "kind": "setting",
+      "label": "Theme (setting)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_dynamic_colors",
+      "kind": "setting",
+      "label": "Dynamic colors (switch)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_lang",
+      "kind": "setting",
+      "label": "Language (setting)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_view_mode",
+      "kind": "setting",
+      "label": "View mode (setting)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_show_icons",
+      "kind": "setting",
+      "label": "Show icons (switch)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_show_next_code",
+      "kind": "setting",
+      "label": "Show next code (switch)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_expiration_state",
+      "kind": "setting",
+      "label": "Indicate when codes are about to expire (switch)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_code_group_size_string",
+      "kind": "setting",
+      "label": "Code digit grouping (setting)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_account_name_position",
+      "kind": "setting",
+      "label": "Show the account name (setting)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_shared_issuer_account_name",
+      "kind": "setting",
+      "label": "Only show account name when necessary (switch)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_groups",
+      "kind": "setting",
+      "label": "Edit groups (setting)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_reset_usage_count",
+      "kind": "setting",
+      "label": "Reset usage count (setting)",
+      "file": "res/xml/preferences_appearance.xml"
+    },
+    {
+      "ref": "setting:pref_backups_warning_password",
+      "kind": "setting",
+      "label": "pref_backups_warning_password (setting)",
+      "file": "res/xml/preferences_backups.xml"
+    },
+    {
+      "ref": "setting:pref_backups",
+      "kind": "setting",
+      "label": "Automatically back up the vault (switch)",
+      "file": "res/xml/preferences_backups.xml"
+    },
+    {
+      "ref": "setting:pref_backup_reminder",
+      "kind": "setting",
+      "label": "Backup reminder (switch)",
+      "file": "res/xml/preferences_backups.xml"
+    },
+    {
+      "ref": "setting:pref_versioning_strategy",
+      "kind": "setting",
+      "label": "Backup strategy (setting)",
+      "file": "res/xml/preferences_backups.xml"
+    },
+    {
+      "ref": "setting:pref_backups_location",
+      "kind": "setting",
+      "label": "Backup location (setting)",
+      "file": "res/xml/preferences_backups.xml"
+    },
+    {
+      "ref": "setting:pref_backups_trigger",
+      "kind": "setting",
+      "label": "Trigger backup (setting)",
+      "file": "res/xml/preferences_backups.xml"
+    },
+    {
+      "ref": "setting:pref_backups_versions",
+      "kind": "setting",
+      "label": "Number of versions to keep (setting)",
+      "file": "res/xml/preferences_backups.xml"
+    },
+    {
+      "ref": "setting:pref_status_backup_builtin",
+      "kind": "setting",
+      "label": "pref_status_backup_builtin (setting)",
+      "file": "res/xml/preferences_backups.xml"
+    },
+    {
+      "ref": "setting:pref_android_backups",
+      "kind": "setting",
+      "label": "Android cloud backups (switch)",
+      "file": "res/xml/preferences_backups.xml"
+    },
+    {
+      "ref": "setting:pref_status_backup_android",
+      "kind": "setting",
+      "label": "pref_status_backup_android (setting)",
+      "file": "res/xml/preferences_backups.xml"
+    },
+    {
+      "ref": "setting:pref_focus_search",
+      "kind": "setting",
+      "label": "Focus search on app start (switch)",
+      "file": "res/xml/preferences_behavior.xml"
+    },
+    {
+      "ref": "setting:pref_search_behavior",
+      "kind": "setting",
+      "label": "Search behavior (setting)",
+      "file": "res/xml/preferences_behavior.xml"
+    },
+    {
+      "ref": "setting:pref_minimize_on_copy",
+      "kind": "setting",
+      "label": "Minimize on copy (switch)",
+      "file": "res/xml/preferences_behavior.xml"
+    },
+    {
+      "ref": "setting:pref_copy_behavior",
+      "kind": "setting",
+      "label": "Copy tokens to the clipboard (setting)",
+      "file": "res/xml/preferences_behavior.xml"
+    },
+    {
+      "ref": "setting:pref_haptic_feedback",
+      "kind": "setting",
+      "label": "Haptic feedback (switch)",
+      "file": "res/xml/preferences_behavior.xml"
+    },
+    {
+      "ref": "setting:pref_groups_multiselect",
+      "kind": "setting",
+      "label": "Multiselect groups (switch)",
+      "file": "res/xml/preferences_behavior.xml"
+    },
+    {
+      "ref": "setting:pref_highlight_entry",
+      "kind": "setting",
+      "label": "Highlight tokens when tapped (switch)",
+      "file": "res/xml/preferences_behavior.xml"
+    },
+    {
+      "ref": "setting:pref_pause_entry",
+      "kind": "setting",
+      "label": "Freeze tokens when tapped (switch)",
+      "file": "res/xml/preferences_behavior.xml"
+    },
+    {
+      "ref": "setting:pref_import",
+      "kind": "setting",
+      "label": "Import from file (setting)",
+      "file": "res/xml/preferences_import_export.xml"
+    },
+    {
+      "ref": "setting:pref_import_app",
+      "kind": "setting",
+      "label": "Import from app (setting)",
+      "file": "res/xml/preferences_import_export.xml"
+    },
+    {
+      "ref": "setting:pref_export",
+      "kind": "setting",
+      "label": "Export (setting)",
+      "file": "res/xml/preferences_import_export.xml"
+    },
+    {
+      "ref": "setting:pref_google_auth_style_export",
+      "kind": "setting",
+      "label": "Export for Google Authenticator (setting)",
+      "file": "res/xml/preferences_import_export.xml"
+    },
+    {
+      "ref": "setting:pref_encryption",
+      "kind": "setting",
+      "label": "Encryption (switch)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "setting:pref_password",
+      "kind": "setting",
+      "label": "Change password (setting)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "setting:pref_biometrics",
+      "kind": "setting",
+      "label": "Biometric unlock (switch)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "setting:pref_password_reminder_freq",
+      "kind": "setting",
+      "label": "Password reminder (setting)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "setting:pref_backup_password",
+      "kind": "setting",
+      "label": "Separate password for backup & export (switch)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "setting:pref_backup_password_change",
+      "kind": "setting",
+      "label": "Change password for backup & export (setting)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "setting:pref_secure_screen",
+      "kind": "setting",
+      "label": "Screen security (switch)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "setting:pref_tap_to_reveal",
+      "kind": "setting",
+      "label": "Tap to reveal (switch)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "setting:pref_tap_to_reveal_time",
+      "kind": "setting",
+      "label": "Timeout for tap to reveal (setting)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "setting:pref_auto_lock",
+      "kind": "setting",
+      "label": "Auto lock (setting)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "setting:pref_pin_keyboard",
+      "kind": "setting",
+      "label": "Use PIN keyboard on lockscreen (switch)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "setting:pref_panic_trigger",
+      "kind": "setting",
+      "label": "Delete vault on panic trigger (switch)",
+      "file": "res/xml/preferences_security.xml"
+    },
+    {
+      "ref": "service:LaunchAppTileService",
+      "kind": "service",
+      "label": "LaunchAppTileService (a service: work without a screen)"
+    },
+    {
+      "ref": "service:LaunchScannerTileService",
+      "kind": "service",
+      "label": "LaunchScannerTileService (a service: work without a screen)"
+    },
+    {
+      "ref": "permission:camera",
+      "kind": "permission",
+      "label": "uses the camera (CAMERA)"
+    },
+    {
+      "ref": "permission:biometrics",
+      "kind": "permission",
+      "label": "asks for a fingerprint or a face (USE_BIOMETRIC)"
+    },
+    {
+      "ref": "permission:boot",
+      "kind": "permission",
+      "label": "starts when the device starts (RECEIVE_BOOT_COMPLETED)"
+    },
+    {
+      "ref": "capability:PreferenceFragment",
+      "kind": "capability",
+      "label": "PreferenceFragment: the platform has only a partial equivalent (a Settings page built from List rows with Toggle / Select / Slider). No preference XML renderer; hand-build the rows."
+    },
+    {
+      "ref": "capability:Quick settings tile",
+      "kind": "capability",
+      "label": "Quick settings tile: the platform has no equivalent. No third-party quick-settings tiles."
+    },
+    {
+      "ref": "capability:Share intent",
+      "kind": "capability",
+      "label": "Share intent: the platform has only a partial equivalent (@ohos.app.ability.Want / systemShare). Receiving ACTION_SEND maps to a Want skill; sharing out via systemShare on newer APIs."
+    },
+    {
+      "ref": "capability:Camera",
+      "kind": "capability",
+      "label": "Camera: the platform has only a partial equivalent (@ohos.multimedia.camera / cameraPicker). Prefer cameraPicker for a single capture."
+    },
+    {
+      "ref": "capability:Dynamic colours (Material You)",
+      "kind": "capability",
+      "label": "Dynamic colours (Material You): the platform has only a partial equivalent (system resource colours ($r('sys.color.…')), dark mode via ConfigurationConstant). No wallpaper-derived palette."
+    },
+    {
+      "ref": "doc:README.md#features/free-and-open-source",
+      "kind": "doc",
+      "label": "Free and open source (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/secure",
+      "kind": "doc",
+      "label": "Secure (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/compatible-with-google-authenticator",
+      "kind": "doc",
+      "label": "Compatible with Google Authenticator (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/supports-industry-standard-algorithms",
+      "kind": "doc",
+      "label": "Supports industry standard algorithms: (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/lots-of-ways-to-add-new-entries",
+      "kind": "doc",
+      "label": "Lots of ways to add new entries (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/organization",
+      "kind": "doc",
+      "label": "Organization (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/material-design-with-multiple-themes-light-dark",
+      "kind": "doc",
+      "label": "Material design with multiple themes: Light, Dark, AMOLED (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/export-plaintext-or-encrypted",
+      "kind": "doc",
+      "label": "Export (plaintext or encrypted) (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/automatic-backups-of-the-vault-to-a-location-of",
+      "kind": "doc",
+      "label": "Automatic backups of the vault to a location of your choosing (README.md, Features)",
+      "file": "README.md"
+    }
+  ],
+  "dismissed": [],
+  "rows": [
+    {
+      "id": "unlock-the-vault-with-a-password-and-lock-it-again",
+      "title": "Unlock the vault with a password (and lock it again)",
+      "refs": [
+        "activity:AuthActivity",
+        "setting:pref_password",
+        "setting:pref_password_reminder_freq",
+        "menu:menu_main/action_lock"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The app's gate: without it nothing else in the vault can be reached. Password unlock, the password reminder and the manual Lock action.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.638Z"
+      },
+      "slice": 1
+    },
+    {
+      "id": "first-run-setup-the-intro-wizard",
+      "title": "First-run setup: the intro wizard",
+      "refs": [
+        "activity:IntroActivity",
+        "fragment:IntroActivity",
+        "fragment:IntroActivityInterface",
+        "fragment:IntroBaseActivity",
+        "fragment:SlideFragment",
+        "fragment:DoneSlide",
+        "fragment:SecurityPickerSlide",
+        "fragment:SecuritySetupSlide",
+        "fragment:WelcomeSlide"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The first launch walks through Welcome, import, security picker and password setup: the vault is created here.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.639Z"
+      },
+      "slice": 1
+    },
+    {
+      "id": "the-entry-list-and-one-time-codes",
+      "title": "The entry list and one-time codes",
+      "refs": [
+        "activity:MainActivity",
+        "fragment:MainActivity",
+        "fragment:EntryListView",
+        "doc:README.md#features/supports-industry-standard-algorithms"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The app's main purpose: the list of accounts, the live code of each, its progress and tap-to-copy. Covers the standard algorithms the codes use (TOTP, HOTP, Steam).",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.639Z"
+      },
+      "slice": 1
+    },
+    {
+      "id": "add-or-edit-an-entry-by-hand",
+      "title": "Add or edit an entry by hand",
+      "refs": [
+        "activity:EditEntryActivity",
+        "menu:menu_edit/action_save",
+        "menu:menu_edit/action_reset_usage_count",
+        "menu:menu_edit/action_delete",
+        "menu:menu_action_mode/action_edit"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The entry form: issuer, account name, secret, type and algorithms, digits, period and counter, save, and delete from the form.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.639Z"
+      },
+      "slice": 1
+    },
+    {
+      "id": "entry-actions-on-the-list-copy-favourite-select-all-delete",
+      "title": "Entry actions on the list: copy, favourite, select all, delete",
+      "refs": [
+        "menu:menu_action_mode/action_copy",
+        "menu:menu_action_mode/action_toggle_favorite",
+        "menu:menu_action_mode/action_select_all",
+        "menu:menu_action_mode/action_delete"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The selection/action mode of the list: copying a code, marking a favourite, selecting all and deleting the selection.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.639Z"
+      },
+      "slice": 1
+    },
+    {
+      "id": "the-settings-screen-and-its-categories",
+      "title": "The settings screen and its categories",
+      "refs": [
+        "activity:PreferencesActivity",
+        "fragment:PreferencesActivity",
+        "fragment:MainPreferencesFragment",
+        "menu:menu_main/action_settings",
+        "capability:PreferenceFragment"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The preferences host and its navigation to the category screens; the categories' own settings are their own rows.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "export-the-vault-plain-or-encrypted-aegis-or-google-authenti",
+      "title": "Export the vault (plain or encrypted, Aegis or Google Authenticator format)",
+      "refs": [
+        "setting:pref_export",
+        "setting:pref_google_auth_style_export",
+        "doc:README.md#features/export-plaintext-or-encrypted",
+        "doc:README.md#features/compatible-with-google-authenticator"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The vault file is the contract with the original: export writes the same JSON, plain or wrapped in AES-256-GCM with an scrypt key, and can write the Google Authenticator otpauth list.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "import-an-aegis-vault-plain-or-encrypted",
+      "title": "Import an Aegis vault (plain or encrypted)",
+      "refs": [
+        "setting:pref_import"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Reads a vault exported by the original, plain or encrypted (scrypt + AES-256-GCM), through the same slot format.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "the-import-export-settings-screen",
+      "title": "The Import & Export settings screen",
+      "refs": [
+        "setting:Import & Export",
+        "fragment:ImportExportPreferencesFragment"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The screen that hosts the import and export actions of the vault.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "import-entries-from-a-file-or-a-scan",
+      "title": "Import entries from a file or a scan",
+      "refs": [
+        "activity:ImportEntriesActivity",
+        "menu:menu_import_entries/toggle_checkboxes",
+        "menu:menu_import_entries/toggle_wipe_vault"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The import screen: pick entries from a decoded source, toggle selection and optionally wipe the vault first.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "automatic-backups-of-the-vault",
+      "title": "Automatic backups of the vault",
+      "refs": [
+        "setting:Backups",
+        "setting:pref_backups_warning_password",
+        "setting:pref_backups",
+        "setting:pref_backup_reminder",
+        "setting:pref_versioning_strategy",
+        "setting:pref_backups_location",
+        "setting:pref_backups_trigger",
+        "setting:pref_backups_versions",
+        "setting:pref_status_backup_builtin",
+        "setting:pref_android_backups",
+        "setting:pref_status_backup_android",
+        "fragment:BackupsPreferencesFragment",
+        "permission:boot",
+        "doc:README.md#features/automatic-backups-of-the-vault-to-a-location-of"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Backups to a chosen location on a schedule, with versioning and a separate backup password, and the settings that drive them.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "add-an-entry-by-scanning-a-qr-code-camera-or-from-an-image",
+      "title": "Add an entry by scanning a QR code (camera or from an image)",
+      "refs": [
+        "activity:ScannerActivity",
+        "menu:menu_scanner/action_camera",
+        "permission:camera",
+        "capability:Camera",
+        "doc:README.md#features/lots-of-ways-to-add-new-entries"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The scanner reads an otpauth QR from the camera or from a picked image and turns it into an entry.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "transfer-entries-between-devices-by-qr-code",
+      "title": "Transfer entries between devices by QR code",
+      "refs": [
+        "activity:TransferEntriesActivity",
+        "menu:menu_action_mode/action_share_qr"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The transfer screen shows the selected entries as a QR to be scanned by another Aegis.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "groups",
+      "title": "Groups",
+      "refs": [
+        "activity:GroupManagerActivity",
+        "menu:menu_groups/action_save",
+        "menu:menu_groups/action_delete_unused_groups",
+        "menu:menu_action_mode/action_assign_groups",
+        "doc:README.md#features/organization"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Creating, renaming, deleting and deleting unused groups, and assigning entries to a group.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "icons",
+      "title": "Icons",
+      "refs": [
+        "activity:AssignIconsActivity",
+        "menu:menu_assign_icons/action_save",
+        "menu:menu_edit/action_edit_icon",
+        "menu:menu_edit/action_default_icon",
+        "menu:menu_action_mode/action_assign_icons"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The icon chooser: picking or searching an icon pack, assigning icons to the selection, and restoring the default icon.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "sort-the-entry-list",
+      "title": "Sort the entry list",
+      "refs": [
+        "menu:menu_main/action_sort",
+        "menu:menu_main/menu_sort_custom",
+        "menu:menu_main/menu_sort_alphabetically_name",
+        "menu:menu_main/menu_sort_alphabetically_name_reverse",
+        "menu:menu_main/menu_sort_alphabetically",
+        "menu:menu_main/menu_sort_alphabetically_reverse",
+        "menu:menu_main/menu_sort_usage_count",
+        "menu:menu_main/menu_sort_last_used"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The sort menu: custom, by account or issuer ascending/descending, and by usage count or last used.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "search-entries",
+      "title": "Search entries",
+      "refs": [
+        "menu:menu_main/mi_search"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The search field on the list that filters entries by issuer and account name.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "unlock-with-biometrics",
+      "title": "Unlock with biometrics",
+      "refs": [
+        "setting:pref_biometrics",
+        "permission:biometrics"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Unlocking the vault with the device's biometrics, shown on the phone only; the setting and the permission it needs.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.640Z"
+      },
+      "slice": 4
+    },
+    {
+      "id": "auto-lock-the-vault",
+      "title": "Auto-lock the vault",
+      "refs": [
+        "setting:pref_auto_lock"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Locking the vault after a set time away from the app (or immediately on leaving).",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.641Z"
+      },
+      "slice": 4
+    },
+    {
+      "id": "the-security-settings-screen",
+      "title": "The Security settings screen",
+      "refs": [
+        "setting:Security",
+        "setting:pref_encryption",
+        "setting:pref_secure_screen",
+        "setting:pref_tap_to_reveal",
+        "setting:pref_tap_to_reveal_time",
+        "setting:pref_pin_keyboard",
+        "setting:pref_backup_password",
+        "setting:pref_backup_password_change",
+        "fragment:SecurityPreferencesFragment",
+        "doc:README.md#features/secure"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Vault encryption, screen security (FLAG_SECURE), tap-to-reveal and its time, the PIN keyboard, and the backup password, on one screen.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.641Z"
+      },
+      "slice": 4
+    },
+    {
+      "id": "the-appearance-settings-screen",
+      "title": "The Appearance settings screen",
+      "refs": [
+        "setting:Appearance",
+        "setting:pref_dark_mode",
+        "setting:pref_dynamic_colors",
+        "setting:pref_lang",
+        "setting:pref_view_mode",
+        "setting:pref_show_icons",
+        "setting:pref_show_next_code",
+        "setting:pref_expiration_state",
+        "setting:pref_code_group_size_string",
+        "setting:pref_account_name_position",
+        "setting:pref_shared_issuer_account_name",
+        "setting:pref_groups",
+        "setting:pref_reset_usage_count",
+        "fragment:AppearancePreferencesFragment",
+        "capability:Dynamic colours (Material You)",
+        "doc:README.md#features/material-design-with-multiple-themes-light-dark"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Theme (light/dark/auto and dynamic colour where the platform has it), language, view mode, icons, next code, expiration state, code grouping, account name position and grouping.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.641Z"
+      },
+      "slice": 4
+    },
+    {
+      "id": "the-behaviour-settings-screen",
+      "title": "The Behaviour settings screen",
+      "refs": [
+        "setting:Behavior",
+        "setting:pref_focus_search",
+        "setting:pref_search_behavior",
+        "setting:pref_minimize_on_copy",
+        "setting:pref_copy_behavior",
+        "setting:pref_haptic_feedback",
+        "setting:pref_groups_multiselect",
+        "setting:pref_highlight_entry",
+        "setting:pref_pause_entry",
+        "fragment:BehaviorPreferencesFragment"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Search focus and behaviour, copy behaviour, hiding on copy, haptic feedback, group multi-select, entry highlighting and pausing.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.641Z"
+      },
+      "slice": 4
+    },
+    {
+      "id": "the-icon-packs-settings-screen",
+      "title": "The Icon packs settings screen",
+      "refs": [
+        "setting:Icon packs",
+        "fragment:IconPacksManagerFragment"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Choosing from and managing the available icon packs.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.641Z"
+      },
+      "slice": 4
+    },
+    {
+      "id": "the-audit-log-settings-screen",
+      "title": "The Audit log settings screen",
+      "refs": [
+        "setting:Audit log",
+        "fragment:AuditLogPreferencesFragment"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The audit log of vault events, shown on its own preferences screen.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.641Z"
+      },
+      "slice": 4
+    },
+    {
+      "id": "about-and-licences",
+      "title": "About and licences",
+      "refs": [
+        "activity:AboutActivity",
+        "menu:menu_main/action_about",
+        "activity:LicensesActivity",
+        "fragment:SimpleWebViewDialog",
+        "doc:README.md#features/free-and-open-source"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The About screen with the version, links and the open-source licences view.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.641Z"
+      },
+      "slice": 4
+    },
+    {
+      "id": "import-from-other-2fa-apps",
+      "title": "Import from other 2FA apps",
+      "refs": [
+        "setting:pref_import_app"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "later",
+        "reason": "The task puts the importers for other apps (2FAS, andOTP, Authy, Google Authenticator and the rest) out of scope for now: only the Aegis vault is imported in this port.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.641Z"
+      }
+    },
+    {
+      "id": "panic-trigger-panicresponder",
+      "title": "Panic trigger (PanicResponder)",
+      "refs": [
+        "setting:pref_panic_trigger",
+        "activity:PanicResponderActivity"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "later",
+        "reason": "The panic-trigger intent that wipes the vault, usually driven by another app (Ripple). Not in the features this port was asked for; the security screen keeps the setting for it out of the first pass.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.641Z"
+      }
+    },
+    {
+      "id": "receive-a-shared-code-via-the-share-intent",
+      "title": "Receive a shared code via the Share intent",
+      "refs": [
+        "capability:Share intent"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "later",
+        "reason": "MainActivity handling ACTION_SEND/VIEW so another app can hand Aegis a code. Not among the features this port was asked for.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.641Z"
+      }
+    },
+    {
+      "id": "exit-minimise-the-app",
+      "title": "Exit / minimise the app",
+      "refs": [
+        "activity:ExitActivity"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "later",
+        "reason": "The activity that minimises and clears the app from the recents list; a small Android-idiom helper not among the requested features.",
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.641Z"
+      }
+    },
+    {
+      "id": "quick-settings-tiles",
+      "title": "Quick settings tiles",
+      "refs": [
+        "service:LaunchAppTileService",
+        "service:LaunchScannerTileService",
+        "capability:Quick settings tile"
+      ],
+      "files": [],
+      "without": [],
+      "proposed": {
+        "status": "never",
+        "reason": "Two tiles that launch the app or its scanner from the system's quick settings.",
+        "lacks": "OpenHarmony has no API for a third-party app to add its own quick-settings tiles",
+        "alternatives": [
+          "a home-screen widget or a system shortcut that opens Aegis or its scanner"
+        ],
+        "by": "agent",
+        "at": "2026-12-16T14:55:41.642Z"
+      }
+    }
+  ]
+}

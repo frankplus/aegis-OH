@@ -1,0 +1,388 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "A two-factor authenticator: the accounts and their one-time codes, kept in an encrypted Aegis vault. This first slice co"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "A two-factor authenticator: the accounts and their one-time codes, kept in an encrypted Aegis vault. This first slice co"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Aegis"
+    },
+    {
+      "name": "kit_back",
+      "value": "Back"
+    },
+    {
+      "name": "kit_menu",
+      "value": "Open navigation"
+    },
+    {
+      "name": "kit_close",
+      "value": "Close"
+    },
+    {
+      "name": "kit_end_selection",
+      "value": "End selection"
+    },
+    {
+      "name": "kit_ok",
+      "value": "OK"
+    },
+    {
+      "name": "kit_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "title_Intro",
+      "value": "Aegis"
+    },
+    {
+      "name": "title_Unlock",
+      "value": "Aegis"
+    },
+    {
+      "name": "title_EntryList",
+      "value": "Aegis"
+    },
+    {
+      "name": "title_EntryEditor",
+      "value": "Add entry"
+    },
+    {
+      "name": "copied",
+      "value": "Copied"
+    },
+    {
+      "name": "empty_list_title",
+      "value": "No entries found"
+    },
+    {
+      "name": "empty_list",
+      "value": "There are no codes to be shown. Start adding entries by tapping the plus sign in the bottom right corner"
+    },
+    {
+      "name": "select_all",
+      "value": "Select all"
+    },
+    {
+      "name": "favorite",
+      "value": "Favorite"
+    },
+    {
+      "name": "unfavorite",
+      "value": "Unfavorite"
+    },
+    {
+      "name": "copy",
+      "value": "Copy"
+    },
+    {
+      "name": "edit",
+      "value": "Edit"
+    },
+    {
+      "name": "action_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "delete_entry",
+      "value": "Delete entry"
+    },
+    {
+      "name": "delete_entry_description",
+      "value": "Are you sure you want to delete this entry?"
+    },
+    {
+      "name": "delete_entries",
+      "value": "Delete entries"
+    },
+    {
+      "name": "delete_entries_description",
+      "value": "Are you sure you want to delete the selected entries?"
+    },
+    {
+      "name": "lock",
+      "value": "Lock"
+    },
+    {
+      "name": "search",
+      "value": "Search"
+    },
+    {
+      "name": "action_settings",
+      "value": "Settings"
+    },
+    {
+      "name": "action_about",
+      "value": "About"
+    },
+    {
+      "name": "sort_custom",
+      "value": "Custom"
+    },
+    {
+      "name": "sort_alphabetically_name",
+      "value": "Account (A to Z)"
+    },
+    {
+      "name": "sort_alphabetically_name_reverse",
+      "value": "Account (Z to A)"
+    },
+    {
+      "name": "sort_alphabetically",
+      "value": "Issuer (A to Z)"
+    },
+    {
+      "name": "sort_alphabetically_reverse",
+      "value": "Issuer (Z to A)"
+    },
+    {
+      "name": "sort_usage_count",
+      "value": "Usage count"
+    },
+    {
+      "name": "sort_last_used",
+      "value": "Last used"
+    },
+    {
+      "name": "more_options",
+      "value": "More options"
+    },
+    {
+      "name": "add_entry",
+      "value": "Add entry"
+    },
+    {
+      "name": "app_description",
+      "value": "Aegis is a free, secure and open source 2FA app"
+    },
+    {
+      "name": "welcome",
+      "value": "Welcome"
+    },
+    {
+      "name": "import_vault",
+      "value": "Import Aegis vault"
+    },
+    {
+      "name": "import_vault_hint",
+      "value": "Want to import from a different 2FA app? Complete the setup first and then head over to the settings menu."
+    },
+    {
+      "name": "choose_authentication_method",
+      "value": "Security"
+    },
+    {
+      "name": "authentication_method_explanation",
+      "value": "Aegis is a security-focused 2FA app. Tokens are stored in a vault, that can optionally be encrypted with a password of your choosing. If an attacker obtains your encrypted vault file, they will not be able to access the contents without knowing the password.\\n\\nWe've preselected the option that we think would fit best for your device."
+    },
+    {
+      "name": "authentication_method_none",
+      "value": "None"
+    },
+    {
+      "name": "authentication_method_none_description",
+      "value": "No password is needed to unlock the vault and it will not be encrypted. This option is not recommended."
+    },
+    {
+      "name": "authentication_method_password",
+      "value": "Password"
+    },
+    {
+      "name": "authentication_method_password_description",
+      "value": "A password is needed to unlock the vault."
+    },
+    {
+      "name": "authentication_method_password_explanation",
+      "value": "Warning: If you forget your password, you will permanently lose access to your tokens. There is no way to recover them without the password."
+    },
+    {
+      "name": "authentication_method_biometrics",
+      "value": "Biometrics"
+    },
+    {
+      "name": "authentication_method_biometrics_description",
+      "value": "In addition to a password, biometrics registered on this device, like a fingerprint or your face, can be used to unlock the vault."
+    },
+    {
+      "name": "set_password",
+      "value": "Please enter a password"
+    },
+    {
+      "name": "set_password_confirm",
+      "value": "Please confirm the password"
+    },
+    {
+      "name": "show_password",
+      "value": "Show password"
+    },
+    {
+      "name": "password_equality_error",
+      "value": "Passwords should be identical and non-empty"
+    },
+    {
+      "name": "done",
+      "value": "Done"
+    },
+    {
+      "name": "next",
+      "value": "Next"
+    },
+    {
+      "name": "unlock",
+      "value": "Unlock"
+    },
+    {
+      "name": "invalid_password",
+      "value": "The password is incorrect"
+    },
+    {
+      "name": "unlock_vault_error",
+      "value": "Couldn't unlock vault"
+    },
+    {
+      "name": "unlock_vault_error_description",
+      "value": "Incorrect password. Make sure you didn't mistype your password."
+    },
+    {
+      "name": "name",
+      "value": "Name"
+    },
+    {
+      "name": "issuer",
+      "value": "Issuer"
+    },
+    {
+      "name": "secret",
+      "value": "Secret"
+    },
+    {
+      "name": "note",
+      "value": "Note"
+    },
+    {
+      "name": "group",
+      "value": "Group"
+    },
+    {
+      "name": "advanced",
+      "value": "Advanced"
+    },
+    {
+      "name": "type",
+      "value": "Type"
+    },
+    {
+      "name": "algorithm_hint",
+      "value": "Hash function"
+    },
+    {
+      "name": "digits",
+      "value": "Digits"
+    },
+    {
+      "name": "period_hint",
+      "value": "Period (seconds)"
+    },
+    {
+      "name": "counter",
+      "value": "Counter"
+    },
+    {
+      "name": "save",
+      "value": "Save"
+    },
+    {
+      "name": "usage_count",
+      "value": "Usage count"
+    },
+    {
+      "name": "title_activity_edit_entry",
+      "value": "Edit entry"
+    },
+    {
+      "name": "add_entry_title",
+      "value": "Add entry"
+    },
+    {
+      "name": "type_totp",
+      "value": "TOTP"
+    },
+    {
+      "name": "type_hotp",
+      "value": "HOTP"
+    },
+    {
+      "name": "type_steam",
+      "value": "Steam"
+    },
+    {
+      "name": "algorithm_sha1",
+      "value": "SHA1"
+    },
+    {
+      "name": "algorithm_sha256",
+      "value": "SHA256"
+    },
+    {
+      "name": "algorithm_sha512",
+      "value": "SHA512"
+    },
+    {
+      "name": "algorithm_md5",
+      "value": "MD5"
+    },
+    {
+      "name": "snackbar_authentication_method",
+      "value": "Please select an authentication method"
+    },
+    {
+      "name": "unknown_issuer",
+      "value": "Unknown issuer"
+    },
+    {
+      "name": "add_new_entry",
+      "value": "Add new entry"
+    },
+    {
+      "name": "enter_manually",
+      "value": "Enter manually"
+    },
+    {
+      "name": "scan",
+      "value": "Scan QR code"
+    },
+    {
+      "name": "scan_image",
+      "value": "Scan from image"
+    },
+    {
+      "name": "editor_required",
+      "value": "Required"
+    },
+    {
+      "name": "editor_secret_required",
+      "value": "Secret is a required field."
+    },
+    {
+      "name": "editor_secret_invalid",
+      "value": "Secret is not valid base32."
+    },
+    {
+      "name": "editor_save_error",
+      "value": "Error saving profile"
+    },
+    {
+      "name": "intro_import_error",
+      "value": "An error occurred while importing the vault"
+    },
+    {
+      "name": "intro_vault_init_error",
+      "value": "An error occurred while trying to initialize the vault"
+    }
+  ]
+}

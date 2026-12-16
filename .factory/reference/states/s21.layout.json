@@ -1,0 +1,249 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "app_bar_layout",
+    "b": [
+     0,
+     0,
+     1,
+     0.1233
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "toolbar",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.1233
+    ]
+   },
+   {
+    "type": "ImageButton",
+    "desc": "Navigate up",
+    "click": true,
+    "b": [
+     0,
+     0.0575,
+     0.1361,
+     0.1188
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Add new entry",
+    "b": [
+     0.1454,
+     0.0721,
+     0.487,
+     0.1046
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Button",
+    "id": "action_save",
+    "text": "SAVE",
+    "click": true,
+    "b": [
+     0.7593,
+     0.0617,
+     0.9028,
+     0.1142
+    ]
+   },
+   {
+    "type": "ImageView",
+    "desc": "More options",
+    "click": true,
+    "b": [
+     0.9028,
+     0.0617,
+     1,
+     0.1142
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "profile_drawable",
+    "click": true,
+    "b": [
+     0.3778,
+     0.205,
+     0.6213,
+     0.3146
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "layout_basic",
+    "b": [
+     0.0241,
+     0.4088,
+     0.9759,
+     0.7875
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "text_name",
+    "text": "Name",
+    "click": true,
+    "b": [
+     0.1306,
+     0.4146,
+     0.9759,
+     0.4758
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "text_issuer",
+    "text": "Issuer",
+    "click": true,
+    "b": [
+     0.1324,
+     0.4925,
+     0.9759,
+     0.5538
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "text_group_layout",
+    "click": true,
+    "b": [
+     0.1306,
+     0.5646,
+     0.9759,
+     0.6317
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "text_group",
+    "text": "No group",
+    "click": true,
+    "b": [
+     0.1306,
+     0.5704,
+     0.9759,
+     0.6317
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "text_note",
+    "text": "Note",
+    "click": true,
+    "b": [
+     0.1306,
+     0.6483,
+     0.9759,
+     0.7096
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "layout_secret",
+    "b": [
+     0.0241,
+     0.7204,
+     0.9759,
+     0.7875
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "text_secret",
+    "text": "Secret",
+    "click": true,
+    "b": [
+     0.1306,
+     0.7262,
+     0.9759,
+     0.7875
+    ]
+   },
+   {
+    "type": "ImageButton",
+    "id": "text_input_end_icon",
+    "desc": "Show password",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.8593,
+     0.7304,
+     0.9759,
+     0.7829
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "accordian_header",
+    "click": true,
+    "b": [
+     0,
+     0.7983,
+     1,
+     0.8546
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "down_btn",
+    "b": [
+     0.0343,
+     0.8133,
+     0.0926,
+     0.8396
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "accordian_title",
+    "text": "Advanced",
+    "b": [
+     0.0926,
+     0.7983,
+     0.3241,
+     0.8546
+    ]
+   }
+  ]
+ }
+}

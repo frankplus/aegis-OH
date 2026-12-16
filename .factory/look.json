@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "tokens": {
+    "type": {
+      "display": 24,
+      "title": 20,
+      "subtitle": 18,
+      "body": 16,
+      "secondary": 14,
+      "caption": 13
+    },
+    "space": {
+      "l": 16
+    },
+    "radius": {
+      "m": 4
+    },
+    "size": {
+      "icon": 24
+    }
+  },
+  "brand": "#2B5BB5",
+  "evidence": [
+    {
+      "token": "type.body",
+      "value": 16,
+      "unit": "sp",
+      "from": "android:textSize in card_audit_log.xml, and 15 more use(s)",
+      "uses": 16
+    },
+    {
+      "token": "type.secondary",
+      "value": 14,
+      "unit": "sp",
+      "from": "android:textSize in activity_edit_entry.xml, and 9 more use(s)",
+      "uses": 10
+    },
+    {
+      "token": "type.caption",
+      "value": 13,
+      "unit": "sp",
+      "from": "android:textSize in card_entry_compact.xml, and 6 more use(s)",
+      "uses": 7
+    },
+    {
+      "token": "type.subtitle",
+      "value": 18,
+      "unit": "sp",
+      "from": "android:textSize in activity_groups.xml, and 6 more use(s)",
+      "uses": 7
+    },
+    {
+      "token": "type.title",
+      "value": 20,
+      "unit": "sp",
+      "from": "android:textSize in card_entry.xml, and 4 more use(s)",
+      "uses": 5
+    },
+    {
+      "token": "type.display",
+      "value": 24,
+      "unit": "sp",
+      "from": "android:textSize in fragment_done_slide.xml, and 3 more use(s)",
+      "uses": 4
+    },
+    {
+      "token": "space.l",
+      "value": 16,
+      "unit": "dp",
+      "from": "padding or margin in activity_edit_entry.xml, and 44 more use(s)",
+      "uses": 45
+    },
+    {
+      "token": "radius.m",
+      "value": 4,
+      "unit": "dp",
+      "from": "a corner radius in favorite_indicator.xml, and 1 more use(s)",
+      "uses": 2
+    },
+    {
+      "token": "size.icon",
+      "value": 24,
+      "unit": "dp",
+      "from": "an image in card_entry.xml, and 11 more use(s)",
+      "uses": 12
+    },
+    {
+      "token": "",
+      "value": 17,
+      "unit": "sp",
+      "from": "a text size: android:textSize in dialog_add_entry.xml",
+      "uses": 6
+    },
+    {
+      "token": "",
+      "value": 11,
+      "unit": "sp",
+      "from": "a text size: android:textSize in card_entry_tile.xml",
+      "uses": 3
+    },
+    {
+      "token": "",
+      "value": 25,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in dialog_delete_entry.xml",
+      "uses": 26
+    },
+    {
+      "token": "",
+      "value": 15,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in activity_edit_entry.xml",
+      "uses": 25
+    },
+    {
+      "token": "",
+      "value": 20,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in activity_intro.xml",
+      "uses": 25
+    },
+    {
+      "token": "",
+      "value": 8,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in card_entry.xml",
+      "uses": 24
+    },
+    {
+      "token": "",
+      "value": 5,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in activity_edit_entry.xml",
+      "uses": 21
+    },
+    {
+      "token": "",
+      "value": 10,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in activity_edit_entry.xml",
+      "uses": 10
+    },
+    {
+      "token": "",
+      "value": 28,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in content_about.xml",
+      "uses": 10
+    },
+    {
+      "token": "",
+      "value": 100,
+      "unit": "dp",
+      "from": "a corner radius: a corner radius in fab_menu.xml",
+      "uses": 3
+    },
+    {
+      "token": "",
+      "value": 8,
+      "unit": "dp",
+      "from": "a corner radius: a shape style in themes.xml",
+      "uses": 1
+    },
+    {
+      "token": "",
+      "value": 45,
+      "unit": "dp",
+      "from": "an icon size: an image in card_audit_log.xml",
+      "uses": 5
+    },
+    {
+      "token": "",
+      "value": 60,
+      "unit": "dp",
+      "from": "an icon size: an image in card_assign_icon_entry.xml",
+      "uses": 4
+    },
+    {
+      "token": "",
+      "value": 50,
+      "unit": "dp",
+      "from": "an icon size: an image in activity_groups.xml",
+      "uses": 2
+    },
+    {
+      "token": "",
+      "value": 75,
+      "unit": "dp",
+      "from": "an icon size: an image in fragment_audit_log.xml",
+      "uses": 2
+    },
+    {
+      "token": "",
+      "value": 100,
+      "unit": "dp",
+      "from": "an icon size: an image in activity_auth.xml",
+      "uses": 2
+    },
+    {
+      "token": "",
+      "value": 210,
+      "unit": "dp",
+      "from": "an icon size: an image in fragment_done_slide.xml",
+      "uses": 2
+    },
+    {
+      "token": "",
+      "value": 18,
+      "unit": "dp",
+      "from": "an icon size: an image in dialog_icon_picker.xml",
+      "uses": 1
+    }
+  ],
+  "corrections": []
+}

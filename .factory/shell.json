@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "at": "2026-12-16T15:06:29.083Z",
+  "api": 23,
+  "template": "EmptyAbility",
+  "icon": "given",
+  "files": {
+    "AppScope/resources/base/media/background.png": "6e7cb4f21f580b5c18c20a2c51281f1f9e01b51b",
+    "AppScope/resources/base/media/foreground.png": "59b96bb688cad56e04238676d1f0c7662a892c6d",
+    "entry/src/main/ets/common/BackBridge.ets": "b1fa810213918e2bf1d73dc12d0ed608c6ad0873",
+    "entry/src/main/ets/entryability/EntryAbility.ets": "046e2724f76061e12dc7bb4af1ca0b225b7b599b",
+    "entry/src/main/ets/kit/Kit.ets": "7ce984542263c3ff6b41769367e6e6e22ebbd29d",
+    "entry/src/main/ets/pages/Index.ets": "97e88634a53dbc3195492c0379447d7a66930873",
+    "entry/src/main/ets/screens/EntryEditorPage.ets": "51b3a366624c7af01d149f644fb358d28a405814",
+    "entry/src/main/ets/screens/EntryListPage.ets": "b9c294d480c1eed0c9d64cbe98e156f455f9558c",
+    "entry/src/main/ets/screens/IntroPage.ets": "0193a56fea3c320c1c8dd725db13d60a668f6f71",
+    "entry/src/main/ets/screens/UnlockPage.ets": "ac98fc6130c65f13235a0f8346eaf807a352f310",
+    "entry/src/main/ets/theme/Theme.ets": "2f68e801966a3275d3324aa799625e0c4ca32293",
+    "entry/src/main/resources/base/media/background.png": "6e7cb4f21f580b5c18c20a2c51281f1f9e01b51b",
+    "entry/src/main/resources/base/media/foreground.png": "59b96bb688cad56e04238676d1f0c7662a892c6d",
+    "entry/src/main/resources/base/media/startIcon.png": "a99bc02c017ff72f77260acc0a10edf43abc4f83",
+    "entry/src/ohosTest/ets/test/Index.test.ets": "b54d030563823ed1263fe6a80e3e4858ecb0f8e4"
+  },
+  "own": []
+}

@@ -1,0 +1,834 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FloatingActionButton",
+    "id": "fab",
+    "desc": "Add new entry",
+    "click": true,
+    "b": [
+     0.825,
+     0.895,
+     0.9611,
+     0.9563
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "app_bar_layout",
+    "b": [
+     0,
+     0,
+     1,
+     0.1233
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "toolbar",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.1233
+    ]
+   },
+   {
+    "type": "LinearLayoutCompat",
+    "id": "mi_search",
+    "b": [
+     0.0389,
+     0.0617,
+     1,
+     0.1142
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "search_bar",
+    "b": [
+     0.0389,
+     0.0617,
+     1,
+     0.1142
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "search_edit_frame",
+    "b": [
+     0.0583,
+     0.0617,
+     0.9806,
+     0.1142
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "search_plate",
+    "b": [
+     0.0583,
+     0.0617,
+     0.9806,
+     0.1142
+    ]
+   },
+   {
+    "type": "AutoCompleteTextView",
+    "id": "search_src_text",
+    "text": "   Search",
+    "click": true,
+    "b": [
+     0.0583,
+     0.0675,
+     0.8833,
+     0.1071
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "search_close_btn",
+    "desc": "Clear query",
+    "click": true,
+    "b": [
+     0.8833,
+     0.0617,
+     0.9806,
+     0.1129
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "key_profiles",
+    "b": [
+     0,
+     0.1233,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "ProgressBar",
+    "id": "progressBar",
+    "b": [
+     0,
+     0.1233,
+     1,
+     0.1279
+    ]
+   },
+   {
+    "type": "GridView",
+    "id": "rvKeyProfiles",
+    "scroll": true,
+    "b": [
+     0,
+     0.1279,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "CardView",
+    "id": "card_error",
+    "click": true,
+    "b": [
+     0.0194,
+     0.1346,
+     0.9806,
+     0.1958
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "text_error_bar",
+    "text": "Changes are not backed up",
+    "b": [
+     0.1287,
+     0.1546,
+     0.5491,
+     0.1758
+    ]
+   },
+   {
+    "type": "CardView",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.0194,
+     0.2025,
+     0.9806,
+     0.3213
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "rlCardEntry",
+    "b": [
+     0.0194,
+     0.2025,
+     0.9806,
+     0.3213
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "ivTextDrawable",
+    "b": [
+     0.063,
+     0.2288,
+     0.2093,
+     0.2946
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "relativeLayout",
+    "b": [
+     0.2093,
+     0.2113,
+     0.9519,
+     0.3125
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "description",
+    "b": [
+     0.2481,
+     0.2308,
+     0.5074,
+     0.2512
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_issuer",
+    "text": "Deno",
+    "b": [
+     0.2481,
+     0.2308,
+     0.3389,
+     0.2512
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_account_name",
+    "text": "(Mason)",
+    "b": [
+     0.3611,
+     0.2308,
+     0.5074,
+     0.2512
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "profile_codes_layout",
+    "b": [
+     0.2481,
+     0.2512,
+     0.913,
+     0.295
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_code",
+    "text": "232 186",
+    "b": [
+     0.2481,
+     0.2512,
+     0.5519,
+     0.295
+    ]
+   },
+   {
+    "type": "CardView",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.0194,
+     0.3279,
+     0.9806,
+     0.4467
+    ]
+   },
+   {
+    "type": "ProgressBar",
+    "id": "progressBar",
+    "b": [
+     0.0194,
+     0.3279,
+     0.9806,
+     0.3325
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "rlCardEntry",
+    "b": [
+     0.0194,
+     0.3279,
+     0.9806,
+     0.4467
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "ivTextDrawable",
+    "b": [
+     0.063,
+     0.3542,
+     0.2093,
+     0.42
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "relativeLayout",
+    "b": [
+     0.2093,
+     0.3367,
+     0.9519,
+     0.4379
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "description",
+    "b": [
+     0.2481,
+     0.3563,
+     0.5139,
+     0.3767
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_issuer",
+    "text": "SPDX",
+    "b": [
+     0.2481,
+     0.3563,
+     0.3472,
+     0.3767
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_account_name",
+    "text": "(James)",
+    "b": [
+     0.3694,
+     0.3563,
+     0.5139,
+     0.3767
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "profile_codes_layout",
+    "b": [
+     0.2481,
+     0.3767,
+     0.913,
+     0.4204
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_code",
+    "text": "945 423 5",
+    "b": [
+     0.2481,
+     0.3767,
+     0.6194,
+     0.4204
+    ]
+   },
+   {
+    "type": "CardView",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.0194,
+     0.4533,
+     0.9806,
+     0.5721
+    ]
+   },
+   {
+    "type": "ProgressBar",
+    "id": "progressBar",
+    "b": [
+     0.0194,
+     0.4533,
+     0.9806,
+     0.4579
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "rlCardEntry",
+    "b": [
+     0.0194,
+     0.4533,
+     0.9806,
+     0.5721
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "ivTextDrawable",
+    "b": [
+     0.063,
+     0.4796,
+     0.2093,
+     0.5454
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "relativeLayout",
+    "b": [
+     0.2093,
+     0.4621,
+     0.9519,
+     0.5633
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "description",
+    "b": [
+     0.2481,
+     0.4817,
+     0.5065,
+     0.5021
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_issuer",
+    "text": "Airbnb",
+    "b": [
+     0.2481,
+     0.4817,
+     0.3648,
+     0.5021
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_account_name",
+    "text": "(Elijah)",
+    "b": [
+     0.387,
+     0.4817,
+     0.5065,
+     0.5021
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "profile_codes_layout",
+    "b": [
+     0.2481,
+     0.5021,
+     0.913,
+     0.5458
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_code",
+    "text": "499 791 61",
+    "b": [
+     0.2481,
+     0.5021,
+     0.6667,
+     0.5458
+    ]
+   },
+   {
+    "type": "CardView",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.0194,
+     0.5788,
+     0.9806,
+     0.6975
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "rlCardEntry",
+    "b": [
+     0.0194,
+     0.5788,
+     0.9806,
+     0.6975
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "ivTextDrawable",
+    "b": [
+     0.063,
+     0.605,
+     0.2093,
+     0.6708
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "relativeLayout",
+    "b": [
+     0.2093,
+     0.5875,
+     0.8056,
+     0.6888
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "description",
+    "b": [
+     0.2481,
+     0.6071,
+     0.5111,
+     0.6275
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_issuer",
+    "text": "Issuu",
+    "b": [
+     0.2481,
+     0.6071,
+     0.3444,
+     0.6275
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_account_name",
+    "text": "(James)",
+    "b": [
+     0.3667,
+     0.6071,
+     0.5111,
+     0.6275
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "profile_codes_layout",
+    "b": [
+     0.2481,
+     0.6275,
+     0.7667,
+     0.6713
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_code",
+    "text": "253 717",
+    "b": [
+     0.2481,
+     0.6275,
+     0.5519,
+     0.6713
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "buttonRefresh",
+    "click": true,
+    "b": [
+     0.8444,
+     0.6163,
+     0.9417,
+     0.66
+    ]
+   },
+   {
+    "type": "CardView",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.0194,
+     0.7042,
+     0.9806,
+     0.8229
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "rlCardEntry",
+    "b": [
+     0.0194,
+     0.7042,
+     0.9806,
+     0.8229
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "ivTextDrawable",
+    "b": [
+     0.063,
+     0.7304,
+     0.2093,
+     0.7963
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "relativeLayout",
+    "b": [
+     0.2093,
+     0.7129,
+     0.8056,
+     0.8142
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "description",
+    "b": [
+     0.2481,
+     0.7325,
+     0.6481,
+     0.7529
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_issuer",
+    "text": "Air Canada",
+    "b": [
+     0.2481,
+     0.7325,
+     0.438,
+     0.7529
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_account_name",
+    "text": "(Benjamin)",
+    "b": [
+     0.4602,
+     0.7325,
+     0.6481,
+     0.7529
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "profile_codes_layout",
+    "b": [
+     0.2481,
+     0.7529,
+     0.7667,
+     0.7967
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_code",
+    "text": "444 497 6",
+    "b": [
+     0.2481,
+     0.7529,
+     0.6194,
+     0.7967
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "buttonRefresh",
+    "click": true,
+    "b": [
+     0.8444,
+     0.7417,
+     0.9417,
+     0.7854
+    ]
+   },
+   {
+    "type": "CardView",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.0194,
+     0.8296,
+     0.9806,
+     0.9483
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "rlCardEntry",
+    "b": [
+     0.0194,
+     0.8296,
+     0.9806,
+     0.9483
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "ivTextDrawable",
+    "b": [
+     0.063,
+     0.8558,
+     0.2093,
+     0.9217
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "relativeLayout",
+    "b": [
+     0.2093,
+     0.8383,
+     0.8056,
+     0.9396
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "description",
+    "b": [
+     0.2481,
+     0.8579,
+     0.5074,
+     0.8783
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_issuer",
+    "text": "WWE",
+    "b": [
+     0.2481,
+     0.8579,
+     0.3389,
+     0.8783
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_account_name",
+    "text": "(Mason)",
+    "b": [
+     0.3611,
+     0.8579,
+     0.5074,
+     0.8783
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "profile_codes_layout",
+    "b": [
+     0.2481,
+     0.8783,
+     0.7667,
+     0.9221
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "profile_code",
+    "text": "246 222 77",
+    "b": [
+     0.2481,
+     0.8783,
+     0.6667,
+     0.9221
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "buttonRefresh",
+    "click": true,
+    "b": [
+     0.8444,
+     0.8671,
+     0.9417,
+     0.9108
+    ]
+   },
+   {
+    "type": "CardView",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.0194,
+     0.955,
+     0.9806,
+     0.9738
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "rlCardEntry",
+    "b": [
+     0.0194,
+     0.955,
+     0.9806,
+     0.9738
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "relativeLayout",
+    "b": [
+     0.2093,
+     0.9638,
+     0.9519,
+     0.9738
+    ]
+   }
+  ]
+ }
+}

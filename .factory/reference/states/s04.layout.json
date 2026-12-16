@@ -1,0 +1,179 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "ViewPager",
+    "id": "pager",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.8917
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "main",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.5538
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "textView2",
+    "text": "Security",
+    "b": [
+     0.0778,
+     0.1213,
+     0.9222,
+     0.1567
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Warning: If you forget your password, you will permanently lose access to your tokens. There is no way to recover them without the password.",
+    "b": [
+     0.0778,
+     0.1829,
+     0.9222,
+     0.24
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "text_password_wrapper",
+    "b": [
+     0.0778,
+     0.2663,
+     0.9222,
+     0.3333
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "text_password",
+    "text": "Please enter a password",
+    "click": true,
+    "b": [
+     0.0778,
+     0.2721,
+     0.9222,
+     0.3333
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "text_password_confirm_wrapper",
+    "b": [
+     0.0778,
+     0.3442,
+     0.9222,
+     0.4113
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "text_password_confirm",
+    "text": "Please confirm the password",
+    "click": true,
+    "b": [
+     0.0778,
+     0.35,
+     0.9222,
+     0.4113
+    ]
+   },
+   {
+    "type": "ProgressBar",
+    "id": "progressBar",
+    "b": [
+     0.0778,
+     0.4221,
+     0.9222,
+     0.4396
+    ]
+   },
+   {
+    "type": "CheckBox",
+    "id": "check_toggle_visibility",
+    "text": "Show password",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.0778,
+     0.4663,
+     0.9222,
+     0.5188
+    ]
+   },
+   {
+    "type": "Button",
+    "id": "btnPrevious",
+    "click": true,
+    "b": [
+     0.0491,
+     0.8917,
+     0.2074,
+     0.9629
+    ]
+   },
+   {
+    "type": "View",
+    "id": "slideIndicator",
+    "b": [
+     0.2074,
+     0.8917,
+     0.7926,
+     0.9629
+    ]
+   },
+   {
+    "type": "Button",
+    "id": "btnNext",
+    "click": true,
+    "b": [
+     0.7926,
+     0.8917,
+     0.9509,
+     0.9629
+    ]
+   }
+  ]
+ }
+}

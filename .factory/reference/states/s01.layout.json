@@ -1,0 +1,126 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "ViewPager",
+    "id": "pager",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.8917
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "titleText",
+    "text": "Welcome",
+    "b": [
+     0.0778,
+     0.1213,
+     0.9222,
+     0.1567
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "descriptionText",
+    "text": "Aegis is a free, secure and open source 2FA app",
+    "b": [
+     0.0778,
+     0.1675,
+     0.9222,
+     0.1913
+    ],
+    "leaf": true
+   },
+   {
+    "type": "ImageView",
+    "id": "imgLogo",
+    "b": [
+     0.2454,
+     0.2571,
+     0.7556,
+     0.4867
+    ]
+   },
+   {
+    "type": "Button",
+    "id": "btnImport",
+    "text": "Import Aegis vault",
+    "click": true,
+    "b": [
+     0.3306,
+     0.7629,
+     0.6694,
+     0.8154
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "txtImportHelp",
+    "text": "Want to import from a different 2FA app? Complete the setup first and then head over to the settings menu.",
+    "b": [
+     0.1204,
+     0.8263,
+     0.8796,
+     0.8567
+    ],
+    "leaf": true
+   },
+   {
+    "type": "View",
+    "id": "slideIndicator",
+    "b": [
+     0.2074,
+     0.8917,
+     0.7926,
+     0.9629
+    ]
+   },
+   {
+    "type": "Button",
+    "id": "btnNext",
+    "click": true,
+    "b": [
+     0.7926,
+     0.8917,
+     0.9509,
+     0.9629
+    ]
+   }
+  ]
+ }
+}

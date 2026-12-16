@@ -1,0 +1,238 @@
+/**
+ * The vault: one file in the app's files directory holding the whole database, plain or sealed
+ * under a password (the Aegis file format). The store keeps the parsed file, the master key while
+ * it is unlocked, and the db; every change writes the file back.
+ *
+ * Unlock is heavy (scrypt), so it is a plain synchronous call the Unlock screen runs off its first
+ * frame; the file is small (a few KiB) and read synchronously.
+ */
+
+import { common } from '@kit.AbilityKit';
+import { fileIo as fs } from '@kit.CoreFileKit';
+import { util } from '@kit.ArkTS';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { VaultDb, VaultEntryData, VaultGroupData, parseVaultDb, serializeVaultDb } from './VaultEntry';
+import {
+  KEY_SIZE, PasswordSlot, ParsedVault, buildVaultFile, createPasswordSlotAsync, decryptVaultDb,
+  parseVaultFile, unlockSlotAsync,
+} from './Vault';
+
+const DOMAIN = 0x0000;
+const TAG = 'VaultStore';
+const FILENAME = 'aegis.json';
+
+export class VaultStore {
+  private static instance: VaultStore | null = null;
+
+  static getInstance(): VaultStore {
+    if (VaultStore.instance === null) {
+      VaultStore.instance = new VaultStore();
+    }
+    return VaultStore.instance;
+  }
+
+  private context: common.Context | null = null;
+  private path: string = '';
+  private file: ParsedVault | null = null;
+  private masterKey: Uint8Array | null = null;
+  private db: VaultDb | null = null;
+  /** Bumped on every change; a screen compares it to know when to show its own edits. */
+  private revision: number = 0;
+
+  /** Read the vault file once. Safe to call from every screen's aboutToAppear. */
+  init(context: common.Context): void {
+    if (this.context !== null) {
+      return;
+    }
+    this.context = context;
+    this.path = `${context.filesDir}/${FILENAME}`;
+    try {
+      if (fs.accessSync(this.path)) {
+        const text = fs.readTextSync(this.path);
+        this.file = parseVaultFile(text);
+      }
+    } catch (e) {
+      hilog.error(DOMAIN, TAG, 'reading the vault failed: %{public}s', JSON.stringify(e));
+      this.file = null;
+    }
+  }
+
+  /** A vault exists on disk. */
+  isSetUp(): boolean {
+    return this.file !== null;
+  }
+
+  /** The vault asks for a password. */
+  isEncrypted(): boolean {
+    const f = this.file;
+    return f !== null && f.encrypted && f.slots.length > 0;
+  }
+
+  isLocked(): boolean {
+    return this.isSetUp() && this.isEncrypted() && this.masterKey === null;
+  }
+
+  isUnlocked(): boolean {
+    return this.db !== null;
+  }
+
+  getRevision(): number {
+    return this.revision;
+  }
+
+  /** The db; only valid while unlocked. */
+  getDb(): VaultDb {
+    if (this.db === null) {
+      throw new Error('vault is locked');
+    }
+    return this.db;
+  }
+
+  getEntries(): VaultEntryData[] {
+    return this.isUnlocked() ? this.getDb().entries : [];
+  }
+
+  getGroups(): VaultGroupData[] {
+    return this.isUnlocked() ? this.getDb().groups : [];
+  }
+
+  getEntry(uuid: string): VaultEntryData | null {
+    return this.isUnlocked() ? this.getDb().findEntry(uuid) : null;
+  }
+
+  /** Start a vault: an empty db sealed under `password` (empty = a plain vault). The scrypt runs on a worker. */
+  async create(password: string): Promise<void> {
+    this.db = new VaultDb();
+    const master = randomBytes(KEY_SIZE);
+    const slots: PasswordSlot[] = [];
+    if (password.length > 0) {
+      slots.push(await createPasswordSlotAsync(password, master, util.generateRandomUUID(true)));
+      this.masterKey = master;
+    } else {
+      this.masterKey = null;
+    }
+    this.file = new ParsedVault();
+    this.file.encrypted = slots.length > 0;
+    this.file.slots = slots;
+    this.revision++;
+    this.writeFile();
+  }
+
+  /** Unlock with the password (the scrypt runs on a worker). Returns false when it is wrong. */
+  async unlock(password: string): Promise<boolean> {
+    const f = this.file;
+    if (f === null) {
+      return false;
+    }
+    if (!f.encrypted) {
+      try {
+        this.db = parseVaultDb(f.dbRaw);
+        this.revision++;
+        return true;
+      } catch (e) {
+        hilog.error(DOMAIN, TAG, 'plain vault parse failed: %{public}s', JSON.stringify(e));
+        return false;
+      }
+    }
+    for (const slot of f.slots) {
+      if (slot.type !== 1) {
+        continue;
+      }
+      const key = await unlockSlotAsync(slot, password);
+      if (key === null) {
+        continue;
+      }
+      try {
+        this.db = parseVaultDb(decryptVaultDb(f, key));
+        this.masterKey = key;
+        this.revision++;
+        return true;
+      } catch (e) {
+        hilog.error(DOMAIN, TAG, 'vault decrypt failed: %{public}s', JSON.stringify(e));
+      }
+    }
+    return false;
+  }
+
+  lock(): void {
+    this.masterKey = null;
+    this.db = null;
+  }
+
+  save(): void {
+    if (this.db === null) {
+      return;
+    }
+    this.revision++;
+    this.writeFile();
+  }
+
+  deleteEntries(uuids: string[]): void {
+    const db = this.getDb();
+    db.entries = db.entries.filter((e) => !uuids.includes(e.uuid));
+    this.save();
+  }
+
+  setFavorite(uuid: string, favorite: boolean): void {
+    const entry = this.getDb().findEntry(uuid);
+    if (entry !== null) {
+      entry.favorite = favorite;
+      this.save();
+    }
+  }
+
+  /** Count a use: the plain tap that copies a code. */
+  markUsed(uuid: string, nowMs: number): void {
+    const entry = this.getDb().findEntry(uuid);
+    if (entry !== null) {
+      entry.usageCount = entry.usageCount + 1;
+      entry.lastUsedTimestamp = nowMs;
+      this.save();
+    }
+  }
+
+  newEntry(): VaultEntryData {
+    const e = new VaultEntryData();
+    e.uuid = util.generateRandomUUID(true);
+    return e;
+  }
+
+  put(entry: VaultEntryData): void {
+    const db = this.getDb();
+    const existing = db.findEntry(entry.uuid);
+    if (existing === null) {
+      db.entries.push(entry);
+    } else {
+      const i = db.entries.indexOf(existing);
+      db.entries[i] = entry;
+    }
+    this.save();
+  }
+
+  private writeFile(): void {
+    const slots = this.file !== null ? this.file.slots : [];
+    const text = buildVaultFile(serializeVaultDb(this.getDb()), slots, this.isEncrypted() ? this.masterKey : null);
+    try {
+      const file = fs.openSync(this.path, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
+      try {
+        fs.writeSync(file.fd, text);
+      } finally {
+        fs.closeSync(file);
+      }
+    } catch (e) {
+      hilog.error(DOMAIN, TAG, 'writing the vault failed: %{public}s', JSON.stringify(e));
+      throw e as Error;
+    }
+    // What is on disk is now the truth: the db's nonce and tag are fresh with every save, so a
+    // later unlock must read them from the file's own header and not from the one it replaced.
+    this.file = parseVaultFile(text);
+  }
+}
+
+function randomBytes(length: number): Uint8Array {
+  const out = new Uint8Array(length);
+  const blob = cryptoFramework.createRandom().generateRandomSync(length);
+  out.set(new Uint8Array(blob.data));
+  return out;
+}

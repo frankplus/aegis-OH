@@ -1,0 +1,898 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "coordinator_layout",
+    "b": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "DrawerLayout",
+    "id": "drawer_layout",
+    "b": [
+     0,
+     0.0533,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "app_bar",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.3538
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "collapsing_toolbar",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.3538
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "directory_header",
+    "b": [
+     0,
+     0.1058,
+     1,
+     0.3538
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "search_chip_group",
+    "b": [
+     0.0491,
+     0.1058,
+     1,
+     0.1583
+    ]
+   },
+   {
+    "type": "Button",
+    "text": "Images",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.0593,
+     0.1058,
+     0.2954,
+     0.1583
+    ]
+   },
+   {
+    "type": "Button",
+    "text": "Audio",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.3157,
+     0.1058,
+     0.5287,
+     0.1583
+    ]
+   },
+   {
+    "type": "Button",
+    "text": "Videos",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.5491,
+     0.1058,
+     0.7778,
+     0.1583
+    ]
+   },
+   {
+    "type": "Button",
+    "text": "Documents",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.7981,
+     0.1058,
+     1,
+     0.1583
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "apps_row",
+    "b": [
+     0,
+     0.1583,
+     1,
+     0.2879
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "BROWSE FILES IN OTHER APPS",
+    "b": [
+     0,
+     0.1583,
+     0.4509,
+     0.2108
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "apps_group",
+    "b": [
+     0,
+     0.2108,
+     1,
+     0.2879
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.2108,
+     0.25,
+     0.2879
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "app_icon",
+    "b": [
+     0.0861,
+     0.2175,
+     0.1639,
+     0.2525
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Contacts",
+    "desc": "Contacts",
+    "b": [
+     0.0657,
+     0.2633,
+     0.1843,
+     0.2813
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0.25,
+     0.2108,
+     0.5,
+     0.2879
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "app_icon",
+    "b": [
+     0.3361,
+     0.2175,
+     0.4139,
+     0.2525
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Drive",
+    "desc": "Drive",
+    "b": [
+     0.3407,
+     0.2633,
+     0.4083,
+     0.2813
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0.5,
+     0.2108,
+     0.75,
+     0.2879
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "app_icon",
+    "b": [
+     0.5861,
+     0.2175,
+     0.6639,
+     0.2525
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Media",
+    "desc": "Media",
+    "b": [
+     0.5843,
+     0.2633,
+     0.6657,
+     0.2813
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0.75,
+     0.2108,
+     1,
+     0.2879
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "app_icon",
+    "b": [
+     0.8361,
+     0.2175,
+     0.9139,
+     0.2525
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Photos",
+    "desc": "Photos",
+    "b": [
+     0.8278,
+     0.2633,
+     0.9213,
+     0.2813
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "header_container",
+    "b": [
+     0.0583,
+     0.2879,
+     0.9417,
+     0.3538
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "header_title",
+    "text": "Recent files",
+    "b": [
+     0.0583,
+     0.2879,
+     0.8241,
+     0.3538
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayoutCompat",
+    "id": "sub_menu",
+    "b": [
+     0.8241,
+     0.2946,
+     0.9417,
+     0.3471
+    ]
+   },
+   {
+    "type": "Button",
+    "id": "sub_menu_grid",
+    "desc": "Grid view",
+    "click": true,
+    "b": [
+     0.8241,
+     0.2946,
+     0.9417,
+     0.3471
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "toolbar",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.1058
+    ]
+   },
+   {
+    "type": "ImageButton",
+    "desc": "Show roots",
+    "click": true,
+    "b": [
+     0,
+     0.0533,
+     0.1361,
+     0.1058
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Recent",
+    "b": [
+     0.175,
+     0.0646,
+     0.3278,
+     0.0942
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Button",
+    "id": "option_menu_search",
+    "desc": "Search",
+    "click": true,
+    "b": [
+     0.7657,
+     0.0533,
+     0.8833,
+     0.1058
+    ]
+   },
+   {
+    "type": "ImageView",
+    "desc": "More options",
+    "click": true,
+    "b": [
+     0.8833,
+     0.0533,
+     1,
+     0.1058
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "container_search_fragment",
+    "b": [
+     0,
+     0.0533,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "container_directory",
+    "b": [
+     0,
+     0.0533,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "refresh_layout",
+    "b": [
+     0,
+     0.0533,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "GridView",
+    "id": "dir_list",
+    "b": [
+     0,
+     0.0533,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "item_root",
+    "click": true,
+    "b": [
+     0,
+     0.3538,
+     1,
+     0.4338
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "icon",
+    "b": [
+     0,
+     0.3538,
+     0.175,
+     0.4325
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon_thumb",
+    "b": [
+     0.0389,
+     0.3713,
+     0.1361,
+     0.415
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon_mime",
+    "b": [
+     0.0583,
+     0.38,
+     0.1167,
+     0.4063
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "factory-ui.xml",
+    "b": [
+     0.175,
+     0.37,
+     0.412,
+     0.3938
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "line2",
+    "b": [
+     0.175,
+     0.3983,
+     0.7861,
+     0.4163
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "metadata",
+    "text": "Dec 15, 13.74 kB, XML document",
+    "b": [
+     0.175,
+     0.3983,
+     0.6083,
+     0.4163
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "preview_icon",
+    "desc": "Preview the file factory-ui.xml",
+    "click": true,
+    "b": [
+     0.825,
+     0.3538,
+     1,
+     0.4325
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "item_root",
+    "click": true,
+    "b": [
+     0,
+     0.4338,
+     1,
+     0.5138
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "icon",
+    "b": [
+     0,
+     0.4338,
+     0.175,
+     0.5125
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon_thumb",
+    "b": [
+     0.0389,
+     0.4513,
+     0.1361,
+     0.495
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon_mime",
+    "b": [
+     0.0583,
+     0.46,
+     0.1167,
+     0.4863
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "u.xml",
+    "b": [
+     0.175,
+     0.45,
+     0.2694,
+     0.4738
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "line2",
+    "b": [
+     0.175,
+     0.4783,
+     0.7861,
+     0.4963
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "metadata",
+    "text": "Dec 11, 36.96 kB, XML document",
+    "b": [
+     0.175,
+     0.4783,
+     0.6083,
+     0.4963
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "preview_icon",
+    "desc": "Preview the file u.xml",
+    "click": true,
+    "b": [
+     0.825,
+     0.4338,
+     1,
+     0.5125
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "item_root",
+    "click": true,
+    "b": [
+     0,
+     0.5138,
+     1,
+     0.5938
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "icon",
+    "b": [
+     0,
+     0.5138,
+     0.175,
+     0.5925
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon_thumb",
+    "b": [
+     0.0389,
+     0.5313,
+     0.1361,
+     0.575
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon_mime",
+    "b": [
+     0.0583,
+     0.54,
+     0.1167,
+     0.5663
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "m.xml",
+    "b": [
+     0.175,
+     0.53,
+     0.2824,
+     0.5538
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "line2",
+    "b": [
+     0.175,
+     0.5583,
+     0.7861,
+     0.5763
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "metadata",
+    "text": "Nov 9, 6.99 kB, XML document",
+    "b": [
+     0.175,
+     0.5583,
+     0.5769,
+     0.5763
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "preview_icon",
+    "desc": "Preview the file m.xml",
+    "click": true,
+    "b": [
+     0.825,
+     0.5138,
+     1,
+     0.5925
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "item_root",
+    "click": true,
+    "b": [
+     0,
+     0.5938,
+     1,
+     0.6738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "icon",
+    "b": [
+     0,
+     0.5938,
+     0.175,
+     0.6725
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon_thumb",
+    "b": [
+     0.0389,
+     0.6113,
+     0.1361,
+     0.655
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon_mime",
+    "b": [
+     0.0583,
+     0.62,
+     0.1167,
+     0.6463
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "h.xml",
+    "b": [
+     0.175,
+     0.61,
+     0.2694,
+     0.6338
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "line2",
+    "b": [
+     0.175,
+     0.6383,
+     0.7861,
+     0.6563
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "metadata",
+    "text": "Nov 9, 28.08 kB, XML document",
+    "b": [
+     0.175,
+     0.6383,
+     0.5935,
+     0.6563
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "preview_icon",
+    "desc": "Preview the file h.xml",
+    "click": true,
+    "b": [
+     0.825,
+     0.5938,
+     1,
+     0.6725
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "item_root",
+    "click": true,
+    "b": [
+     0,
+     0.6738,
+     1,
+     0.7538
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "icon",
+    "b": [
+     0,
+     0.6738,
+     0.175,
+     0.7525
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon_thumb",
+    "b": [
+     0.0389,
+     0.6913,
+     0.1361,
+     0.735
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon_mime",
+    "b": [
+     0.0583,
+     0.7,
+     0.1167,
+     0.7262
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "ui.xml",
+    "b": [
+     0.175,
+     0.69,
+     0.2787,
+     0.7138
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "line2",
+    "b": [
+     0.175,
+     0.7183,
+     0.7861,
+     0.7363
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "metadata",
+    "text": "Nov 9, 19.78 kB, XML document",
+    "b": [
+     0.175,
+     0.7183,
+     0.5935,
+     0.7363
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "preview_icon",
+    "desc": "Preview the file ui.xml",
+    "click": true,
+    "b": [
+     0.825,
+     0.6738,
+     1,
+     0.7525
+    ]
+   },
+   {
+    "type": "View",
+    "id": "drawer_edge",
+    "b": [
+     0,
+     0.0533,
+     0.0296,
+     1
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "container_save",
+    "b": [
+     0,
+     0.9738,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "View",
+    "id": "statusBarBackground",
+    "b": [
+     0,
+     0,
+     1,
+     0.0533
+    ]
+   }
+  ]
+ }
+}

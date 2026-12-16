@@ -1,0 +1,344 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "app_bar_layout",
+    "b": [
+     0,
+     0,
+     1,
+     0.1233
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "toolbar",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.1233
+    ]
+   },
+   {
+    "type": "ImageButton",
+    "desc": "Navigate up",
+    "click": true,
+    "b": [
+     0,
+     0.0575,
+     0.1361,
+     0.1188
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Settings",
+    "b": [
+     0.1454,
+     0.0721,
+     0.3417,
+     0.1046
+    ],
+    "leaf": true
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0.1233,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "list_container",
+    "b": [
+     0,
+     0.1233,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "RecyclerView",
+    "id": "recycler_view",
+    "b": [
+     0,
+     0.1233,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Automatic backups",
+    "b": [
+     0.175,
+     0.1496,
+     0.9611,
+     0.1708
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.1796,
+     1,
+     0.3258
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "icon_frame",
+    "b": [
+     0.0389,
+     0.235,
+     0.175,
+     0.2704
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon",
+    "b": [
+     0.0389,
+     0.2396,
+     0.0972,
+     0.2658
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Automatically back up the vault",
+    "b": [
+     0.175,
+     0.1971,
+     0.7343,
+     0.2208
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Automatically create backups of the vault on external storage when changes are made. This is only supported for encrypted vaults.",
+    "b": [
+     0.175,
+     0.2208,
+     0.7954,
+     0.3083
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "widget_frame",
+    "b": [
+     0.7954,
+     0.1796,
+     0.9611,
+     0.3258
+    ]
+   },
+   {
+    "type": "Switch",
+    "id": "switchWidget",
+    "checked": false,
+    "b": [
+     0.8343,
+     0.2263,
+     0.9611,
+     0.2788
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.3258,
+     1,
+     0.45
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Backup reminder",
+    "b": [
+     0.175,
+     0.3433,
+     0.4787,
+     0.3671
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Show a reminder to backup your vault in case you haven't backed up your latest changes.",
+    "b": [
+     0.175,
+     0.3671,
+     0.7954,
+     0.4325
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "widget_frame",
+    "b": [
+     0.7954,
+     0.3258,
+     0.9611,
+     0.45
+    ]
+   },
+   {
+    "type": "Switch",
+    "id": "switchWidget",
+    "checked": true,
+    "b": [
+     0.8343,
+     0.3617,
+     0.9611,
+     0.4142
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Android",
+    "b": [
+     0.175,
+     0.4763,
+     0.9611,
+     0.4975
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.5063,
+     1,
+     0.6525
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "icon_frame",
+    "b": [
+     0.0389,
+     0.5617,
+     0.175,
+     0.5971
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon",
+    "b": [
+     0.0389,
+     0.5663,
+     0.0972,
+     0.5925
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Android cloud backups",
+    "b": [
+     0.175,
+     0.5238,
+     0.5833,
+     0.5475
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Allow Android's cloud backup system to include Aegis' vault in its backups. This is only supported for encrypted vaults.",
+    "b": [
+     0.175,
+     0.5475,
+     0.7954,
+     0.635
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "widget_frame",
+    "b": [
+     0.7954,
+     0.5063,
+     0.9611,
+     0.6525
+    ]
+   },
+   {
+    "type": "Switch",
+    "id": "switchWidget",
+    "checked": false,
+    "b": [
+     0.8343,
+     0.5529,
+     0.9611,
+     0.6054
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Device-to-device (D2D) backups are always allowed, regardless of the setting above",
+    "b": [
+     0.175,
+     0.67,
+     0.9611,
+     0.7133
+    ],
+    "leaf": true
+   }
+  ]
+ }
+}

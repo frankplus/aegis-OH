@@ -1,0 +1,165 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0.0843,
+     0.3633,
+     0.9157,
+     0.6633
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0.0843,
+     0.3633,
+     0.9157,
+     0.6633
+    ]
+   },
+   {
+    "type": "LinearLayoutCompat",
+    "id": "parentPanel",
+    "b": [
+     0.0843,
+     0.3633,
+     0.9157,
+     0.6633
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "topPanel",
+    "b": [
+     0.0843,
+     0.3633,
+     0.9157,
+     0.4704
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "title_template",
+    "b": [
+     0.0843,
+     0.3633,
+     0.9157,
+     0.4529
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon",
+    "b": [
+     0.4704,
+     0.3829,
+     0.5287,
+     0.4092
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "alertTitle",
+    "text": "Changes are not backed up",
+    "b": [
+     0.2352,
+     0.4267,
+     0.7648,
+     0.4529
+    ],
+    "leaf": true
+   },
+   {
+    "type": "View",
+    "id": "titleDividerNoCustom",
+    "b": [
+     0.0843,
+     0.4529,
+     0.9157,
+     0.4704
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "contentPanel",
+    "b": [
+     0.0843,
+     0.4704,
+     0.9157,
+     0.58
+    ]
+   },
+   {
+    "type": "ScrollView",
+    "id": "scrollView",
+    "b": [
+     0.0843,
+     0.4704,
+     0.9157,
+     0.58
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "message",
+    "text": "Recent changes to the vault have not been backed up yet. It's important to take regular backups to prevent losing access to your accounts. Please consider setting up automatic backups in the settings menu.",
+    "b": [
+     0.0843,
+     0.4704,
+     0.9157,
+     0.58
+    ],
+    "leaf": true
+   },
+   {
+    "type": "ScrollView",
+    "id": "buttonPanel",
+    "b": [
+     0.0843,
+     0.58,
+     0.9157,
+     0.6633
+    ]
+   },
+   {
+    "type": "Button",
+    "id": "button2",
+    "text": "Cancel",
+    "click": true,
+    "b": [
+     0.3741,
+     0.5954,
+     0.5398,
+     0.6479
+    ]
+   },
+   {
+    "type": "Button",
+    "id": "button1",
+    "text": "Set up backups",
+    "click": true,
+    "b": [
+     0.5593,
+     0.5954,
+     0.8574,
+     0.6479
+    ]
+   }
+  ]
+ }
+}

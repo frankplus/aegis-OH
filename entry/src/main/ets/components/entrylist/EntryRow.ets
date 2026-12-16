@@ -1,0 +1,162 @@
+// One account in the entry list: its avatar, issuer and account name, its current one-time code,
+// the time left in the code's window, and its favourite mark. A tap copies the code; a longer press
+// starts or extends a selection. The row ticks itself (the list must not be rebuilt every second:
+// a row rebuilt under a finger loses its touch).
+import { AppColors, Radius, Size, Space, Type } from '../../theme/Theme';
+import { Icons } from '../../kit/Kit';
+import { VaultEntryData, entryCode } from '../../model/VaultEntry';
+import { millisTillRotation } from '../../model/Otp';
+
+const AVATARS: Resource[] = [
+  $r('app.color.avatar_0'), $r('app.color.avatar_1'), $r('app.color.avatar_2'), $r('app.color.avatar_3'),
+  $r('app.color.avatar_4'), $r('app.color.avatar_5'), $r('app.color.avatar_6'), $r('app.color.avatar_7'),
+];
+
+@ComponentV2
+export struct EntryRow {
+  @Param entry: VaultEntryData = new VaultEntryData();
+  @Param index: number = 0;
+  /** Passed apart from `entry`: the row keeps its object, so a mutated field it draws needs its own primitive. */
+  @Param favorite: boolean = false;
+  @Param selecting: boolean = false;
+  @Param selected: boolean = false;
+  @Event onTap: () => void = () => {
+  };
+  @Event onLongPress: () => void = () => {
+  };
+  @Local now: number = Date.now();
+  private timer: number = -1;
+  private pressStart: number = 0;
+  private pressMoved: boolean = false;
+
+  aboutToAppear(): void {
+    this.timer = setInterval(() => {
+      this.now = Date.now();
+    }, 1000);
+  }
+
+  aboutToDisappear(): void {
+    if (this.timer >= 0) {
+      clearInterval(this.timer);
+      this.timer = -1;
+    }
+  }
+
+  private initial(): string {
+    if (this.entry.issuer.length > 0) {
+      return this.entry.issuer.substring(0, 1).toUpperCase();
+    }
+    if (this.entry.name.length > 0) {
+      return this.entry.name.substring(0, 1).toUpperCase();
+    }
+    return '?';
+  }
+
+  private avatarColor(): Resource {
+    let hash = 0;
+    const text = this.entry.issuer.length > 0 ? this.entry.issuer : this.entry.name;
+    for (let i = 0; i < text.length; i++) {
+      hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+    }
+    return AVATARS[hash % AVATARS.length];
+  }
+
+  private progress(): number {
+    if (this.entry.type === 'hotp') {
+      return 1;
+    }
+    return millisTillRotation(this.entry.period, this.now) / (this.entry.period * 1000);
+  }
+
+  build() {
+    Column({ space: Space.s }) {
+      Row({ space: Space.m }) {
+        if (this.selecting) {
+          Checkbox()
+            .id(`entry_check_${this.index}`)
+            .select(this.selected)
+            .selectedColor(AppColors.brand)
+            .onChange(() => {
+              this.onTap();
+            })
+        }
+        Text(this.initial())
+          .fontSize(Type.subtitle)
+          .fontColor($r('app.color.avatar_text'))
+          .width(44)
+          .height(44)
+          .borderRadius(Radius.pill)
+          .backgroundColor(this.avatarColor())
+          .textAlign(TextAlign.Center)
+        Column({ space: Space.xs }) {
+          Text(this.entry.issuer.length > 0 ? this.entry.issuer : this.entry.name)
+            .id(`entry_title_${this.index}`)
+            .fontSize(Type.subtitle)
+            .fontWeight(FontWeight.Medium)
+            .fontColor(AppColors.textPrimary)
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .width('100%')
+          if (this.entry.issuer.length > 0) {
+            Text(this.entry.name)
+              .id(`entry_subtitle_${this.index}`)
+              .fontSize(Type.secondary)
+              .fontColor(AppColors.textSecondary)
+              .maxLines(1)
+              .textOverflow({ overflow: TextOverflow.Ellipsis })
+              .width('100%')
+          }
+        }
+        .alignItems(HorizontalAlign.Start)
+        .layoutWeight(1)
+
+        Text(entryCode(this.entry, this.now))
+          .id(`entry_code_${this.index}`)
+          .fontSize(Type.title)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(AppColors.brand)
+          .maxLines(1)
+          .letterSpacing(1)
+        if (this.favorite) {
+          SymbolGlyph(Icons.starFilled)
+            .id(`entry_fav_${this.index}`)
+            .fontSize(Size.icon - 4)
+            .fontColor([AppColors.brand])
+        }
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+
+      if (this.entry.type !== 'hotp') {
+        Progress({ value: Math.round(this.progress() * 100), total: 100, type: ProgressType.Linear })
+          .width('100%')
+          .height(3)
+          .color(AppColors.brand)
+          .backgroundColor(AppColors.divider)
+      }
+    }
+    .id(`entry_row_${this.index}`)
+    .width('100%')
+    .padding({ left: Space.l, right: Space.l, top: Space.m, bottom: Space.m })
+    .backgroundColor(this.selected ? AppColors.brandSoft : AppColors.surface)
+    .borderRadius(Radius.m)
+    // A tap copies or toggles; a longer press (450 ms) starts or extends the selection. Read from the
+    // touch itself: a LongPressGesture beside onClick fires too late and the lift lands as a click.
+    .onTouch((event: TouchEvent) => {
+      if (event.type === TouchType.Down) {
+        this.pressStart = Date.now();
+        this.pressMoved = false;
+      } else if (event.type === TouchType.Move) {
+        this.pressMoved = true;
+      } else if (event.type === TouchType.Up) {
+        if (!this.pressMoved) {
+          if (Date.now() - this.pressStart >= 450) {
+            this.onLongPress();
+          } else {
+            this.onTap();
+          }
+        }
+      }
+    })
+  }
+}

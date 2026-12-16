@@ -1,0 +1,162 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "ScrollView",
+    "id": "contentPanel",
+    "scroll": true,
+    "b": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "chooser_header",
+    "b": [
+     0,
+     0.8254,
+     1,
+     0.8475
+    ]
+   },
+   {
+    "type": "View",
+    "id": "drag",
+    "b": [
+     0.4222,
+     0.8342,
+     0.5778,
+     0.8388
+    ]
+   },
+   {
+    "type": "TabHost",
+    "id": "profile_tabhost",
+    "b": [
+     0,
+     0.8475,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "tabcontent",
+    "b": [
+     0,
+     0.8475,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "ViewPager",
+    "id": "profile_pager",
+    "b": [
+     0,
+     0.8475,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "GridView",
+    "id": "resolver_list",
+    "b": [
+     0,
+     0.8475,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "item",
+    "click": true,
+    "b": [
+     0,
+     0.8475,
+     0.2,
+     0.9738
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon",
+    "b": [
+     0.0315,
+     0.8583,
+     0.1676,
+     0.9196
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "text1",
+    "text": "Media",
+    "b": [
+     0.0102,
+     0.9271,
+     0.1898,
+     0.945
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "item",
+    "click": true,
+    "b": [
+     0.2,
+     0.8475,
+     0.4,
+     0.9738
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon",
+    "b": [
+     0.2315,
+     0.8583,
+     0.3676,
+     0.9196
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "text1",
+    "text": "Photos",
+    "b": [
+     0.2102,
+     0.9271,
+     0.3898,
+     0.945
+    ]
+   }
+  ]
+ }
+}
