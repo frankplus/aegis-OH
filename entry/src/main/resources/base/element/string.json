@@ -395,6 +395,22 @@
     {
       "name": "backup_reminder_bar_hint",
       "value": "Set up automatic backups in the settings menu to keep your accounts safe"
+    },
+    {
+      "name": "editor_reset_usage_count",
+      "value": "Reset usage count"
+    },
+    {
+      "name": "editor_reset_usage_count_dialog",
+      "value": "Are you sure you want to set the usage count of this entry to 0?"
+    },
+    {
+      "name": "editor_yes",
+      "value": "Yes"
+    },
+    {
+      "name": "editor_no",
+      "value": "No"
     }
   ]
 }

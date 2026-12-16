@@ -11,6 +11,7 @@ import { AppBar, BottomSheet, ConfirmDialog, IconButton, Icons, ListRow, TextBut
 import { AdvancedFields } from '../components/entryeditor/AdvancedFields';
 import { TypeChoices } from '../components/entryeditor/TypeChoices';
 import { AlgoChoices } from '../components/entryeditor/AlgoChoices';
+import { base32SecretIsValid } from '../model/Bytes';
 import { VaultEntryData } from '../model/VaultEntry';
 import { VaultStore } from '../model/VaultStore';
 
@@ -37,11 +38,14 @@ export struct EntryEditorPage {
   @Local digits: string = '6';
   @Local period: string = '30';
   @Local counter: string = '0';
+  /** The entry's usage count, as the advanced section's disabled field shows it. */
+  @Local usageCount: string = '0';
   @Local advancedShown: boolean = false;
   @Local typeSheetShown: boolean = false;
   @Local algoSheetShown: boolean = false;
   @Local menuShown: boolean = false;
   @Local deleteShown: boolean = false;
+  @Local resetShown: boolean = false;
   @Local errorShown: boolean = false;
   /** The entry as it is stored; the form's values are copied out of it and back into it on Save. */
   private entry: VaultEntryData = new VaultEntryData();
@@ -87,6 +91,7 @@ export struct EntryEditorPage {
     this.digits = `${this.entry.digits}`;
     this.period = `${this.entry.period}`;
     this.counter = `${this.entry.counter}`;
+    this.usageCount = `${this.entry.usageCount}`;
   }
 
   // ---- the form's values ---------------------------------------------------------------------
@@ -109,15 +114,7 @@ export struct EntryEditorPage {
     if (clean.length === 0) {
       return false;
     }
-    for (let i = 0; i < clean.length; i++) {
-      const code = clean.charCodeAt(i);
-      const letter = (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
-      const digit = code >= 50 && code <= 55; // 2-7
-      if (!letter && !digit) {
-        return false;
-      }
-    }
-    return true;
+    return base32SecretIsValid(clean);
   }
 
   private secretError(): ResourceStr {
@@ -214,6 +211,17 @@ export struct EntryEditorPage {
     this.leave();
   }
 
+  /** The original's "Reset usage count": the entry keeps its place in the form; only its usage goes to zero. */
+  private resetUsage(): void {
+    try {
+      VaultStore.getInstance().resetUsageCount(this.uuid);
+      this.usageCount = '0';
+    } catch (e) {
+      hilog.error(DOMAIN, TAG, 'resetting the usage count failed: %{public}s', JSON.stringify(e));
+      this.errorShown = true;
+    }
+  }
+
   private deleteEntry(): void {
     try {
       VaultStore.getInstance().deleteEntries([this.uuid]);
@@ -260,6 +268,7 @@ export struct EntryEditorPage {
       inputType: InputType.Password,
       hint: $r('app.string.editor_secret_required'),
       error: this.secretError(),
+      errorId: 'entry_secret_error',
       eid: 'entry_secret',
       onChange: (value: string) => { this.secret = value; },
     })
@@ -304,6 +313,12 @@ export struct EntryEditorPage {
   @Builder
   menu() {
     Menu() {
+      MenuItem({ content: $r('app.string.editor_reset_usage_count') })
+        .id('reset_usage_count')
+        .onClick(() => {
+          this.menuShown = false;
+          this.resetShown = true;
+        })
       MenuItem({ content: $r('app.string.delete_entry') })
         .id('delete_entry')
         .onClick(() => {
@@ -341,6 +356,8 @@ export struct EntryEditorPage {
                   digits: this.digits,
                   period: this.period,
                   counter: this.counter,
+                  usageCount: this.usageCount,
+                  showUsage: this.uuid.length > 0,
                   onOpenType: () => { this.openSheet(true); },
                   onOpenAlgo: () => { this.openSheet(false); },
                   onDigits: (value: string) => { this.digits = value; },
@@ -378,6 +395,18 @@ export struct EntryEditorPage {
           content: () => {
             this.algoSheetBody();
           },
+        })
+        ConfirmDialog({
+          shown: this.resetShown,
+          title: $r('app.string.editor_reset_usage_count'),
+          message: $r('app.string.editor_reset_usage_count_dialog'),
+          confirmLabel: $r('app.string.editor_yes'),
+          cancelLabel: $r('app.string.editor_no'),
+          onConfirm: () => {
+            this.resetShown = false;
+            this.resetUsage();
+          },
+          onCancel: () => { this.resetShown = false; },
         })
         ConfirmDialog({
           shown: this.deleteShown,

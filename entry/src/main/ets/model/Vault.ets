@@ -15,10 +15,14 @@
 
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { taskpool, util } from '@kit.ArkTS';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 import { scrypt } from './Scrypt';
 import { scryptConcurrent } from './ScryptTask';
 import { base64Decode, base64Encode } from './Base64';
 import { hexDecode, hexEncode } from './Bytes';
+
+const DOMAIN = 0x0000;
+const TAG = 'Vault';
 
 export const SLOT_TYPE_RAW = 0;
 export const SLOT_TYPE_PASSWORD = 1;
@@ -195,7 +199,11 @@ function bufferOf(data: Uint8Array): ArrayBuffer {
 
 /** scrypt off the UI thread (a task pool worker): the key-byte derivation Aegis' parameters take a second for. */
 export async function scryptAsync(password: Uint8Array, salt: Uint8Array, n: number, r: number, p: number, dkLen: number): Promise<Uint8Array> {
+  const started: number = Date.now();
   const result = await taskpool.execute(scryptConcurrent, bufferOf(password), bufferOf(salt), n, r, p, dkLen);
+  // The port's one slow operation: the line says how long the derivation took, and a flow observes it to
+  // hold the vault's unlock to what it should take on the device.
+  hilog.info(DOMAIN, TAG, 'scrypt took %{public}s ms', `${Date.now() - started}`);
   return new Uint8Array(result as ArrayBuffer);
 }
 

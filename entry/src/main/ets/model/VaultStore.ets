@@ -192,6 +192,16 @@ export class VaultStore {
     }
   }
 
+  /** The editor's "Reset usage count": the entry's usage count goes back to zero. */
+  resetUsageCount(uuid: string): void {
+    const entry = this.getDb().findEntry(uuid);
+    if (entry !== null) {
+      entry.usageCount = 0;
+      entry.lastUsedTimestamp = 0;
+      this.save();
+    }
+  }
+
   newEntry(): VaultEntryData {
     const e = new VaultEntryData();
     e.uuid = util.generateRandomUUID(true);

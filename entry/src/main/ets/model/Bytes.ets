@@ -48,6 +48,36 @@ export function base32Decode(input: string): Uint8Array {
   return out;
 }
 
+/**
+ * The original's `GoogleAuthInfo.parseSecret`, minus the decoding: strips dashes, spaces and surrounding
+ * whitespace, upper cases, and applies Guava's base32 rules — every character off the alphabet is refused,
+ * the trailing padding is taken off, and what is left must be 0, 2, 4, 5 or 7 characters modulo 8. Guava
+ * does not look at the bits a partly filled last group leaves over, and neither does this.
+ */
+export function base32SecretIsValid(text: string): boolean {
+  let clean = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charAt(i);
+    if (ch !== '-' && ch !== ' ' && ch !== '\t' && ch !== '\n' && ch !== '\r') {
+      clean += ch;
+    }
+  }
+  clean = clean.trim().toUpperCase();
+  while (clean.length > 0 && clean.charAt(clean.length - 1) === '=') {
+    clean = clean.substring(0, clean.length - 1);
+  }
+  if (clean.length === 0) {
+    return false;
+  }
+  for (let i = 0; i < clean.length; i++) {
+    if (b32Value(clean.charAt(i)) < 0) {
+      return false;
+    }
+  }
+  const rem = clean.length % 8;
+  return rem === 0 || rem === 2 || rem === 4 || rem === 5 || rem === 7;
+}
+
 export function base32Encode(data: Uint8Array): string {
   let out = '';
   let buffer = 0;

@@ -5,5 +5,7 @@
   "main": "",
   "author": "",
   "license": "",
-  "dependencies": {}
+  "dependencies": {
+    "libscrypt.so": "file:./src/main/cpp/types/libscrypt"
+  }
 }

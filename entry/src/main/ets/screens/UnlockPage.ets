@@ -5,9 +5,13 @@
 // overlay parts (ConfirmDialog, ContentDialog, BottomSheet, NavDrawer) go last in the Stack.
 // Push other screens with this.pathStack.pushPathByName(<name>, <string param>).
 import { common } from '@kit.AbilityKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 import { AppColors, Space } from '../theme/Theme';
 import { AppBar, PrimaryButton, TextField } from '../kit/Kit';
 import { VaultStore } from '../model/VaultStore';
+
+const DOMAIN = 0x0000;
+const TAG = 'Unlock';
 
 @ComponentV2
 export struct UnlockPage {
@@ -24,8 +28,8 @@ export struct UnlockPage {
 
   /**
    * Unlock the vault with what the user typed and go to the list. The scrypt runs on a worker, so this
-   * waits. On success: back to the list that is already below this screen, or on top of it when the app
-   * opened on Unlock.
+   * waits. On success the lock screen is *replaced* by the list: Back there must not come back to it.
+   * (When the vault was locked from the list the list is not below either: the lock action replaced it.)
    */
   private async submit(): Promise<void> {
     if (this.busy) {
@@ -44,15 +48,28 @@ export struct UnlockPage {
     if (this.pathStack.getAllPathName().includes('EntryList')) {
       this.pathStack.popToName('EntryList');
     } else {
-      this.pathStack.pushPathByName('EntryList', null);
+      this.pathStack.replacePathByName('EntryList', null, false);
     }
+  }
+
+  /**
+   * Back on the lock screen leaves the app, as the original's AuthActivity does: the vault is locked and
+   * nothing else in it can be reached. (The original's lock screen has no back arrow either.)
+   */
+  private handleBack(): boolean {
+    try {
+      (this.getUIContext().getHostContext() as common.UIAbilityContext).terminateSelf();
+    } catch (e) {
+      hilog.error(DOMAIN, TAG, 'leaving the app failed: %{public}s', JSON.stringify(e));
+    }
+    return true;
   }
 
   build() {
     NavDestination() {
       Stack({ alignContent: Alignment.BottomEnd }) {
         Column() {
-          AppBar({ title: $r('app.string.title_Unlock'), onBack: () => { this.pathStack.pop(); } })
+          AppBar({ title: $r('app.string.title_Unlock'), showBack: false })
           Scroll() {
             Column({ space: Space.xl }) {
               TextField({
@@ -91,6 +108,7 @@ export struct UnlockPage {
       .backgroundColor(AppColors.background)
     }
     .hideTitleBar(true)
+    .onBackPressed(() => this.handleBack())
     .id('page_Unlock')
   }
 }

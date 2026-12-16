@@ -15,6 +15,12 @@ import { VaultEntryData, entryCode } from '../model/VaultEntry';
 
 const DOMAIN = 0x0000;
 const TAG = 'EntryList';
+/**
+ * The menu is dismissed by the system with its own animation; a tap on an item that changes the screen
+ * in the same frame leaves the dismissing popup's shadow over the new screen for a moment. The action
+ * waits for the menu to be gone, and this is the longest it waits for the framework's onDisappear.
+ */
+const MENU_DISMISS_MS = 250;
 
 @ComponentV2
 export struct EntryListPage {
@@ -30,6 +36,9 @@ export struct EntryListPage {
   @Local sortMode: number = 0;
   @Local addShown: boolean = false;
   @Local deleteShown: boolean = false;
+  /** The menu's Lock was picked: run it once the menu has closed (see MENU_DISMISS_MS). */
+  private lockPending: boolean = false;
+  private lockTimer: number = -1;
   private copiedTimer: number = -1;
   /** A long press also lands as a click when the finger lifts; taps just after one are ignored. */
   private suppressTapUntil: number = 0;
@@ -45,6 +54,55 @@ export struct EntryListPage {
       clearTimeout(this.copiedTimer);
       this.copiedTimer = -1;
     }
+    if (this.lockTimer >= 0) {
+      clearTimeout(this.lockTimer);
+      this.lockTimer = -1;
+    }
+  }
+
+  /**
+   * Back on the list: a selection is left first; the list is the bottom screen of the vault, so Back
+   * on it leaves the app, as the original's MainActivity does. A screen pushed over the list (the
+   * editor) never reaches here: its own Back pops it.
+   */
+  private handleBack(): boolean {
+    if (this.selected.length > 0) {
+      this.selected = [];
+      return true;
+    }
+    if (this.pathStack.size() > 1) {
+      return false;
+    }
+    this.exitApp();
+    return true;
+  }
+
+  /** Leave the app (the original's MainActivity finishing): the system returns to the launcher. */
+  private exitApp(): void {
+    try {
+      (this.getUIContext().getHostContext() as common.UIAbilityContext).terminateSelf();
+    } catch (e) {
+      hilog.error(DOMAIN, TAG, 'leaving the app failed: %{public}s', JSON.stringify(e));
+    }
+  }
+
+  /** Lock the vault and show the lock screen: the list is replaced, so Back cannot return to it. */
+  private lockNow(): void {
+    VaultStore.getInstance().lock();
+    this.pathStack.replacePathByName('Unlock', null, false);
+  }
+
+  /** The menu is gone: run what its Lock was picked for, once. */
+  private applyPendingMenuAction(): void {
+    if (this.lockTimer >= 0) {
+      clearTimeout(this.lockTimer);
+      this.lockTimer = -1;
+    }
+    if (!this.lockPending) {
+      return;
+    }
+    this.lockPending = false;
+    this.lockNow();
   }
 
   private reload(): void {
@@ -209,7 +267,7 @@ export struct EntryListPage {
     IconButton({ symbol: Icons.sort, label: $r('app.string.sort_custom'), eid: 'sort_button', onTap: () => { this.sortShown = true; } })
       .bindMenu(this.sortShown, this.sortMenu, { onDisappear: () => { this.sortShown = false; } })
     IconButton({ symbol: Icons.more, label: $r('app.string.more_options'), eid: 'menu_button', onTap: () => { this.menuShown = true; } })
-      .bindMenu(this.menuShown, this.menu, { onDisappear: () => { this.menuShown = false; } })
+      .bindMenu(this.menuShown, this.menu, { onDisappear: () => { this.menuShown = false; this.applyPendingMenuAction(); } })
   }
 
   @Builder
@@ -259,8 +317,10 @@ export struct EntryListPage {
         .id('lock_action')
         .onClick(() => {
           this.menuShown = false;
-          VaultStore.getInstance().lock();
-          this.pathStack.pushPathByName('Unlock', null);
+          this.lockPending = true;
+          // The framework's onDisappear runs as the menu finishes closing; this covers the case where
+          // it does not come, so the tap is never swallowed.
+          this.lockTimer = setTimeout(() => { this.applyPendingMenuAction(); }, MENU_DISMISS_MS);
         })
     }
   }
@@ -399,6 +459,7 @@ export struct EntryListPage {
     }
     .hideTitleBar(true)
     .onShown(() => { this.reload(); })
+    .onBackPressed(() => this.handleBack())
     .id('page_EntryList')
   }
 }

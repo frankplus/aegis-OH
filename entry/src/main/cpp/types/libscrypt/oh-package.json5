@@ -1,0 +1,6 @@
+{
+  "name": "libscrypt.so",
+  "types": "./Index.d.ts",
+  "version": "1.0.0",
+  "description": "The port's native scrypt (RFC 7914), cryptoFramework having none."
+}

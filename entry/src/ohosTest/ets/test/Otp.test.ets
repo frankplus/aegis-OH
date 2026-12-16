@@ -5,6 +5,7 @@ import { describe, expect, it } from '@ohos/hypium';
 import { util } from '@kit.ArkTS';
 import { hotpCode, totpCode, steamCode, millisTillRotation } from '../../../main/ets/model/Otp';
 import { scrypt } from '../../../main/ets/model/Scrypt';
+import { scryptNative } from '../../../main/ets/model/NativeScrypt';
 import { base32Decode, base32Encode, hexEncode, hexDecode } from '../../../main/ets/model/Bytes';
 import { base64Encode, base64Decode } from '../../../main/ets/model/Base64';
 import { buildVaultFile, parseVaultFile, decryptVaultDb, unlockSlot, createPasswordSlot } from '../../../main/ets/model/Vault';
@@ -79,6 +80,26 @@ export default function otpTest() {
 
     it('scrypt_n1024_matches_scrypt_python', 0, () => {
       expect(hexEncode(scrypt(utf8('password'), utf8('NaCl'), 1024, 8, 1, 64))).assertEqual('27b418c674c769d12501fbb1f53bac32df6514c0f28d043872b148b348961a79057a6861cc3553246aa0ddb63bc074450b924022547a799538d603396835dd62');
+    });
+
+    // The app derives its keys with the native scrypt (libscrypt.so); the same RFC vectors pin it down,
+    // and the last case holds Aegis' own parameters to what an unlock may take on the device.
+    it('native_scrypt_matches_the_rfc_vectors', 0, () => {
+      expect(hexEncode(scryptNative(new Uint8Array(0), new Uint8Array(0), 16, 1, 1, 64))).assertEqual('77d6576238657b203b19ca42c18a0497f16b4844e3074ae8dfdffa3fede21442fcd0069ded0948f8326a753a0fc81f17e8d3e0fb2e0d3628cf35e20c38d18906');
+      expect(hexEncode(scryptNative(utf8('password'), utf8('NaCl'), 1024, 8, 1, 64))).assertEqual('27b418c674c769d12501fbb1f53bac32df6514c0f28d043872b148b348961a79057a6861cc3553246aa0ddb63bc074450b924022547a799538d603396835dd62');
+      expect(hexEncode(scryptNative(utf8('pleaseletmein'), utf8('SodiumChloride'), 16384, 8, 1, 64))).assertEqual('7023bdcb3afd7348461c06cd81fd38ebfda8fbba904f8e3ea9b543f6545da1f2d5432955613f0fcf62d49705242a9af9e61e85dc0d651e40dfcf017b45575887');
+    });
+
+    it('native_scrypt_at_aegis_parameters_is_quick', 0, () => {
+      const started: number = Date.now();
+      // The salt of the original's own encrypted test vault, password `test`: the same key the ArkTS
+      // implementation derives, and the one the vault below opens with.
+      const key = scryptNative(utf8('test'), hexDecode('27ea9ae53fa2f08a8dcd201615a8229422647b3058f9f36b08f9457e62888be1'), 32768, 8, 1, 32);
+      const took: number = Date.now() - started;
+      // The port's one slow operation: a native derivation at N=2^15 must be well under the ~9 s the
+      // ArkTS one took, or the unlock is the app's bottleneck.
+      expect(took < 3000).assertTrue();
+      expect(hexEncode(key)).assertEqual('228b205b4fc408d089f30c6f86e3b27af2beb9729389fd73a67b9cada9cf0bf1');
     });
 
     it('opens_the_originals_plain_vault', 0, () => {

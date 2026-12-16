@@ -9,170 +9,136 @@ Port of **Aegis Authenticator** v3.4.3 (beemdevelopment/Aegis) to OpenHarmony, b
   `def packageName` and reads `applicationId "${packageName}"` literally):
   `/tmp/opencode/aegis-analysis`. The reference recording's `repo` points here.
 - Release APK: `/home/francesco/Desktop/oniro/factory-apps/aegis/apk/aegis-v3.4.3.apk`.
-- Android emulator (recording): `emulator-5554` (AVD `factory-android`). OpenHarmony phone: `GS6EVCTU800927`.
+- Android emulator (recording): `emulator-5554` (AVD `factory-android`), *not running now*. OpenHarmony phone: `GS6EVCTU800927`.
 - Test vaults (password `test`): `app/src/test/resources/com/beemdevelopment/aegis/importers/aegis_plain.json`,
-  `aegis_encrypted.json` — both hold the **same 7 entries** (3 totp, 3 hotp, 1 steam).
+  `aegis_encrypted.json` — both hold the **same 7 entries** (3 totp, 3 hotp, 1 steam), in this order:
+  Deno/Mason (totp SHA1 6/30), SPDX/James (totp SHA256 7/20), Airbnb/Elijah (totp SHA512 8/50),
+  Issuu/James (hotp SHA1 6/counter 1), Air Canada/Benjamin (hotp SHA256 7/50), WWE/Mason (hotp SHA512 8/10300),
+  Boeing/Sophia (steam SHA1 5/30).
 
-## Recording notes
+## Recording notes (for a later session that records again)
 - Aegis' release build defaults `pref_secure_screen` to on (FLAG_SECURE), which blacks out every
-  screenshot. The capture is run with a wrapper adb on `ANDROID_HOME=/tmp/opencode/fake-sdk` that,
+  screenshot. The capture was run with a wrapper adb on `ANDROID_HOME=/tmp/opencode/fake-sdk` that,
   right after `factory capture`'s `pm clear`, writes `pref_secure_screen=false` into the app's
   shared prefs and keeps the emulator screen awake. **This one setting is not the app's default**;
-  the port keeps the original default (on).
+  the port keeps the original default (on) and does not have the setting yet (slice 4's Security screen).
 - The same wrapper maps the traversal's sample text `Factory sample` → `test`, so the recording's
   vault password is `test`.
-
-## Recording, second pass (the deep screens)
-`factory capture --continue` cannot get past a password-protected vault: `reach()` force-stops and
-restarts the app, which then shows the unlock screen, so every recorded state past it is unreachable.
-So the **deep** recording loads a *plain* test vault (`aegis_plain.json`, the same 7 accounts as the
-encrypted one, no password) straight into the app's `files/aegis.json` (the emulator is rooted), and
-the traversal explores the list, its menus and the settings screens unlocked. The intro's password
-screens ARE recorded (the fresh pass), with `test` typed. The port keeps password unlock as a feature;
-its spec's `seed` builds a plain vault with the same 7 accounts so `opens: EntryList` holds.
+- **Deep screens** (`factory capture --continue` cannot get past a password-protected vault): the deep
+  recording loads a *plain* test vault (`aegis_plain.json`, the same 7 accounts) into the app's
+  `files/aegis.json` on the rooted emulator, and the traversal explores the list, its menus and the
+  settings screens unlocked. The port's spec `seed` builds the same 7 accounts by hand (`opens: Unlock`).
+  Recorded states are s01…s21; the list's own is **s06**, the editor's **s21**.
 
 ## Factory bugs found (report at the end)
-- `factory scope seed`/`capture` on Aegis: the static analyzer returns `${packageName}` as the
-  package name (Groovy variable in `applicationId`/`namespace`), so capture drives adb with the
-  literal `${packageName}` and records nothing. Worked around with the analysis copy above.
+- `factory scope seed`/`capture` on Aegis: the static analyzer returns `${packageName}` as the package
+  name (a Groovy variable in `applicationId`/`namespace`), so capture drives adb with the literal
+  `${packageName}` and records nothing. Worked around with the analysis copy above.
 - `factory capture`: the log line "traversing ${packageName} from X" is a template bug (`${pkg}` in a
   non-template string in `packages/factory-android/src/capture.ts:208`).
-- The emulator screen sleeping makes `am start` never resume the activity (capture records the
-  launcher); `svc power stayon true` is needed.
+- The emulator screen sleeping makes `am start` never resume the activity; `svc power stayon true` is needed.
+- **The kit's icon-only controls carry no accessibility label**: `Kit.ets`'s `IconButton` and `DataRow`
+  do `accessibilityText(this.label as string)` on a `ResourceStr`, so every icon action (the AppBar's
+  actions and its leading back/close/menu, the FAB) is unlabelled — `factory verify` reports it as an
+  `unlabelled_control` finding on each screen (quality labels 0.63). `factory scaffold own Kit.ets` is
+  refused ("the kit is the factory's"), so a port cannot fix it. The fix is one line in the kit:
+  resolve the Resource with `resourceManager.getStringSync(label.id)` or pass the Resource to the
+  `accessibilityText(text: Resource)` overload.
+- `factory verify`'s staleness check ignores native sources: editing `entry/src/main/cpp/*` marks the
+  last verification stale ("which is not a source of the app") and `factory review judge` refuses to
+  judge until a verification runs again.
 
-## Slice progress
-- **Slice 1 (built, verified, committed)**: Intro, Unlock, EntryList, EntryEditor + the data layer + unit
-  tests. `factory verify --device GS6EVCTU800927 --full`: NOTHING FAILED — 15/15 flows, 13/13 unit
-  cases; the seed builds the original's test vault (7 accounts) by hand and is photographed as the
-  recorded state s06. The review's layout gaps that are still open: the "Changes are not backed up"
-  banner and the sort button (slice 2/3), the entry icon (slice 3), the original's TextDrawable avatar
-  letters (the port draws text).
-- **Next (slice 2)**: the settings screen and its category screens; export/import of Aegis vaults
-  (plain and encrypted) and the Import & Export screen; automatic backups + the Backups screen.
-  Needs a second recording pass on the emulator for the settings screens (`factory capture --continue`,
-  the app left on Preferences), and the settings strings.
+## Slice 1 — done (built, verified, committed)
+Intro, Unlock, EntryList, EntryEditor + the data layer + the native scrypt + unit tests.
+`factory verify --device GS6EVCTU800927 --full`: NOTHING FAILED — 26/26 flows (22 F-points and the 4
+routes), 15/15 unit cases; the seed builds the original's 7 accounts by hand and is photographed as
+state **s06**. `factory scope`: **5 of 25 features in scope verified — every feature of slice 1**.
+Score 0.761 (M1 0.75, M2 1.00, M3 1.00, M4 1.00, M5 0.22, M7 0.39 — M5/M7 are the recording coverage
+of the screens of later slices); quality Q 0.961 (labels 0.63, the kit's unlabelled icons).
 
-## Slice plan
-1. **Core**: intro wizard, password unlock/lock, the entry list with codes, add/edit by hand, entry
-   actions (copy, favourite, select all, delete).
-2. **Settings shell + data portability**: the settings screen and its categories, export/import Aegis
-   vaults (plain + encrypted, scrypt + AES-256-GCM), the Import & Export screen, import entries,
-   automatic backups + the Backups screen.
-3. **Find & organize**: scan a QR (camera/from an image), transfer by QR, groups, icons, sort, search.
-4. **Security & look settings**: biometric unlock, auto-lock, the Security/Appearance/Behaviour/
-   Icon packs/Audit log screens, About & licences.
+### What slice 1 now holds, beyond the first pass
+- **Back navigation, as the original**: the list and the lock screen are the bottom of the vault, so
+  Back on either *leaves the app* (`.onBackPressed` → `terminateSelf()`); a selection is left first.
+  Lock (the list's menu) and unlock *replace* the screen instead of pushing it, so Back can never come
+  back to the lock screen or to the list. The intro wizard pushes the list on the home page, and Back
+  there leaves the app too (the wizard does not come back: on a later launch the home pushes Unlock).
+  The lock screen no longer draws a back arrow (the original's AuthActivity has no toolbar).
+- **The secret is checked as the original does** (`Bytes.base32SecretIsValid`): strip `-`/space/tab,
+  upper-case, take the trailing `=` padding off, then Guava's base32 rules — only `A-Z2-7` and a length
+  of 0/2/4/5/7 modulo 8 (verified against Guava 33.4 `BaseEncoding.base32()` on its edge cases:
+  `MZX`/`M`/`MZXW6Y=` are refused, `MZXW6`, `MZ`, `MZXW6====`, `26`-char secrets are accepted). The
+  editor shows the original's message `Secret is not valid base32.` (`editor_secret_invalid`).
+- **scrypt is native** (`entry/src/main/cpp/scrypt.c` + `napi_scrypt.cpp` → `libscrypt.so`; RFC 7914
+  in C: SHA-256, HMAC, PBKDF2 c=1, Salsa20/8, BlockMix, ROMix). Measured on GS6EVCTU800927:
+  **8.8 s → 88 ms** for N=2^15 r=8 p=1 dkLen=32 (verify log `I A00000/Vault: scrypt took 88 ms`;
+  the ArkTS implementation is kept as the fallback in `Scrypt.ets`). It still runs in a task pool
+  worker (`ScryptTask.ets` calls the native lib and falls back to ArkTS); `Vault.scryptAsync` logs
+  `scrypt took NN ms`, and F18 observes it.
+- **The editor's menu is the original's**: Reset usage count (with its dialog and the advanced
+  section's read-only Usage count row) and Delete. The reset proves itself in F20 (`text=1` → `text=0`).
+- The list's menu's Lock runs *after* the menu is gone (`MENU_DISMISS_MS`), so the screen never changes
+  while the popup dismisses (finding 4; see the open question).
 
-Out of scope: importing from other 2FA apps, panic trigger, share intent, exit, quick-settings tiles
-(see `factory scope`).
+### Spec (F-points)
+F1–F11 as before, plus:
+F12 Back on the list leaves the app · F13 after the wizard Back does not bring the intro back ·
+F14 Back leaves the selection · F15 Back from the editor returns to the list without saving ·
+F16 Back on the lock screen leaves the app · F17 an invalid secret is refused with the original's
+message and Save stays off · F18 the unlock's log line says the native derivation is under a second ·
+F19 the frames of the reminder bar hold still after the menu closes (finding 4) · F20 Reset usage
+count · F21 Delete in the editor's menu · F22 the standard algorithms (a TOTP window moves, a HOTP
+moves on its counter — `entry_code_3` is `178 033` at counter 2, the seed's HOTP is at 1, see
+`/tmp/opencode/hotp.mjs` for the counter/code table).
+Part `setting:pref_password_reminder_freq` is **left out with a reason** (the reminder is set on the
+Security screen, which slice 4 builds).
 
-## For the screens still to be written (workers: read this)
+## Device notes (GS6EVCTU800927)
+- `terminateSelf()` from a NavDestination's `onBackPressed` works and the walker sees the app go (the
+  `wait … gone` steps pass); after it, a `relaunch` step or the next flow starts the app again.
+- `keyEvent Back` with the soft keyboard up closes the keyboard, not the page: a flow that presses Back
+  must not type into a field first (F15/F16 avoid it; type then use a visible button instead).
+- The walker photographs and reads the app fine after the app was terminated.
+- Driving the device by hand (no factory): `oniro-app input --type click --selector "id=…"`,
+  `oniro-app dump layout --flat`, `oniro-app screenshot --burst 6 --interval 500 --contact-sheet`
+  (per-frame diffs; how finding 4 was checked).
+- The phone's app data can be read and written from the shell:
+  `/data/app/el2/100/base/com.oniro.factory.aegis/haps/entry/files/aegis.json` (`hdc file recv/send`,
+  `rm`) — handy for putting a known vault in place. Note the vault's password is whatever was last set,
+  so after playing by hand re-run the seed (or delete the file).
 
-### The data layer (written; import from `../model/…`)
-- `VaultStore.getInstance()` — `init(context)` (call it in `aboutToAppear` with
-  `this.getUIContext().getHostContext() as common.Context`), `isSetUp()`, `isEncrypted()`,
-  `isLocked()`, `isUnlocked()`, **`create(password): Promise<void>`** (empty password = a plain vault;
-  unlocks it), **`unlock(password): Promise<boolean>`**, `lock()`, `getEntries()`, `getEntry(uuid)`,
-  `getGroups()`, `newEntry()`, `put(entry)`, `deleteEntries(uuids)`, `setFavorite(uuid, bool)`,
-  `markUsed(uuid, nowMs)`, `save()`, `getRevision()`. `create` and `unlock` **await** — scrypt runs at
-  Aegis' parameters (N=2^15) and takes about a second, so it is done in a task pool worker
-  (`model/ScryptTask.ets`); running it on the UI thread makes the system kill the app (APP_INPUT_BLOCK).
-- `VaultEntryData` (model/VaultEntry): uuid, name, issuer, note, favorite, type ('totp'|'hotp'|'steam'),
-  secret (base32), algo ('SHA1'|'SHA256'|'SHA512'), digits, period, counter, icon, groups, usageCount,
-  lastUsedTimestamp; `copy()`; `entryCode(entry, nowMs)` gives the current code;
-  `millisTillRotation(period, nowMs)` (model/Otp). The vault reads/writes the Aegis file format itself;
-  a screen never touches the file.
+## Out of scope (rows and reasons, as `factory scope` shows them)
+Importing from other 2FA apps, panic trigger, share intent, exit/minimise (later);
+quick-settings tiles (never: OpenHarmony has no API for a third-party app's own quick-settings tiles).
 
-### Strings
-`resources/base/element/string.json` already holds every text these three screens need (`welcome`,
-`app_description`, `import_vault`, `import_vault_hint`, `choose_authentication_method`,
-`authentication_method_*`, `set_password`, `set_password_confirm`, `show_password`,
-`password_equality_error`, `done`, `next`, `unlock`, `invalid_password`, `unlock_vault_error*`,
-`name`, `issuer`, `secret`, `note`, `group`, `advanced`, `type`, `algorithm_hint`, `digits`,
-`period_hint`, `counter`, `save`, `action_delete`, `delete_entry`, `delete_entry_description`,
-`title_activity_edit_entry`, `add_entry_title`, `type_totp`, `type_hotp`, `type_steam`,
-`algorithm_sha1|sha256|sha512|md5`, `usage_count`). **Do not edit `string.json` except to append a
-name that starts with your screen's own prefix** (`intro_`, `unlock_`, `editor_`) — three screens are
-written at once and two definitions of one name cannot both be kept. Report any missing name instead
-of adding it under someone else's prefix.
+## Open
+- **Q3, Q4** (capture): the recording of the original stops at the camera permission (s10) and at a
+  sign-in (s21); what is behind those is built from the code alone. Held: the port has no picture to
+  compare the scanner (slice 3) and the deep editor state to.
+- **Q5**: finding 4 (the list's menu leaves its shadow on screen for a few seconds) does **not**
+  reproduce on the phone: closing the overflow menu, the sort menu and the add sheet leaves the screen
+  static within 500 ms (6-frame burst: 0.2–0.6 % of pixels change, then nothing; no dark region in the
+  frames), before the deferred close was added. Held: the deferred close stays and F19 guards the frames.
+- The kit's unlabelled icon controls (see Factory bugs) — not fixable from the port.
 
-### The Intro screen (IntroPage)
-Steps inside the one page (the walker only knows `page_Intro`), in order:
-1. Welcome: `id=intro_welcome` (the text `app_description`), `id=intro_import`, `id=intro_next`.
-2. Security: `id=security_password`, `id=security_biometric`, `id=security_none` (ChoiceRows), the
-   texts `choose_authentication_method` and `authentication_method_explanation`, `id=intro_next`,
-   `id=intro_back`.
-3. Password (both fields on this one step, as the original's SecuritySetupSlide has them):
-   `id=intro_password` (TextField, hint `set_password`), `id=intro_password_confirm` (TextField, hint
-   `set_password_confirm`), `id=show_password` (a toggle that reveals both), `id=intro_next`,
-   `id=intro_back`.
-The `id=intro_next` on the password step creates the vault (`VaultStore.create(password)`; an empty
-password when `security_none` was chosen) and pushes `EntryList`. **On appearing, if a vault is
-already set up** (`VaultStore.getInstance().isSetUp()`): push `Unlock` (if `isLocked()`) or
-`EntryList`, once — a fresh launch must land on the unlock screen, not the wizard. `id=intro_next`
-exists on every step; the walker clicks it after its setup steps, so the last one must finish the
-wizard.
-
-### The Unlock screen (UnlockPage)
-`id=unlock_password` (TextField, password type, hint `set_password`), `id=unlock_submit`
-(PrimaryButton, `unlock`), an error line for a wrong password (`invalid_password`). On submit call
-`VaultStore.getInstance().unlock(password)`; on success, if the stack already holds `EntryList` below
-(`this.pathStack.getAllPathName().includes('EntryList')`) then `popToName('EntryList')`, else
-`pushPathByName('EntryList', null)`. The scrypt call blocks, which is accepted for this slice.
-
-### The EntryEditor screen (EntryEditorPage)
-Opens for `param` = '' (new) or an entry uuid. Fields: `id=entry_name` (hint `name`),
-`id=entry_issuer` (hint `issuer`), `id=entry_secret` (hint `secret`), `id=entry_note` (hint `note`).
-The AppBar's action is `id=save_entry` (Save); its overflow has `id=delete_entry`. A row
-`id=advanced_toggle` (text `advanced`) shows/hides: `id=entry_type` (opens a BottomSheet with
-`id=type_totp`, `id=type_hotp`, `id=type_steam`), `id=entry_algo` (BottomSheet with `id=algo_sha1`,
-`id=algo_sha256`, `id=algo_sha512`, `id=algo_md5`), `id=entry_digits`, and one of `id=entry_period`
-(shown for totp/steam, hint `period_hint`) or `id=entry_counter` (shown for hotp, hint `counter`).
-Save writes through `VaultStore.put(entry)` and pops. The **advanced section must be reachable and its
-fields usable with the soft keyboard up** (the seed types into them). The plain fields must be there
-when the page opens (its `mustShow`); the ids must match exactly.
-
-## scrypt on the phone (measured, 2026-12-16, GS6EVCTU800927)
-The debug HAP ArkTS runtime is ~100× slower than node's JIT for this loop, so scrypt at Aegis'
-parameters is the port's one slow operation. Measured after optimizing (rotations inlined, BlockMix
-unrolled into locals, no per-call allocations, buffers rotated instead of copied):
-`scrypt N=2^15 r=8 p=1 ≈ 8.8 s`; `N=1024 ≈ 0.3 s`. It runs in a task pool worker
-(`model/ScryptTask.ets`) — on the UI thread the system kills the app (APP_INPUT_BLOCK).
-An unlock is therefore ~9 s. `VaultStore.create/unlock` are async and the two screens that call them
-await; the walker's default 10 s step timeout is only just met, so **nothing may make the scrypt
-slower**. `createPasswordSlot(password, masterKey, uuid, n = 2^15)` takes an n for the tests.
-
-## Lessons this port learned (worth keeping)
-- **Never put a value that changes every second in a `Repeat`/`ForEach` key.** With the list's ticker
-  in the key, every row was rebuilt each second; under the walker's long press the stale handlers of
-  several rows fired for one touch (four row taps in a second, on rows 0 and 6), so the selection was
-  built and torn down before its action could be tapped. Each `EntryRow` now ticks itself and the key
-  is `uuid_selected_favorite`.
-- **A long press read from `onTouch` (Down/Up with the duration), not `LongPressGesture` beside
-  `.onClick`.** The gesture never fired for the walker's long click, and the lift landed as a click
-  that undid the selection.
-- **scrypt must run in a task pool worker** (see above): on the UI thread the system kills the app
-  (`APP_INPUT_BLOCK`).
-
-- **A row draws a mutated field through its own primitive `@Param`, not through the object.** A row
-  whose `@Param entry` is the same object does not re-render when a field of it changes (the
-  favourite mark never appeared); `favorite` is passed apart from `entry`.
-- **`VaultStore.create()`/`save()` must re-read the file's header they wrote.** The db's nonce and tag
-  are fresh with every save; keeping the in-memory `file` from `create()` made a later `unlock` decrypt
-  with stale parameters ("vault decrypt failed").
-
-- **A selection `Checkbox` in a row is display-only.** With `onChange` it fights the row's own touch
-  (setting `.select()` fired the handler, which toggled the selection back) — the boxes showed states
-  the count did not; give it `.hitTestBehavior(HitTestMode.None)` and let the row's touch decide.
-- **Build an array from a `@Local` observed array with a loop, not `.map()`** — the select-all left
-  the selection at one row.
-
-## Vault contract (from the original)
-- `vault.File` JSON: `{version:1, header:{slots, params}, db}`. Header empty → `db` is the plain
-  vault object; else `db` is base64(AES-256-GCM ciphertext) and `params` = `{nonce, tag}` (hex).
-- AES/GCM: key 32B, nonce 12B, tag 16B stored separately (ciphertext || tag on the wire).
-- PasswordSlot: `key` = hex(ciphertext of the 32B master key), `key_params` = {nonce, tag};
-  the key is scrypt(password UTF-8, salt, n=2^15, r=8, p=1, dklen=32).
-- Vault db: `{version:3, entries:[…], groups:[…], icons_optimized:bool}` (v1 files only have entries).
-  Entry: `{type, uuid, name, issuer, note, favorite, icon, info:{secret(base32), algo, digits, period|counter}}`.
-- OTP: HOTP = HMAC(algo, counter BE 64-bit) → dynamic truncation; TOTP counter = floor(secs/period);
-  Steam = same but base-26 alphabet `23456789BCDFGHJKMNPQRTVWXY`, 5 chars.
+## For slice 2 (settings shell + data portability)
+- The original's settings: `app/src/main/res/xml/preferences.xml` is a flat screen whose entries are
+  `<Preference android:fragment=…>` links to Appearance, Behaviour, Icon packs, Security, Backups,
+  Import & Export, Audit log; each has its own `preferences_<category>.xml`, and
+  `preferences_import_export.xml` is the one nested screen. Its rows and strings:
+  `pref_import` → "Import from file"/"Import tokens from a file", `pref_export` → "Export"/"Export the vault",
+  `pref_google_auth_style_export` → "Export for Google Authenticator"/"Generates export QR codes
+  compatible with Google Authenticator", section title `pref_section_import_export_title` = "Import & Export";
+  backups rows in `preferences_backups.xml` (`pref_backups_title` "Automatically back up the vault",
+  `pref_backups_reminder_title` "Backup reminder", `pref_backups_versioning_strategy_title` "Backup strategy",
+  `pref_backups_location_title` "Backup location", `pref_backups_trigger_title` "Trigger backup",
+  `pref_backups_versions_title` "Number of versions to keep").
+- The vault-file contract is already implemented and unit-tested (`model/Vault.ets`): `parseVaultFile`,
+  `buildVaultFile`, `decryptVaultDb`, `createPasswordSlot(Async)`, `unlockSlot(Async)`,
+  `aesGcmEncrypt/Decrypt`, scrypt at n=2^15 r=8 p=1. Export/import is file I/O + the picker over it.
+  The native scrypt is what makes an import of an encrypted vault quick.
+- The reminder bar's `card_error` in the original is a *button* that opens the backups settings
+  (`factory review` says so); slice 2 should make it tappable and conditional on un-backed-up changes.
+- Preferences on OpenHarmony: `@kit.ArkData` preferences; keep `VaultStore` as the only writer of the
+  vault file. `EntryBackupAbility` exists (the app's own backup) but Aegis' backups are its own
+  scheme (files in a chosen location), not the platform's.
+- The `string.json` rule stands: append only names that start with your own screen's prefix.

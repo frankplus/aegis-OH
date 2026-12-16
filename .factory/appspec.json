@@ -305,7 +305,10 @@
       ],
       "given": "seed",
       "trajectory": "s21",
-      "feature": "add-or-edit-an-entry-by-hand"
+      "feature": "add-or-edit-an-entry-by-hand",
+      "parts": [
+        "menu:menu_action_mode/action_edit"
+      ]
     },
     {
       "id": "F6",
@@ -493,6 +496,397 @@
       "parts": [
         "menu:menu_main/action_lock"
       ]
+    },
+    {
+      "id": "F12",
+      "screen": "EntryList",
+      "description": "Back on the entry list leaves the app: the intro and the lock screen do not come back.",
+      "steps": [
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 1500
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Unlock",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "the-entry-list-and-one-time-codes"
+    },
+    {
+      "id": "F13",
+      "screen": "Intro",
+      "description": "After the wizard, Back does not bring the intro or the lock screen back.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "click",
+          "selector": "id=security_password"
+        },
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password",
+          "text": "test"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password_confirm",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=intro_next",
+          "expect": "id=empty_state"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 1500
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Unlock",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList",
+          "gone": true
+        }
+      ],
+      "feature": "first-run-setup-the-intro-wizard"
+    },
+    {
+      "id": "F14",
+      "screen": "EntryList",
+      "description": "Back leaves the selection before it leaves the list.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "wait",
+          "selector": "id=selection_count"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList"
+        },
+        {
+          "action": "wait",
+          "selector": "id=menu_button"
+        },
+        {
+          "action": "wait",
+          "selector": "id=selection_count",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete"
+    },
+    {
+      "id": "F15",
+      "screen": "EntryEditor",
+      "description": "Back from the editor returns to the list and what was changed there is not saved.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=advanced_toggle"
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_type"
+        },
+        {
+          "action": "click",
+          "selector": "id=type_hotp"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_refresh_0",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "add-or-edit-an-entry-by-hand"
+    },
+    {
+      "id": "F16",
+      "screen": "Unlock",
+      "description": "Back on the lock screen leaves the app.",
+      "steps": [
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 1500
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Unlock",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "unlock-the-vault-with-a-password-and-lock-it-again"
+    },
+    {
+      "id": "F17",
+      "screen": "EntryEditor",
+      "description": "A secret the original refuses is refused with the original's message and Save stays off.",
+      "steps": [
+        {
+          "action": "inputText",
+          "selector": "id=entry_secret",
+          "text": "MZX"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_secret_error"
+        },
+        {
+          "action": "wait",
+          "selector": "id=save_entry,enabled=false"
+        }
+      ],
+      "given": "seed",
+      "feature": "add-or-edit-an-entry-by-hand"
+    },
+    {
+      "id": "F18",
+      "screen": "Unlock",
+      "description": "The unlock derives its key natively and is over in under a second.",
+      "steps": [
+        {
+          "action": "inputText",
+          "selector": "id=unlock_password",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=unlock_submit",
+          "expect": "id=entry_list",
+          "observe": {
+            "with": "log",
+            "pattern": "scrypt took [0-9]{1,3} ms",
+            "expect": "appears",
+            "withinMs": 8000
+          }
+        }
+      ],
+      "given": "seed",
+      "feature": "unlock-the-vault-with-a-password-and-lock-it-again"
+    },
+    {
+      "id": "F19",
+      "screen": "EntryList",
+      "description": "Closing the list menu leaves the list as it was: nothing of the menu stays on screen.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=menu_button"
+        },
+        {
+          "action": "wait",
+          "selector": "id=lock_action"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 600,
+          "observe": {
+            "with": "frames",
+            "selector": "id=text_error_bar",
+            "expect": "stays",
+            "forMs": 2500,
+            "samples": 4
+          }
+        },
+        {
+          "action": "wait",
+          "selector": "id=lock_action",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-entry-list-and-one-time-codes",
+      "note": "the frames of the reminder bar hold still once the menu is gone; a menu shadow over it would move them"
+    },
+    {
+      "id": "F20",
+      "screen": "EntryList",
+      "description": "Reset usage count sets the entry usage back to zero.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=entry_row_0",
+          "expect": "text*=Copied"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryEditor"
+        },
+        {
+          "action": "click",
+          "selector": "id=advanced_toggle"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_usage_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=editor_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=reset_usage_count"
+        },
+        {
+          "action": "click",
+          "selector": "text=Yes"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_usage_count,text=0"
+        }
+      ],
+      "given": "seed",
+      "feature": "add-or-edit-an-entry-by-hand",
+      "parts": [
+        "menu:menu_edit/action_reset_usage_count"
+      ]
+    },
+    {
+      "id": "F21",
+      "screen": "EntryList",
+      "description": "Delete in the editor's menu removes the entry from the list.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryEditor"
+        },
+        {
+          "action": "click",
+          "selector": "id=editor_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=delete_entry"
+        },
+        {
+          "action": "click",
+          "selector": "text=Delete"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList"
+        },
+        {
+          "action": "wait",
+          "selector": "text*=Deno",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "add-or-edit-an-entry-by-hand",
+      "parts": [
+        "menu:menu_edit/action_delete"
+      ]
+    },
+    {
+      "id": "F22",
+      "screen": "EntryList",
+      "description": "The list generates the standard algorithms: the seed holds a TOTP, a HOTP and a Steam entry, a TOTP window moves and a HOTP moves on when its counter does.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=entry_code_0"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_code_3"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_code_6"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_row_0",
+          "observe": {
+            "with": "frames",
+            "selector": "id=entry_row_0",
+            "expect": "changes",
+            "forMs": 2500,
+            "samples": 3
+          }
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_row_3",
+          "expect": "id=entry_code_3,text=178 033"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-entry-list-and-one-time-codes",
+      "parts": [
+        "doc:README.md#features/supports-industry-standard-algorithms"
+      ],
+      "note": "entry_code_0/3/6 are the seed's TOTP, HOTP and Steam entries; the TOTP row's window moves every second and the HOTP's code changes to the next counter when it is copied."
     }
   ],
   "seed": {

@@ -832,7 +832,14 @@
         "menu:menu_main/action_lock"
       ],
       "files": [],
-      "without": [],
+      "without": [
+        {
+          "ref": "setting:pref_password_reminder_freq",
+          "why": "The reminder is a setting (its frequency) on the Security screen, which slice 4 builds; the lock screen itself is proven by F1 (unlock), F11 (lock) and F16 (Back leaves the app). Nothing on the lock screen reads a reminder interval yet.",
+          "by": "agent",
+          "at": "2026-12-16T21:44:59.071Z"
+        }
+      ],
       "proposed": {
         "status": "in",
         "reason": "The app's gate: without it nothing else in the vault can be reached. Password unlock, the password reminder and the manual Lock action.",

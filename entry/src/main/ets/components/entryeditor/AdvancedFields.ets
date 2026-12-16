@@ -11,6 +11,9 @@ export struct AdvancedFields {
   @Param digits: string = '6';
   @Param period: string = '30';
   @Param counter: string = '0';
+  /** The entry's usage count and whether it is shown at all (the original hides it for a new entry). */
+  @Param usageCount: string = '0';
+  @Param showUsage: boolean = false;
   @Event onOpenType: () => void = () => {
   };
   @Event onOpenAlgo: () => void = () => {
@@ -106,6 +109,22 @@ export struct AdvancedFields {
       }
       .width('100%')
       .alignItems(VerticalAlign.Top)
+
+      // The original's "Usage count" field, read-only: what the entry's usage is, and what the overflow's
+      // "Reset usage count" sets back to zero. The kit's field cannot be shown disabled, so it is a row.
+      if (this.showUsage) {
+        Column() {
+          ListRow({
+            title: $r('app.string.usage_count'),
+            value: this.usageCount,
+            valueId: 'entry_usage_count',
+            eid: 'entry_usage_row',
+          })
+        }
+        .width('100%')
+        .backgroundColor(AppColors.surface)
+        .borderRadius(Radius.l)
+      }
     }
     .width('100%')
     .alignItems(HorizontalAlign.Start)
