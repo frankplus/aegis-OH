@@ -101,6 +101,7 @@ export struct EntryRow {
               .fontColor(AppColors.textPrimary)
               .maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
+              .layoutWeight(1)
             if (this.entry.issuer.length > 0 && this.entry.name.length > 0) {
               Text(`(${this.entry.name})`)
                 .id(`entry_subtitle_${this.index}`)
@@ -108,6 +109,7 @@ export struct EntryRow {
                 .fontColor(AppColors.textSecondary)
                 .maxLines(1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
+                .constraintSize({ maxWidth: '60%' })
             }
           }
           .width('100%')

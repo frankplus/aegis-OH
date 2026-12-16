@@ -387,6 +387,14 @@
     {
       "name": "refresh_code",
       "value": "Generate the next code"
+    },
+    {
+      "name": "backup_reminder_bar_message",
+      "value": "Changes are not backed up"
+    },
+    {
+      "name": "backup_reminder_bar_hint",
+      "value": "Set up automatic backups in the settings menu to keep your accounts safe"
     }
   ]
 }

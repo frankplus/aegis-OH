@@ -51,6 +51,10 @@
     {
       "name": "avatar_text",
       "value": "#FFFFFF"
+    },
+    {
+      "name": "warning_soft",
+      "value": "#4A2C2C"
     }
   ]
 }

@@ -25,6 +25,9 @@ export struct EntryListPage {
   @Local query: string = '';
   @Local copiedShown: boolean = false;
   @Local menuShown: boolean = false;
+  @Local sortShown: boolean = false;
+  /** The original's sort modes, in its menu's order. */
+  @Local sortMode: number = 0;
   @Local addShown: boolean = false;
   @Local deleteShown: boolean = false;
   private copiedTimer: number = -1;
@@ -54,6 +57,32 @@ export struct EntryListPage {
       this.entries = all.filter((e) =>
       e.issuer.toLowerCase().includes(q) || e.name.toLowerCase().includes(q));
     }
+    this.sortEntries();
+  }
+
+  /** The list's order: the original's Custom is the vault's own order; the rest sort a copy. */
+  private sortEntries(): void {
+    const mode = this.sortMode;
+    if (mode === 0) {
+      return;
+    }
+    const byName = (a: VaultEntryData, b: VaultEntryData): number => a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+    const byIssuer = (a: VaultEntryData, b: VaultEntryData): number => a.issuer.toLowerCase().localeCompare(b.issuer.toLowerCase());
+    const copy = this.entries.slice();
+    if (mode === 1) {
+      copy.sort(byName);
+    } else if (mode === 2) {
+      copy.sort((a, b) => byName(b, a));
+    } else if (mode === 3) {
+      copy.sort(byIssuer);
+    } else if (mode === 4) {
+      copy.sort((a, b) => byIssuer(b, a));
+    } else if (mode === 5) {
+      copy.sort((a, b) => b.usageCount - a.usageCount);
+    } else if (mode === 6) {
+      copy.sort((a, b) => b.lastUsedTimestamp - a.lastUsedTimestamp);
+    }
+    this.entries = copy;
   }
 
   private isSelected(uuid: string): boolean {
@@ -156,10 +185,62 @@ export struct EntryListPage {
   }
 
   @Builder
+  sortMenu() {
+    Menu() {
+      MenuItem({ content: $r('app.string.sort_custom') }).id('menu_sort_custom').onClick(() => { this.chooseSort(0); })
+      MenuItem({ content: $r('app.string.sort_alphabetically_name') }).id('menu_sort_alphabetically_name').onClick(() => { this.chooseSort(1); })
+      MenuItem({ content: $r('app.string.sort_alphabetically_name_reverse') }).id('menu_sort_alphabetically_name_reverse').onClick(() => { this.chooseSort(2); })
+      MenuItem({ content: $r('app.string.sort_alphabetically') }).id('menu_sort_alphabetically').onClick(() => { this.chooseSort(3); })
+      MenuItem({ content: $r('app.string.sort_alphabetically_reverse') }).id('menu_sort_alphabetically_reverse').onClick(() => { this.chooseSort(4); })
+      MenuItem({ content: $r('app.string.sort_usage_count') }).id('menu_sort_usage_count').onClick(() => { this.chooseSort(5); })
+      MenuItem({ content: $r('app.string.sort_last_used') }).id('menu_sort_last_used').onClick(() => { this.chooseSort(6); })
+    }
+  }
+
+  private chooseSort(mode: number): void {
+    this.sortShown = false;
+    this.sortMode = mode;
+    this.sortEntries();
+  }
+
+  @Builder
   barActions() {
+    IconButton({ symbol: Icons.sort, label: $r('app.string.sort_custom'), eid: 'sort_button', onTap: () => { this.sortShown = true; } })
+      .bindMenu(this.sortShown, this.sortMenu, { onDisappear: () => { this.sortShown = false; } })
     IconButton({ symbol: Icons.search, label: $r('app.string.search'), eid: 'search_button', onTap: () => { this.searchShown = !this.searchShown; } })
     IconButton({ symbol: Icons.more, label: $r('app.string.more_options'), eid: 'menu_button', onTap: () => { this.menuShown = true; } })
       .bindMenu(this.menuShown, this.menu, { onDisappear: () => { this.menuShown = false; } })
+  }
+
+  @Builder
+  backupBanner() {
+    Column() {
+      Row({ space: Space.m }) {
+        SymbolGlyph(Icons.warning).fontSize(Size.icon).fontColor([AppColors.danger])
+        Column({ space: Space.xs }) {
+          Text($r('app.string.backup_reminder_bar_message'))
+            .id('text_error_bar')
+            .fontSize(Type.body)
+            .fontWeight(FontWeight.Medium)
+            .fontColor(AppColors.textPrimary)
+            .width('100%')
+          Text($r('app.string.backup_reminder_bar_hint'))
+            .fontSize(Type.secondary)
+            .fontColor(AppColors.textSecondary)
+            .width('100%')
+        }
+        .alignItems(HorizontalAlign.Start)
+        .layoutWeight(1)
+      }
+      .id('card_error')
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+      .padding(Space.l)
+      .backgroundColor($r('app.color.warning_soft'))
+      .borderRadius(Radius.m)
+    }
+    .width('100%')
+    .padding({ left: Space.l, right: Space.l, bottom: Space.s })
   }
 
   @Builder
@@ -233,6 +314,12 @@ export struct EntryListPage {
           if (this.searchShown) {
             this.searchBar()
           }
+          // The original's reminder that the vault's changes are not backed up. Until the backups
+          // slice exists nothing is backed up, so it is always shown; slice 2 makes it conditional and
+          // lets it open the backup settings.
+          if (this.entries.length > 0) {
+            this.backupBanner()
+          }
           if (this.entries.length === 0) {
             EmptyState({
               eid: 'empty_state',
@@ -277,7 +364,7 @@ export struct EntryListPage {
             .id('entry_list')
             .width('100%')
             .layoutWeight(1)
-            .padding({ left: Space.l, right: Space.l, bottom: Size.row + Space.xl })
+            .padding({ left: Space.l, right: Space.l, bottom: Size.button + Size.row })
             .scrollBar(BarState.Off)
           }
         }
