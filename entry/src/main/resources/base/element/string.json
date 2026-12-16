@@ -383,6 +383,10 @@
     {
       "name": "intro_vault_init_error",
       "value": "An error occurred while trying to initialize the vault"
+    },
+    {
+      "name": "refresh_code",
+      "value": "Generate the next code"
     }
   ]
 }

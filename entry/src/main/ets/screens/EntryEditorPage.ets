@@ -318,7 +318,7 @@ export struct EntryEditorPage {
       Stack({ alignContent: Alignment.BottomEnd }) {
         Column() {
           AppBar({
-            title: this.uuid.length > 0 ? $r('app.string.title_activity_edit_entry') : $r('app.string.add_entry_title'),
+            title: this.uuid.length > 0 ? $r('app.string.title_activity_edit_entry') : $r('app.string.add_new_entry'),
             leading: 'close',
             backId: 'editor_close',
             titleId: 'editor_title',

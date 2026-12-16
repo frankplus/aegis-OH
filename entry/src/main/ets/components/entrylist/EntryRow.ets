@@ -3,8 +3,8 @@
 // starts or extends a selection. The row ticks itself (the list must not be rebuilt every second:
 // a row rebuilt under a finger loses its touch).
 import { AppColors, Radius, Size, Space, Type } from '../../theme/Theme';
-import { Icons } from '../../kit/Kit';
-import { VaultEntryData, entryCode } from '../../model/VaultEntry';
+import { IconButton, Icons } from '../../kit/Kit';
+import { VaultEntryData, entryCode, formatCode } from '../../model/VaultEntry';
 import { millisTillRotation } from '../../model/Otp';
 
 const AVATARS: Resource[] = [
@@ -23,6 +23,9 @@ export struct EntryRow {
   @Event onTap: () => void = () => {
   };
   @Event onLongPress: () => void = () => {
+  };
+  /** The refresh button of a counter-based code: it advances the counter. */
+  @Event onRefresh: () => void = () => {
   };
   @Local now: number = Date.now();
   private timer: number = -1;
@@ -89,34 +92,48 @@ export struct EntryRow {
           .backgroundColor(this.avatarColor())
           .textAlign(TextAlign.Center)
         Column({ space: Space.xs }) {
-          Text(this.entry.issuer.length > 0 ? this.entry.issuer : this.entry.name)
-            .id(`entry_title_${this.index}`)
-            .fontSize(Type.subtitle)
-            .fontWeight(FontWeight.Medium)
-            .fontColor(AppColors.textPrimary)
-            .maxLines(1)
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
-            .width('100%')
-          if (this.entry.issuer.length > 0) {
-            Text(this.entry.name)
-              .id(`entry_subtitle_${this.index}`)
-              .fontSize(Type.secondary)
-              .fontColor(AppColors.textSecondary)
+          // The original's card reads "Issuer (Account name)" on one line, the code below it.
+          Row({ space: Space.xs }) {
+            Text(this.entry.issuer.length > 0 ? this.entry.issuer : this.entry.name)
+              .id(`entry_title_${this.index}`)
+              .fontSize(Type.subtitle)
+              .fontWeight(FontWeight.Medium)
+              .fontColor(AppColors.textPrimary)
               .maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
-              .width('100%')
+            if (this.entry.issuer.length > 0 && this.entry.name.length > 0) {
+              Text(`(${this.entry.name})`)
+                .id(`entry_subtitle_${this.index}`)
+                .fontSize(Type.subtitle)
+                .fontColor(AppColors.textSecondary)
+                .maxLines(1)
+                .textOverflow({ overflow: TextOverflow.Ellipsis })
+            }
           }
+          .width('100%')
+
+          Text(formatCode(entryCode(this.entry, this.now), this.entry.type === 'steam' ? 0 : 3))
+            .id(`entry_code_${this.index}`)
+            .fontSize(Type.title)
+            .fontWeight(FontWeight.Bold)
+            .fontColor(AppColors.brand)
+            .maxLines(1)
+            .letterSpacing(1)
+            .width('100%')
         }
         .alignItems(HorizontalAlign.Start)
         .layoutWeight(1)
 
-        Text(entryCode(this.entry, this.now))
-          .id(`entry_code_${this.index}`)
-          .fontSize(Type.title)
-          .fontWeight(FontWeight.Bold)
-          .fontColor(AppColors.brand)
-          .maxLines(1)
-          .letterSpacing(1)
+        if (this.entry.type === 'hotp') {
+          IconButton({
+            symbol: Icons.refresh,
+            label: $r('app.string.refresh_code'),
+            eid: `entry_refresh_${this.index}`,
+            onTap: () => {
+              this.onRefresh();
+            },
+          })
+        }
         if (this.favorite) {
           SymbolGlyph(Icons.starFilled)
             .id(`entry_fav_${this.index}`)
@@ -128,11 +145,16 @@ export struct EntryRow {
       .alignItems(VerticalAlign.Center)
 
       if (this.entry.type !== 'hotp') {
-        Progress({ value: Math.round(this.progress() * 100), total: 100, type: ProgressType.Linear })
-          .width('100%')
-          .height(3)
-          .color(AppColors.brand)
-          .backgroundColor(AppColors.divider)
+        Stack({ alignContent: Alignment.Start }) {
+          Row().width('100%').height(3).backgroundColor(AppColors.divider).borderRadius(Radius.s)
+          Row()
+            .width(`${Math.round(this.progress() * 100)}%`)
+            .height(3)
+            .backgroundColor(AppColors.brand)
+            .borderRadius(Radius.s)
+        }
+        .width('100%')
+        .height(3)
       }
     }
     .id(`entry_row_${this.index}`)

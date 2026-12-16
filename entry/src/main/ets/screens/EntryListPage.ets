@@ -264,6 +264,11 @@ export struct EntryListPage {
                         this.suppressTapUntil = Date.now() + 600;
                         this.startSelection(ri.item);
                       },
+                      onRefresh: () => {
+                        ri.item.counter = ri.item.counter + 1;
+                        VaultStore.getInstance().save();
+                        this.reload();
+                      },
                     })
                   }
                 })

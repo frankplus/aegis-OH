@@ -250,6 +250,21 @@ export function serializeVaultDb(db: VaultDb): string {
   return JSON.stringify(root, null, 4);
 }
 
+/** The code as a screen shows it: digits in groups of `groupSize` (the original's default is 3). */
+export function formatCode(code: string, groupSize: number): string {
+  if (groupSize <= 0 || code.length <= groupSize) {
+    return code;
+  }
+  let out = '';
+  for (let i = 0; i < code.length; i++) {
+    if (i > 0 && i % groupSize === 0) {
+      out += ' ';
+    }
+    out += code.charAt(i);
+  }
+  return out;
+}
+
 /** The code an entry shows at `nowMs`, or an empty string when its secret cannot be read. */
 export function entryCode(entry: VaultEntryData, nowMs: number): string {
   if (entry.secret.length === 0) {

@@ -41,9 +41,12 @@ its spec's `seed` builds a plain vault with the same 7 accounts so `opens: Entry
   launcher); `svc power stayon true` is needed.
 
 ## Slice progress
-- **Slice 1 (built)**: Intro, Unlock, EntryList, EntryEditor + the data layer + unit tests. The seed
-  builds the original's test vault (7 accounts) by hand and is photographed as the recorded state s06.
-  Measured on GS6EVCTU800927: `verify` 9 flows pass at the last whole run, 13/13 unit cases pass.
+- **Slice 1 (built, verified, committed)**: Intro, Unlock, EntryList, EntryEditor + the data layer + unit
+  tests. `factory verify --device GS6EVCTU800927 --full`: NOTHING FAILED — 15/15 flows, 13/13 unit
+  cases; the seed builds the original's test vault (7 accounts) by hand and is photographed as the
+  recorded state s06. The review's layout gaps that are still open: the "Changes are not backed up"
+  banner and the sort button (slice 2/3), the entry icon (slice 3), the original's TextDrawable avatar
+  letters (the port draws text).
 - **Next (slice 2)**: the settings screen and its category screens; export/import of Aegis vaults
   (plain and encrypted) and the Import & Export screen; automatic backups + the Backups screen.
   Needs a second recording pass on the emulator for the settings screens (`factory capture --continue`,
