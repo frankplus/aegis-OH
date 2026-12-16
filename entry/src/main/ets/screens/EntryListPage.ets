@@ -205,9 +205,9 @@ export struct EntryListPage {
 
   @Builder
   barActions() {
+    IconButton({ symbol: Icons.search, label: $r('app.string.search'), eid: 'search_button', onTap: () => { this.searchShown = !this.searchShown; } })
     IconButton({ symbol: Icons.sort, label: $r('app.string.sort_custom'), eid: 'sort_button', onTap: () => { this.sortShown = true; } })
       .bindMenu(this.sortShown, this.sortMenu, { onDisappear: () => { this.sortShown = false; } })
-    IconButton({ symbol: Icons.search, label: $r('app.string.search'), eid: 'search_button', onTap: () => { this.searchShown = !this.searchShown; } })
     IconButton({ symbol: Icons.more, label: $r('app.string.more_options'), eid: 'menu_button', onTap: () => { this.menuShown = true; } })
       .bindMenu(this.menuShown, this.menu, { onDisappear: () => { this.menuShown = false; } })
   }

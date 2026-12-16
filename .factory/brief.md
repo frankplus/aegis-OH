@@ -160,6 +160,12 @@ slower**. `createPasswordSlot(password, masterKey, uuid, n = 2^15)` takes an n f
   are fresh with every save; keeping the in-memory `file` from `create()` made a later `unlock` decrypt
   with stale parameters ("vault decrypt failed").
 
+- **A selection `Checkbox` in a row is display-only.** With `onChange` it fights the row's own touch
+  (setting `.select()` fired the handler, which toggled the selection back) — the boxes showed states
+  the count did not; give it `.hitTestBehavior(HitTestMode.None)` and let the row's touch decide.
+- **Build an array from a `@Local` observed array with a loop, not `.map()`** — the select-all left
+  the selection at one row.
+
 ## Vault contract (from the original)
 - `vault.File` JSON: `{version:1, header:{slots, params}, db}`. Header empty → `db` is the plain
   vault object; else `db` is base64(AES-256-GCM ciphertext) and `params` = `{nonce, tag}` (hex).

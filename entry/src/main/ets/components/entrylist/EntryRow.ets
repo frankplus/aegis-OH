@@ -75,13 +75,13 @@ export struct EntryRow {
     Column({ space: Space.s }) {
       Row({ space: Space.m }) {
         if (this.selecting) {
-          Checkbox()
+          // Small and display-only: the row's own touch decides, so the box never fights the row's
+          // state and it leaves the title its room (a full Checkbox cost 20 vp of the row's width).
+          SymbolGlyph(this.selected ? Icons.checkCircleFilled : Icons.circle)
             .id(`entry_check_${this.index}`)
-            .select(this.selected)
-            .selectedColor(AppColors.brand)
-            .onChange(() => {
-              this.onTap();
-            })
+            .fontSize(Size.icon - 4)
+            .fontColor([this.selected ? AppColors.brand : AppColors.iconSecondary])
+            .hitTestBehavior(HitTestMode.None)
         }
         Text(this.initial())
           .fontSize(Type.subtitle)
@@ -101,7 +101,7 @@ export struct EntryRow {
               .fontColor(AppColors.textPrimary)
               .maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
-              .layoutWeight(1)
+              .constraintSize({ maxWidth: '70%' })
             if (this.entry.issuer.length > 0 && this.entry.name.length > 0) {
               Text(`(${this.entry.name})`)
                 .id(`entry_subtitle_${this.index}`)
@@ -109,7 +109,7 @@ export struct EntryRow {
                 .fontColor(AppColors.textSecondary)
                 .maxLines(1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
-                .constraintSize({ maxWidth: '60%' })
+                .layoutWeight(1)
             }
           }
           .width('100%')
