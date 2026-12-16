@@ -101,8 +101,8 @@ reasons on `factory scope`, and are not built.
 
 ### The vision judge
 
-Two of the three allowed sessions were spent on the EntryList ($0.30 + $0.13). It found, and this is
-what was done with each:
+All three allowed sessions were spent on the list ($0.30 for the four pages first, then $0.13 twice on
+the EntryList). It found, and this is what was done with each:
 
 - **V1 (blocker), a long issuer running into the refresh icon** — fixed (the issuer is bounded and the
   account name truncates first).
