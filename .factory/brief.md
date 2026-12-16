@@ -76,6 +76,9 @@ of the screens of later slices); quality Q 0.961 (labels 0.63, the kit's unlabel
   `scrypt took NN ms`, and F18 observes it.
 - **The editor's menu is the original's**: Reset usage count (with its dialog and the advanced
   section's read-only Usage count row) and Delete. The reset proves itself in F20 (`text=1` → `text=0`).
+  The required line under a field is a hint only while the field is empty (V11), and the Advanced
+  header's chevron flips with the section (V12) — the kit's `ListRow` chevron is always a right
+  chevron, so the header is drawn in the page.
 - The list's menu's Lock runs *after* the menu is gone (`MENU_DISMISS_MS`), so the screen never changes
   while the popup dismisses (finding 4; see the open question).
 
@@ -118,6 +121,11 @@ quick-settings tiles (never: OpenHarmony has no API for a third-party app's own 
   reproduce on the phone: closing the overflow menu, the sort menu and the add sheet leaves the screen
   static within 500 ms (6-frame burst: 0.2–0.6 % of pixels change, then nothing; no dark region in the
   frames), before the deferred close was added. Held: the deferred close stays and F19 guards the frames.
+- **Q6 (judge V10) and Q7 (judge V13, the same)**: the editor has no Group row ("No group", between
+  Issuer and Note in the original). Groups are slice 3 in this port's scope, so the row and its picker
+  come with them. Held: it stays until slice 3 — the judge will report it again until then.
+- The judge's V11 (a required line under a filled field) and V12 (the Advanced chevron) are fixed and
+  confirmed by a second judge session on the new picture; only the Group row is left of its verdict.
 - The kit's unlabelled icon controls (see Factory bugs) — not fixable from the port.
 
 ## For slice 2 (settings shell + data portability)

@@ -6,8 +6,8 @@
 // Push other screens with this.pathStack.pushPathByName(<name>, <string param>).
 import { common } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { AppColors, Space } from '../theme/Theme';
-import { AppBar, BottomSheet, ConfirmDialog, IconButton, Icons, ListRow, TextButton, TextField } from '../kit/Kit';
+import { AppColors, Radius, Size, Space, Type } from '../theme/Theme';
+import { AppBar, BottomSheet, ConfirmDialog, IconButton, Icons, TextButton, TextField } from '../kit/Kit';
 import { AdvancedFields } from '../components/entryeditor/AdvancedFields';
 import { TypeChoices } from '../components/entryeditor/TypeChoices';
 import { AlgoChoices } from '../components/entryeditor/AlgoChoices';
@@ -245,14 +245,14 @@ export struct EntryEditorPage {
     TextField({
       label: $r('app.string.name'),
       text: this.name,
-      hint: $r('app.string.editor_required'),
+      hint: this.name.trim().length === 0 ? $r('app.string.editor_required') : '',
       eid: 'entry_name',
       onChange: (value: string) => { this.name = value; },
     })
     TextField({
       label: $r('app.string.issuer'),
       text: this.issuer,
-      hint: $r('app.string.editor_required'),
+      hint: this.issuer.trim().length === 0 ? $r('app.string.editor_required') : '',
       eid: 'entry_issuer',
       onChange: (value: string) => { this.issuer = value; },
     })
@@ -262,11 +262,13 @@ export struct EntryEditorPage {
       eid: 'entry_note',
       onChange: (value: string) => { this.note = value; },
     })
+    // The required line is a hint while the field is empty; once it has a value it goes (the original's
+    // helper line under a filled field would contradict it — the judge's V11).
     TextField({
       label: $r('app.string.secret'),
       text: this.secret,
       inputType: InputType.Password,
-      hint: $r('app.string.editor_secret_required'),
+      hint: this.secret.length === 0 ? $r('app.string.editor_secret_required') : '',
       error: this.secretError(),
       errorId: 'entry_secret_error',
       eid: 'entry_secret',
@@ -294,9 +296,32 @@ export struct EntryEditorPage {
     }
   }
 
+  /**
+   * The Advanced header. The kit's ListRow chevron always points right and does not show whether the
+   * section is open (the judge's V12); the original's accordion flips its arrow, so this row does too.
+   */
   @Builder
-  typeSheetBody() {
-    TypeChoices({
+  advancedRow() {
+    Row({ space: Space.m }) {
+      Text($r('app.string.advanced'))
+        .fontSize(Type.body)
+        .fontColor(AppColors.textPrimary)
+        .layoutWeight(1)
+      SymbolGlyph(this.advancedShown ? Icons.chevronUp : Icons.chevronDown)
+        .fontSize(Size.icon - 4)
+        .fontColor([AppColors.iconSecondary])
+    }
+    .id('advanced_toggle')
+    .width('100%')
+    .constraintSize({ minHeight: Size.row })
+    .padding({ left: Space.l, right: Space.l, top: Space.s, bottom: Space.s })
+    .backgroundColor(AppColors.surface)
+    .borderRadius(Radius.l)
+    .onClick(() => { this.toggleAdvanced(); })
+  }
+
+  @Builder
+  typeSheetBody() {    TypeChoices({
       selected: this.type,
       onPick: (picked: string) => { this.chooseType(picked); },
     })
@@ -343,12 +368,7 @@ export struct EntryEditorPage {
           Scroll(this.scroller) {
             Column({ space: Space.l }) {
               this.fields()
-              ListRow({
-                title: $r('app.string.advanced'),
-                chevron: true,
-                eid: 'advanced_toggle',
-                onTap: () => { this.toggleAdvanced(); },
-              })
+              this.advancedRow()
               if (this.advancedShown) {
                 AdvancedFields({
                   type: this.type,
