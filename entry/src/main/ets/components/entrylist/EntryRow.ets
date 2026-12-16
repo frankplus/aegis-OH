@@ -126,7 +126,7 @@ export struct EntryRow {
         .alignItems(HorizontalAlign.Start)
         .layoutWeight(1)
 
-        if (this.entry.type === 'hotp') {
+        if (this.entry.type === 'hotp' && !this.selecting) {
           IconButton({
             symbol: Icons.refresh,
             label: $r('app.string.refresh_code'),

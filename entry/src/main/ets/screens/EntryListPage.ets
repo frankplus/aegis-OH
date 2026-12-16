@@ -217,25 +217,19 @@ export struct EntryListPage {
     Column() {
       Row({ space: Space.m }) {
         SymbolGlyph(Icons.warning).fontSize(Size.icon).fontColor([AppColors.danger])
-        Column({ space: Space.xs }) {
-          Text($r('app.string.backup_reminder_bar_message'))
-            .id('text_error_bar')
-            .fontSize(Type.body)
-            .fontWeight(FontWeight.Medium)
-            .fontColor(AppColors.textPrimary)
-            .width('100%')
-          Text($r('app.string.backup_reminder_bar_hint'))
-            .fontSize(Type.secondary)
-            .fontColor(AppColors.textSecondary)
-            .width('100%')
-        }
-        .alignItems(HorizontalAlign.Start)
-        .layoutWeight(1)
+        Text($r('app.string.backup_reminder_bar_message'))
+          .id('text_error_bar')
+          .fontSize(Type.body)
+          .fontWeight(FontWeight.Medium)
+          .fontColor(AppColors.textPrimary)
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .layoutWeight(1)
       }
       .id('card_error')
       .width('100%')
       .alignItems(VerticalAlign.Center)
-      .padding(Space.l)
+      .padding({ left: Space.l, right: Space.l, top: Space.m, bottom: Space.m })
       .backgroundColor($r('app.color.warning_soft'))
       .borderRadius(Radius.m)
     }
