@@ -193,9 +193,9 @@ one of the features this port was asked for).
 
 ## Slice 3 — done (built, verified, committed)
 Sort and search, groups, icons, the QR scanner, transfer by QR, and the Google-Authenticator export row.
-`factory verify --device GS6EVCTU800927 --full`: **NOTHING FAILED** — 80/80 flows (65 F-points and the 15
-routes), 37/37 unit cases (6 suites). `factory scope`: **17 of 25 features in scope verified — every feature
-of slices 1, 2 and 3**. Score 0.811 (M1 1.00, M2 1.00, M3 1.00, M4 1.00, M5 0.50, M7 0.40 — M5/M7 are the
+`factory verify --device GS6EVCTU800927`: **NOTHING FAILED** — 80/80 flows (66 F-points and the 15 routes),
+37/37 unit cases (6 suites). `factory scope`: **17 of 25 features in scope verified — every feature of
+slices 1, 2 and 3**. Score 0.815 (M1 1.00, M2 1.00, M3 1.00, M4 1.00, M5 0.50, M7 0.41 — M5/M7 are the
 recording coverage of the screens of later slices; the port's own screens have no recorded state). Quality
 Q 0.983 (labels 0.87: the kit's unlabelled icon controls, see Factory bugs).
 
