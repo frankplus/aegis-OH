@@ -120,9 +120,12 @@ An answer listed as **not taken up** is the developer's word, which the port doe
      flow: finish such a change before you verify it.
    - After a fix, `--failed` replays only what failed in the last run. `--only F3,F7` and `--screens A,B` replay
      what you name. `--tests-only` runs the unit tests alone, after a change of test code.
-   - `--full` replays every flow whatever changed: run it once, on the state you report as done.
-   - `--device a,b` shares the flows out over more devices. `factory verify --status` says without a device
-     whether the app stands verified.
+   - `--full` replays every flow whatever changed, about half a minute a flow on one device (an hour for a
+     port of a hundred flows): run it once, on the state you report as done. On an app that already stands
+     verified by such a run it is refused.
+   - `--device a,b` shares the flows out over the devices, and their time with them; an Oniro emulator
+     instance (`oniro-app emulator start --instance <n>`) is one more. `factory verify --status` says without
+     a device whether the app stands verified.
 
    Start a run that takes minutes as a background task and go on with other work: you are woken when it ends.
    With nothing left to do meanwhile, end your turn. A call that only looks whether the run is done costs a call
