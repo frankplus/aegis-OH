@@ -8,6 +8,9 @@ import { EntryIcon } from '../icons/EntryIcon';
 import { VaultEntryData, entryCode, formatCode } from '../../model/VaultEntry';
 import { millisTillRotation } from '../../model/Otp';
 
+/** The original's `card_entry`: the code at 34sp, the issuer and the account name at 16sp. */
+const CODE_SIZE: number = 34;
+
 const AVATARS: Resource[] = [
   $r('app.color.avatar_0'), $r('app.color.avatar_1'), $r('app.color.avatar_2'), $r('app.color.avatar_3'),
   $r('app.color.avatar_4'), $r('app.color.avatar_5'), $r('app.color.avatar_6'), $r('app.color.avatar_7'),
@@ -74,6 +77,20 @@ export struct EntryRow {
 
   build() {
     Column({ space: Space.s }) {
+      // The original's countdown bar is the card's top edge (the last child of its MaterialCardView, which
+      // draws it above the content): a thin line, empty for a counter-based code.
+      if (this.entry.type !== 'hotp') {
+        Stack({ alignContent: Alignment.Start }) {
+          Row().width('100%').height(3).backgroundColor(AppColors.divider).borderRadius(Radius.s)
+          Row()
+            .width(`${Math.round(this.progress() * 100)}%`)
+            .height(3)
+            .backgroundColor(AppColors.brand)
+            .borderRadius(Radius.s)
+        }
+        .width('100%')
+        .height(3)
+      }
       Row({ space: Space.m }) {
         if (this.selecting) {
           // Small and display-only: the row's own touch decides, so the box never fights the row's
@@ -108,7 +125,7 @@ export struct EntryRow {
           Row({ space: Space.xs }) {
             Text(this.entry.issuer.length > 0 ? this.entry.issuer : this.entry.name)
               .id(`entry_title_${this.index}`)
-              .fontSize(Type.subtitle)
+              .fontSize(Type.body)
               .fontWeight(FontWeight.Medium)
               .fontColor(AppColors.textPrimary)
               .maxLines(1)
@@ -117,7 +134,7 @@ export struct EntryRow {
             if (this.entry.issuer.length > 0 && this.entry.name.length > 0) {
               Text(`(${this.entry.name})`)
                 .id(`entry_subtitle_${this.index}`)
-                .fontSize(Type.subtitle)
+                .fontSize(Type.body)
                 .fontColor(AppColors.textSecondary)
                 .maxLines(1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -128,7 +145,7 @@ export struct EntryRow {
 
           Text(formatCode(entryCode(this.entry, this.now), this.entry.type === 'steam' ? 0 : 3))
             .id(`entry_code_${this.index}`)
-            .fontSize(Type.title)
+            .fontSize(CODE_SIZE)
             .fontWeight(FontWeight.Bold)
             .fontColor(AppColors.brand)
             .maxLines(1)
@@ -158,18 +175,6 @@ export struct EntryRow {
       .width('100%')
       .alignItems(VerticalAlign.Center)
 
-      if (this.entry.type !== 'hotp') {
-        Stack({ alignContent: Alignment.Start }) {
-          Row().width('100%').height(3).backgroundColor(AppColors.divider).borderRadius(Radius.s)
-          Row()
-            .width(`${Math.round(this.progress() * 100)}%`)
-            .height(3)
-            .backgroundColor(AppColors.brand)
-            .borderRadius(Radius.s)
-        }
-        .width('100%')
-        .height(3)
-      }
     }
     .id(`entry_row_${this.index}`)
     .width('100%')

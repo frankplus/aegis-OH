@@ -27,10 +27,11 @@ export struct EditorFields {
 
   build() {
     Column({ space: Space.l }) {
+      // The original's form carries no helper line under a field: the label alone, and an error only for
+      // what the user typed (the secret). A "Required" line under an untouched form reads as an error.
       TextField({
         label: $r('app.string.name'),
         text: this.name,
-        hint: this.name.trim().length === 0 ? $r('app.string.editor_required') : '',
         eid: 'entry_name',
         onChange: (value: string) => {
           this.onName(value);
@@ -39,7 +40,6 @@ export struct EditorFields {
       TextField({
         label: $r('app.string.issuer'),
         text: this.issuer,
-        hint: this.issuer.trim().length === 0 ? $r('app.string.editor_required') : '',
         eid: 'entry_issuer',
         onChange: (value: string) => {
           this.onIssuer(value);
@@ -60,13 +60,10 @@ export struct EditorFields {
           this.onNote(value);
         },
       })
-      // The required line is a hint while the field is empty; once it has a value it goes (the original's
-      // helper line under a filled field would contradict it — the judge's V11).
       TextField({
         label: $r('app.string.secret'),
         text: this.secret,
         inputType: InputType.Password,
-        hint: this.secret.length === 0 ? $r('app.string.editor_secret_required') : '',
         error: this.secretError,
         errorId: 'entry_secret_error',
         eid: 'entry_secret',

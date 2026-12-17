@@ -383,7 +383,7 @@ export struct EntryListPage {
       this.selected = [];
     } })
     IconButton({ symbol: Icons.edit, label: $r('app.string.edit'), eid: 'action_edit', onTap: () => { this.editSelected(); } })
-    IconButton({ symbol: Icons.share, label: $r('app.string.action_transfer'), eid: 'action_transfer', onTap: () => { this.transferSelected(); } })
+    IconButton({ symbol: $r('sys.symbol.qrcode'), label: $r('app.string.action_transfer'), eid: 'action_transfer', onTap: () => { this.transferSelected(); } })
     IconButton({ symbol: Icons.delete, label: $r('app.string.action_delete'), eid: 'action_delete', onTap: () => { this.deleteShown = true; } })
     // The original's overflow of the selection: Select all, Assign icons and Assign to group.
     IconButton({ symbol: Icons.more, label: $r('app.string.more_options'), eid: 'selection_menu', onTap: () => { this.selectionMenuShown = true; } })
