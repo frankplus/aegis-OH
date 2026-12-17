@@ -209,8 +209,6 @@ one of the features this port was asked for).
   picks and the strategy is the user's own choice (`pref_backups_strategy`). The row, its dialog and the
   stored count are the original's; no old backup is deleted. The rest of the backups work end to end
   (F37, and by hand: a 4.9 KB `aegis-backup-<stamp>.json` appeared where the user chose).
-- The **Android category** of the backups screen (the cloud-backup switch and its D2D hint) is left out
-  with a reason: the platform has no Android cloud backup system for an app to join.
 
 ## For slice 3 (scanner, transfer by QR, groups, icons, sort, search)
 - The QR encoder is slice 3's and three things wait on it: the scanner, the transfer-by-QR screen (which
