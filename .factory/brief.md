@@ -294,6 +294,16 @@ camera is its own app (see below), which switches its own lens.
   Android cloud backup system — and copies the original's title on each path. Asked; it stays as it is.
 - **Q9 (judge V21)**: the judge would drop the Android half of the Settings screen's Backups row
   description. That sentence is the original's, word for word. Asked; it stays verbatim.
+- **The judge's V26 (slice 3) was fixed**: the editor's fields carry the original's leading symbol (a person
+  at Name, the group at Group, the note lines at Note, a key at Secret; the Issuer has none) — the judge read
+  the form as plain stacked labels without them. The last judge session of this run was spent on V22–V25, so
+  V26's fix is verified by the flows only; the next session can have it judged again.
+- **The judge's V22–V25 (slice 3) were fixed**: the entry card's code is the original's 34sp again (the
+  issuer and account name 16sp) and the countdown bar is the card's top edge; Transfer in the selection bar
+  uses the platform's QR-code symbol; the editor's form shows no "Required" helper line (the original has
+  none, and the Issuer is not required) — only an invalid secret is reported; and the editor's overflow is
+  there in add mode too, as the original's menu is (it hides only Delete, and the default icon while the
+  entry has none).
 - **The judge's V14/V15 were fixed**: the backups rows now show their summary under the title (the
   original's preference shape) instead of beside it, the settings rows show their whole summary and a
   leading symbol each, and the automatic-backup row has the original's cloud-upload icon.

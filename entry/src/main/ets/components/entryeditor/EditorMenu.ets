@@ -5,6 +5,9 @@ import { IconButton, Icons } from '../../kit/Kit';
 
 @ComponentV2
 export struct EditorMenu {
+  /** The original hides Delete while the entry is new, and the default icon when it has no icon of its own. */
+  @Param canDelete: boolean = true;
+  @Param canUseDefaultIcon: boolean = true;
   @Event onEditIcon: () => void = () => {
   };
   @Event onResetUsage: () => void = () => {
@@ -30,18 +33,22 @@ export struct EditorMenu {
           this.menuShown = false;
           this.onResetUsage();
         })
-      MenuItem({ content: $r('app.string.action_default_icon') })
-        .id('action_default_icon')
-        .onClick(() => {
-          this.menuShown = false;
-          this.onDefaultIcon();
-        })
-      MenuItem({ content: $r('app.string.delete_entry') })
-        .id('delete_entry')
-        .onClick(() => {
-          this.menuShown = false;
-          this.onDelete();
-        })
+      if (this.canUseDefaultIcon) {
+        MenuItem({ content: $r('app.string.action_default_icon') })
+          .id('action_default_icon')
+          .onClick(() => {
+            this.menuShown = false;
+            this.onDefaultIcon();
+          })
+      }
+      if (this.canDelete) {
+        MenuItem({ content: $r('app.string.delete_entry') })
+          .id('delete_entry')
+          .onClick(() => {
+            this.menuShown = false;
+            this.onDelete();
+          })
+      }
     }
   }
 

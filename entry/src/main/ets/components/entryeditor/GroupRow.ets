@@ -19,6 +19,9 @@ export struct GroupRow {
         .fontWeight(FontWeight.Medium)
         .fontColor(AppColors.textSecondary)
       Row({ space: Space.m }) {
+        SymbolGlyph($r('sys.symbol.person_2'))
+          .fontSize(Size.icon)
+          .fontColor([AppColors.iconSecondary])
         Text(this.value)
           .id('entry_group_value')
           .fontSize(Type.body)

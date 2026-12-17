@@ -3,6 +3,7 @@
 import { Space } from '../../theme/Theme';
 import { TextField } from '../../kit/Kit';
 import { GroupRow } from './GroupRow';
+import { IconField } from './IconField';
 
 @ComponentV2
 export struct EditorFields {
@@ -29,7 +30,8 @@ export struct EditorFields {
     Column({ space: Space.l }) {
       // The original's form carries no helper line under a field: the label alone, and an error only for
       // what the user typed (the secret). A "Required" line under an untouched form reads as an error.
-      TextField({
+      IconField({
+        icon: $r('sys.symbol.person'),
         label: $r('app.string.name'),
         text: this.name,
         eid: 'entry_name',
@@ -52,7 +54,8 @@ export struct EditorFields {
           this.onOpenGroup();
         },
       })
-      TextField({
+      IconField({
+        icon: $r('sys.symbol.text_alignleft'),
         label: $r('app.string.note'),
         text: this.note,
         eid: 'entry_note',
@@ -60,7 +63,8 @@ export struct EditorFields {
           this.onNote(value);
         },
       })
-      TextField({
+      IconField({
+        icon: $r('sys.symbol.key'),
         label: $r('app.string.secret'),
         text: this.secret,
         inputType: InputType.Password,

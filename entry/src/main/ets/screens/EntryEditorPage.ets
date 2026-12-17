@@ -325,15 +325,16 @@ export struct EntryEditorPage {
       isEnabled: this.canSave(),
       onTap: () => { this.saveEntry(); },
     })
-    // The original hides Delete while the entry is new: the overflow is there only to edit one.
-    if (this.uuid.length > 0) {
-      EditorMenu({
-        onEditIcon: () => { this.openIconPicker(); },
-        onResetUsage: () => { this.resetShown = true; },
-        onDefaultIcon: () => { this.useDefaultIcon(); },
-        onDelete: () => { this.deleteShown = true; },
-      })
-    }
+    // The original's overflow is there in both modes, hiding Delete while the entry is new and the
+    // default icon while the entry has none of its own.
+    EditorMenu({
+      canDelete: this.uuid.length > 0,
+      canUseDefaultIcon: this.icon.length > 0,
+      onEditIcon: () => { this.openIconPicker(); },
+      onResetUsage: () => { this.resetShown = true; },
+      onDefaultIcon: () => { this.useDefaultIcon(); },
+      onDelete: () => { this.deleteShown = true; },
+    })
   }
 
   @Builder
