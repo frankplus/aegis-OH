@@ -12,3 +12,9 @@ entry/.preview/
 oh-package-lock.json5
 **/oh-package-lock.json5
 local.properties
+signatures/
+.claude/
+.vscode/
+.factory/bin/
+.factory/verify/*/walk/
+.opencode/
