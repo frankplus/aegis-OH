@@ -2,9 +2,11 @@
 import AbilitySuite from './Ability.test';
 import IndexSuite from './Index.test';
 import OtpSuite from './Otp.test';
+import PortabilitySuite from './Portability.test';
 
 export default function testsuite() {
   AbilitySuite();
   IndexSuite();
   OtpSuite();
+  PortabilitySuite();
 }

@@ -2,11 +2,11 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "A two-factor authenticator: the accounts and their one-time codes, kept in an encrypted Aegis vault. This first slice co"
+      "value": "A two-factor authenticator: the accounts and their one-time codes, kept in an encrypted Aegis vault. The intro wizard, t"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "A two-factor authenticator: the accounts and their one-time codes, kept in an encrypted Aegis vault. This first slice co"
+      "value": "A two-factor authenticator: the accounts and their one-time codes, kept in an encrypted Aegis vault. The intro wizard, t"
     },
     {
       "name": "EntryAbility_label",
@@ -411,6 +411,326 @@
     {
       "name": "editor_no",
       "value": "No"
+    },
+    {
+      "name": "title_Settings",
+      "value": "Settings"
+    },
+    {
+      "name": "title_Backups",
+      "value": "Backups"
+    },
+    {
+      "name": "title_ImportExport",
+      "value": "Import & Export"
+    },
+    {
+      "name": "title_ImportEntries",
+      "value": "Import entries"
+    },
+    {
+      "name": "settings_backups_summary",
+      "value": "Set up automatic backups to a location of your choosing or enable participation in Android's cloud backup system."
+    },
+    {
+      "name": "settings_import_export_summary",
+      "value": "Import backups of Aegis or other authenticator apps. Create manual exports of your Aegis vault."
+    },
+    {
+      "name": "import_action",
+      "value": "Import from file"
+    },
+    {
+      "name": "import_action_summary",
+      "value": "Import tokens from a file"
+    },
+    {
+      "name": "export_action",
+      "value": "Export"
+    },
+    {
+      "name": "export_action_summary",
+      "value": "Export the vault"
+    },
+    {
+      "name": "export_help",
+      "value": "This action will export the vault out of Aegis' internal storage. Select the format you'd like your export to be in:"
+    },
+    {
+      "name": "export_format_hint",
+      "value": "Export format"
+    },
+    {
+      "name": "export_format_aegis",
+      "value": "Aegis (.JSON)"
+    },
+    {
+      "name": "export_format_google_auth_uri",
+      "value": "Text file (.TXT)"
+    },
+    {
+      "name": "export_encrypted",
+      "value": "Encrypt the vault"
+    },
+    {
+      "name": "export_warning_unencrypted",
+      "value": "You are about to export an unencrypted copy of your Aegis vault. This is not recommended."
+    },
+    {
+      "name": "understand_risk_accept",
+      "value": "I understand the risk"
+    },
+    {
+      "name": "exported_vault",
+      "value": "The vault has been exported"
+    },
+    {
+      "name": "exporting_vault_error",
+      "value": "An error occurred while trying to export the vault"
+    },
+    {
+      "name": "reading_file_error",
+      "value": "An error occurred while trying to read the file"
+    },
+    {
+      "name": "parsing_file_error",
+      "value": "An error occurred while trying to parse the file"
+    },
+    {
+      "name": "decryption_error",
+      "value": "An error occurred while trying to unlock the vault"
+    },
+    {
+      "name": "enter_password_aegis_title",
+      "value": "Please enter the import password"
+    },
+    {
+      "name": "import_password_incorrect",
+      "value": "The password is incorrect"
+    },
+    {
+      "name": "toggle_checkboxes",
+      "value": "Toggle checkboxes"
+    },
+    {
+      "name": "dialog_wipe_entries_title",
+      "value": "Wipe entries"
+    },
+    {
+      "name": "dialog_wipe_entries_message",
+      "value": "Your vault already contains entries. Do you want to remove these entries before importing this file?\n\nIn doing so, you will permanently lose access to the existing entries in the vault."
+    },
+    {
+      "name": "dialog_wipe_entries_checkbox",
+      "value": "Wipe vault contents"
+    },
+    {
+      "name": "undo",
+      "value": "Undo"
+    },
+    {
+      "name": "import_duplicate_toast_one",
+      "value": "Unchecked %d potential duplicate. Please review the list of entries."
+    },
+    {
+      "name": "import_duplicate_toast_other",
+      "value": "Unchecked %d potential duplicates. Please review the list of entries."
+    },
+    {
+      "name": "imported_entries_count_one",
+      "value": "Imported %d entry"
+    },
+    {
+      "name": "imported_entries_count_other",
+      "value": "Imported %d entries"
+    },
+    {
+      "name": "no_import_entries",
+      "value": "No tokens can be imported as a result"
+    },
+    {
+      "name": "pref_cat_backups_auto",
+      "value": "Automatic backups"
+    },
+    {
+      "name": "pref_backups_title",
+      "value": "Automatically back up the vault"
+    },
+    {
+      "name": "pref_backups_summary",
+      "value": "Automatically create backups of the vault on external storage when changes are made. This is only supported for encrypted vaults."
+    },
+    {
+      "name": "pref_backups_reminder_title",
+      "value": "Backup reminder"
+    },
+    {
+      "name": "pref_backups_reminder_summary",
+      "value": "Show a reminder to backup your vault in case you haven't backed up your latest changes."
+    },
+    {
+      "name": "pref_backups_reminder_dialog_title",
+      "value": "Disable backup reminder"
+    },
+    {
+      "name": "pref_backups_reminder_dialog_summary",
+      "value": "Disabling this reminder means Aegis won't tell you whether or not you have changes that are not backed up yet. This puts you at risk of losing access to your tokens. Are you sure you want to disable the reminder?"
+    },
+    {
+      "name": "pref_backups_versioning_strategy_title",
+      "value": "Backup strategy"
+    },
+    {
+      "name": "pref_backups_versioning_strategy_keep_x_versions",
+      "value": "Keep a number of versions"
+    },
+    {
+      "name": "pref_backups_versioning_strategy_single_backup",
+      "value": "Single backup"
+    },
+    {
+      "name": "pref_backups_versioning_strategy_dialog_title",
+      "value": "Select a backup strategy"
+    },
+    {
+      "name": "pref_backups_versioning_strategy_single_backup_warning",
+      "value": "The selected backup strategy is not reliable and not recommended. A single backup failure could lead to losing your only backup."
+    },
+    {
+      "name": "pref_backups_location_title",
+      "value": "Backup location"
+    },
+    {
+      "name": "pref_backups_location_summary",
+      "value": "Backups will be stored at"
+    },
+    {
+      "name": "pref_backup_location_summary",
+      "value": "Backup will be stored at"
+    },
+    {
+      "name": "backups_location_at",
+      "value": "%s: %s"
+    },
+    {
+      "name": "pref_backups_trigger_title",
+      "value": "Trigger backup"
+    },
+    {
+      "name": "pref_backups_trigger_summary",
+      "value": "Manually trigger a backup"
+    },
+    {
+      "name": "pref_backups_versions_title",
+      "value": "Number of versions to keep"
+    },
+    {
+      "name": "pref_backups_versions_infinite",
+      "value": "\u221e"
+    },
+    {
+      "name": "pref_backups_versions_one",
+      "value": "Keep %d version of the backup"
+    },
+    {
+      "name": "pref_backups_versions_other",
+      "value": "Keep %d versions of the backup"
+    },
+    {
+      "name": "pref_backups_versions_infinite_summary",
+      "value": "Keep an infinite number of versions of the backup"
+    },
+    {
+      "name": "backup_status_none",
+      "value": "No backups have been made yet"
+    },
+    {
+      "name": "backup_status_success",
+      "value": "Most recent backup successful: %s"
+    },
+    {
+      "name": "backup_status_failed",
+      "value": "Most recent backup failed: %s"
+    },
+    {
+      "name": "backup_successful",
+      "value": "The backup was scheduled successfully"
+    },
+    {
+      "name": "backup_error",
+      "value": "An error occurred while trying to create a backup"
+    },
+    {
+      "name": "backup_warning_password",
+      "value": "Backups are encrypted using a separate password configured in Security settings"
+    },
+    {
+      "name": "backup_reminder_bar_message_with_latest",
+      "value": "Latest backup is outdated (%s)"
+    },
+    {
+      "name": "backup_reminder_bar_dialog_title",
+      "value": "Changes are not backed up"
+    },
+    {
+      "name": "backup_reminder_bar_dialog_summary",
+      "value": "Recent changes to the vault have not been backed up yet. It's important to take regular backups to prevent losing access to your accounts. Please consider setting up automatic backups in the settings menu."
+    },
+    {
+      "name": "backup_reminder_bar_dialog_accept",
+      "value": "Set up backups"
+    },
+    {
+      "name": "backup_plaintext_export_warning",
+      "value": "The vault was recently exported in plain text"
+    },
+    {
+      "name": "backup_plaintext_warning_explanation",
+      "value": "This warning is shown because you recently exported an unencrypted copy of the vault. To maintain security of your tokens, we recommend deleting this file once it's no longer needed."
+    },
+    {
+      "name": "pref_show_plaintext_warning_hint",
+      "value": "Don't show this warning again"
+    },
+    {
+      "name": "backup_error_bar_message",
+      "value": "Vault backup failed recently"
+    },
+    {
+      "name": "backup_system_builtin",
+      "value": "Aegis' built-in automatic backups"
+    },
+    {
+      "name": "backup_error_dialog_details",
+      "value": "A recent vault backup attempt using %1$s failed because an error occurred. The backup was attempted %2$s. Please check your backup settings to make sure backups can complete successfully."
+    },
+    {
+      "name": "permission_reason_file_access_persist",
+      "value": "to keep access to the folder or file the vault's backups are written to"
+    },
+    {
+      "name": "picker_filter_aegis",
+      "value": "Aegis export (.json)|.json"
+    },
+    {
+      "name": "picker_filter_all",
+      "value": "All files (*.*)|.*"
+    },
+    {
+      "name": "import_check_entry",
+      "value": "Select entry"
+    },
+    {
+      "name": "import_yes",
+      "value": "Yes"
+    },
+    {
+      "name": "import_no",
+      "value": "No"
+    },
+    {
+      "name": "import_save_error",
+      "value": "An error occurred while trying to save the vault"
     }
   ]
 }

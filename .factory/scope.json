@@ -960,7 +960,14 @@
         "doc:README.md#features/compatible-with-google-authenticator"
       ],
       "files": [],
-      "without": [],
+      "without": [
+        {
+          "ref": "setting:pref_google_auth_style_export",
+          "why": "The row's action is the QR transfer screen (TransferEntriesActivity), which the port builds in slice 3 with the QR encoder; until then the row is not on the Import & Export screen. The Google Authenticator export itself is in the export dialog's Text file (.TXT) format, which is built and proven (F27).",
+          "by": "agent",
+          "at": "2026-12-16T22:48:34.210Z"
+        }
+      ],
       "proposed": {
         "status": "in",
         "reason": "The vault file is the contract with the original: export writes the same JSON, plain or wrapped in AES-256-GCM with an scrypt key, and can write the Google Authenticator otpauth list.",
@@ -1040,7 +1047,26 @@
         "doc:README.md#features/automatic-backups-of-the-vault-to-a-location-of"
       ],
       "files": [],
-      "without": [],
+      "without": [
+        {
+          "ref": "setting:pref_backups_warning_password",
+          "why": "pref_backups_warning_password is the separate backup password, which is set on the Security screen (slice 4); with no vault holding one, the original's warning row would never show. pref_android_backups and pref_status_backup_android are Android's cloud backup system, which the platform does not have for an app to join; the port's own backup scheme is the one it has.",
+          "by": "agent",
+          "at": "2026-12-16T22:48:35.195Z"
+        },
+        {
+          "ref": "setting:pref_android_backups",
+          "why": "pref_backups_warning_password is the separate backup password, which is set on the Security screen (slice 4); with no vault holding one, the original's warning row would never show. pref_android_backups and pref_status_backup_android are Android's cloud backup system, which the platform does not have for an app to join; the port's own backup scheme is the one it has.",
+          "by": "agent",
+          "at": "2026-12-16T22:48:35.195Z"
+        },
+        {
+          "ref": "setting:pref_status_backup_android",
+          "why": "pref_backups_warning_password is the separate backup password, which is set on the Security screen (slice 4); with no vault holding one, the original's warning row would never show. pref_android_backups and pref_status_backup_android are Android's cloud backup system, which the platform does not have for an app to join; the port's own backup scheme is the one it has.",
+          "by": "agent",
+          "at": "2026-12-16T22:48:35.195Z"
+        }
+      ],
       "proposed": {
         "status": "in",
         "reason": "Backups to a chosen location on a schedule, with versioning and a separate backup password, and the settings that drive them.",

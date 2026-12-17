@@ -8,9 +8,10 @@ import { common } from '@kit.AbilityKit';
 import { pasteboard } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { AppColors, Radius, Size, Space, Type } from '../theme/Theme';
-import { AppBar, BottomSheet, ConfirmDialog, EmptyState, Fab, IconButton, Icons, ListRow, Snackbar } from '../kit/Kit';
+import { AppBar, BottomSheet, ConfirmDialog, ContentDialog, EmptyState, Fab, IconButton, Icons, ListRow, Snackbar } from '../kit/Kit';
 import { EntryRow } from '../components/entrylist/EntryRow';
 import { VaultStore } from '../model/VaultStore';
+import { BackupBar } from '../components/entrylist/BackupBar';
 import { VaultEntryData, entryCode } from '../model/VaultEntry';
 
 const DOMAIN = 0x0000;
@@ -36,6 +37,8 @@ export struct EntryListPage {
   @Local sortMode: number = 0;
   @Local addShown: boolean = false;
   @Local deleteShown: boolean = false;
+  /** Bumped whenever the vault changed, so the backup bar reads the preferences again. */
+  @Local revision: number = 0;
   /** The menu's Lock was picked: run it once the menu has closed (see MENU_DISMISS_MS). */
   private lockPending: boolean = false;
   private lockTimer: number = -1;
@@ -92,6 +95,15 @@ export struct EntryListPage {
     this.pathStack.replacePathByName('Unlock', null, false);
   }
 
+  /**
+   * The bar's dialog leads here. The original opens the backups preferences directly and its toolbar
+   * keeps the word "Settings" on that path (it never sets the category's own title), so the screen is
+   * pushed with that title.
+   */
+  private openBackupsSettings(): void {
+    this.pathStack.pushPathByName('Backups', $r('app.string.action_settings'));
+  }
+
   /** The menu is gone: run what its Lock was picked for, once. */
   private applyPendingMenuAction(): void {
     if (this.lockTimer >= 0) {
@@ -116,6 +128,7 @@ export struct EntryListPage {
       e.issuer.toLowerCase().includes(q) || e.name.toLowerCase().includes(q));
     }
     this.sortEntries();
+    this.revision = this.revision + 1;
   }
 
   /** The list's order: the original's Custom is the vault's own order; the rest sort a copy. */
@@ -271,31 +284,6 @@ export struct EntryListPage {
   }
 
   @Builder
-  backupBanner() {
-    Column() {
-      Row({ space: Space.m }) {
-        SymbolGlyph(Icons.warning).fontSize(Size.icon).fontColor([AppColors.danger])
-        Text($r('app.string.backup_reminder_bar_message'))
-          .id('text_error_bar')
-          .fontSize(Type.body)
-          .fontWeight(FontWeight.Medium)
-          .fontColor(AppColors.textPrimary)
-          .maxLines(1)
-          .textOverflow({ overflow: TextOverflow.Ellipsis })
-          .layoutWeight(1)
-      }
-      .id('card_error')
-      .width('100%')
-      .alignItems(VerticalAlign.Center)
-      .padding({ left: Space.l, right: Space.l, top: Space.m, bottom: Space.m })
-      .backgroundColor($r('app.color.warning_soft'))
-      .borderRadius(Radius.m)
-    }
-    .width('100%')
-    .padding({ left: Space.l, right: Space.l, bottom: Space.s })
-  }
-
-  @Builder
   addSheet() {
     Column() {
       ListRow({
@@ -321,6 +309,12 @@ export struct EntryListPage {
           // The framework's onDisappear runs as the menu finishes closing; this covers the case where
           // it does not come, so the tap is never swallowed.
           this.lockTimer = setTimeout(() => { this.applyPendingMenuAction(); }, MENU_DISMISS_MS);
+        })
+      MenuItem({ content: $r('app.string.action_settings') })
+        .id('settings_action')
+        .onClick(() => {
+          this.menuShown = false;
+          this.pathStack.pushPathByName('Settings', null);
         })
     }
   }
@@ -368,12 +362,9 @@ export struct EntryListPage {
           if (this.searchShown) {
             this.searchBar()
           }
-          // The original's reminder that the vault's changes are not backed up. Until the backups
-          // slice exists nothing is backed up, so it is always shown; slice 2 makes it conditional and
-          // lets it open the backup settings.
-          if (this.entries.length > 0) {
-            this.backupBanner()
-          }
+          // The original's bar about the vault's backups (a failed one, changes not backed up, a
+          // plain-text export); tapping it opens the backups settings.
+          BackupBar({ revision: this.revision, onOpenSettings: () => { this.openBackupsSettings(); } })
           if (this.entries.length === 0) {
             EmptyState({
               eid: 'empty_state',
@@ -452,6 +443,7 @@ export struct EntryListPage {
             onCancel: () => { this.deleteShown = false; },
           })
         }
+
       }
       .width('100%')
       .height('100%')

@@ -17,6 +17,8 @@ import {
   KEY_SIZE, PasswordSlot, ParsedVault, buildVaultFile, createPasswordSlotAsync, decryptVaultDb,
   parseVaultFile, unlockSlotAsync,
 } from './Vault';
+import { Prefs } from './Prefs';
+import { BackupManager } from './BackupManager';
 
 const DOMAIN = 0x0000;
 const TAG = 'VaultStore';
@@ -46,6 +48,9 @@ export class VaultStore {
       return;
     }
     this.context = context;
+    Prefs.init(context);
+    // A backup location picked in an earlier run is usable again only after the grant is activated.
+    BackupManager.activate();
     this.path = `${context.filesDir}/${FILENAME}`;
     try {
       if (fs.accessSync(this.path)) {
@@ -117,6 +122,9 @@ export class VaultStore {
     this.file.slots = slots;
     this.revision++;
     this.writeFile();
+    // The intro's vault creation goes through the original's saveAndBackupVault too: the vault is new
+    // and nothing has backed it up, so the list says so from the first time it is shown.
+    this.afterChange();
   }
 
   /** Unlock with the password (the scrypt runs on a worker). Returns false when it is wrong. */
@@ -166,12 +174,72 @@ export class VaultStore {
     }
     this.revision++;
     this.writeFile();
+    this.afterChange();
+  }
+
+  /**
+   * What the original's `saveAndBackupVault` does after every change: an encrypted vault with automatic
+   * backups set up is backed up now, and anything else leaves the list's reminder that the change is not
+   * backed up. Called by every write, as the original calls it from every edit.
+   */
+  private afterChange(): void {
+    const prefs = Prefs.getInstance();
+    if (this.isEncrypted() && prefs.isBackupsEnabled() && prefs.getBackupsLocation().length > 0) {
+      BackupManager.run(this.toFileText(true), Date.now());
+    } else {
+      prefs.setIsBackupReminderNeeded(true);
+    }
   }
 
   deleteEntries(uuids: string[]): void {
     const db = this.getDb();
     db.entries = db.entries.filter((e) => !uuids.includes(e.uuid));
     this.save();
+  }
+
+  /** The original's `wipeContents`: every entry and group goes (the import screen's Wipe vault contents). */
+  wipeContents(): void {
+    const db = this.getDb();
+    db.entries = [];
+    db.groups = [];
+    this.save();
+  }
+
+  /** The same account is already in the vault: the original compares the issuer and the secret. */
+  isDuplicate(entry: VaultEntryData): boolean {
+    return this.getDb().entries.some((e) => e.issuer === entry.issuer && e.secret === entry.secret);
+  }
+
+  /**
+   * Add imported entries. A duplicate of what the vault holds gets a fresh uuid and is added anyway,
+   * as the original does; a group reference the vault does not know is dropped.
+   */
+  importEntries(entries: VaultEntryData[]): void {
+    const db = this.getDb();
+    for (const entry of entries) {
+      const e = entry.copy();
+      if (this.isDuplicate(e)) {
+        e.uuid = util.generateRandomUUID(true);
+      }
+      if (db.findEntry(e.uuid) !== null) {
+        e.uuid = util.generateRandomUUID(true);
+      }
+      e.groups = e.groups.filter((g) => db.findGroup(g) !== null);
+      db.entries.push(e);
+    }
+    this.save();
+  }
+
+  /** The whole vault as the text a backup or an export writes. */
+  toFileText(encrypt: boolean): string {
+    const slots = this.file !== null ? this.file.slots : [];
+    const key = encrypt && this.isEncrypted() ? this.masterKey : null;
+    return buildVaultFile(serializeVaultDb(this.getDb()), key !== null ? slots : [], key);
+  }
+
+  /** The slots of the vault on disk (an export of an encrypted vault keeps them). */
+  getSlots(): PasswordSlot[] {
+    return this.file !== null ? this.file.slots : [];
   }
 
   setFavorite(uuid: string, favorite: boolean): void {
