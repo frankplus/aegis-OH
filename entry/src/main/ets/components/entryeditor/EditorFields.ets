@@ -1,7 +1,7 @@
 // The editor's form: the account's name, issuer, group, note and secret, in the original's order
 // (`layout_basic`). The page owns every value; this only shows them and reports what the user types.
 import { Space } from '../../theme/Theme';
-import { TextField } from '../../kit/Kit';
+import { Icons, TextField } from '../../kit/Kit';
 import { GroupRow } from './GroupRow';
 import { IconField } from './IconField';
 
@@ -31,7 +31,7 @@ export struct EditorFields {
       // The original's form carries no helper line under a field: the label alone, and an error only for
       // what the user typed (the secret). A "Required" line under an untouched form reads as an error.
       IconField({
-        icon: $r('sys.symbol.person'),
+        icon: Icons.person,
         label: $r('app.string.name'),
         text: this.name,
         eid: 'entry_name',
@@ -55,7 +55,7 @@ export struct EditorFields {
         },
       })
       IconField({
-        icon: $r('sys.symbol.text_alignleft'),
+        icon: Icons.note,
         label: $r('app.string.note'),
         text: this.note,
         eid: 'entry_note',
@@ -64,7 +64,7 @@ export struct EditorFields {
         },
       })
       IconField({
-        icon: $r('sys.symbol.key'),
+        icon: Icons.key,
         label: $r('app.string.secret'),
         text: this.secret,
         inputType: InputType.Password,

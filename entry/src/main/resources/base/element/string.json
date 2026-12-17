@@ -1094,7 +1094,7 @@
     },
     {
       "name": "pref_section_backups_summary",
-      "value": "Set up automatic backups to a location of your choosing or enable participation in Android\\'s cloud backup system."
+      "value": "Set up automatic backups to a location of your choosing or enable participation in Android's cloud backup system."
     },
     {
       "name": "pref_section_icon_packs",
@@ -1190,7 +1190,7 @@
     },
     {
       "name": "pref_android_backups_summary",
-      "value": "Allow Android\\'s cloud backup system to include Aegis\\' vault in its backups. This is only supported for encrypted vaults."
+      "value": "Allow Android's cloud backup system to include Aegis' vault in its backups. This is only supported for encrypted vaults."
     },
     {
       "name": "pref_android_backups_hint",
@@ -1218,7 +1218,7 @@
     },
     {
       "name": "pref_password_reminder_summary",
-      "value": "Show a %s reminder to enter the password, so that you don\\'t forget it."
+      "value": "Show a %s reminder to enter the password, so that you don't forget it."
     },
     {
       "name": "pref_password_reminder_summary_disabled",
@@ -1282,7 +1282,7 @@
     },
     {
       "name": "pref_backup_password_summary",
-      "value": "If enabled, the password that is used to unlock the app can\\'t be used to decrypt backups and exports anymore."
+      "value": "If enabled, the password that is used to unlock the app can't be used to decrypt backups and exports anymore."
     },
     {
       "name": "pref_backup_password_change_title",
@@ -1290,7 +1290,7 @@
     },
     {
       "name": "pref_backup_password_change_summary",
-      "value": "Set a new password that\\'ll be used to encrypt the vault during backup and export."
+      "value": "Set a new password that'll be used to encrypt the vault during backup and export."
     },
     {
       "name": "pref_encryption_title",
@@ -1378,11 +1378,11 @@
     },
     {
       "name": "invalidated_biometrics",
-      "value": "A change in your device\\'s security settings has been detected. Please go to \\\"Aegis -> Settings -> Security -> Biometric unlock\\\" to disable and re-enable biometric unlock."
+      "value": "A change in your device's security settings has been detected. Please go to \"Aegis -> Settings -> Security -> Biometric unlock\" to disable and re-enable biometric unlock."
     },
     {
       "name": "password_reminder",
-      "value": "Please enter your password. We occasionally ask you to do this so that you don\\'t forget it."
+      "value": "Please enter your password. We occasionally ask you to do this so that you don't forget it."
     },
     {
       "name": "password_reminder_dialog_title",
@@ -1390,7 +1390,7 @@
     },
     {
       "name": "password_reminder_dialog_message",
-      "value": "We occasionally prompt you to enter your password instead to ensure you haven\\'t forgotten it and won\\'t get locked out of your vault. After entering your password once, Aegis will default back to biometric unlock until it\\'s time for another password reminder."
+      "value": "We occasionally prompt you to enter your password instead to ensure you haven't forgotten it and won't get locked out of your vault. After entering your password once, Aegis will default back to biometric unlock until it's time for another password reminder."
     },
     {
       "name": "password_reminder_freq_never",
@@ -1478,7 +1478,7 @@
     },
     {
       "name": "icon_pack_import_exists_error",
-      "value": "The icon pack you\\'re trying to import already exists. Do you want to overwrite it?"
+      "value": "The icon pack you're trying to import already exists. Do you want to overwrite it?"
     },
     {
       "name": "icon_pack_delete_error",
@@ -1494,7 +1494,7 @@
     },
     {
       "name": "choose_application",
-      "value": "Select the application you\\'d like to import from"
+      "value": "Select the application you'd like to import from"
     },
     {
       "name": "choose_theme",
@@ -1586,7 +1586,7 @@
     },
     {
       "name": "pref_pause_entry_summary",
-      "value": "Pause automatic refresh of tokens by tapping them. Tokens will not update as long as they are focused. Requires \\\"Highlight tokens when tapped\\\" or \\\"Tap to reveal\\\"."
+      "value": "Pause automatic refresh of tokens by tapping them. Tokens will not update as long as they are focused. Requires \"Highlight tokens when tapped\" or \"Tap to reveal\"."
     },
     {
       "name": "pin_keyboard_description",
@@ -1598,7 +1598,7 @@
     },
     {
       "name": "pin_keyboard_error_description",
-      "value": "It\\'s not possible to set PIN keyboard. Your password must only consists of numbers."
+      "value": "It's not possible to set PIN keyboard. Your password must only consists of numbers."
     },
     {
       "name": "pin_keyboard_disabled",
@@ -1931,6 +1931,14 @@
     {
       "name": "lang_english",
       "value": "English"
+    },
+    {
+      "name": "icon_pack_info_one",
+      "value": "%d icon"
+    },
+    {
+      "name": "icon_pack_info_other",
+      "value": "%d icons"
     }
   ]
 }

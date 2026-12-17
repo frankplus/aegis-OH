@@ -472,6 +472,23 @@ not have until this slice; the old expectation (leave the app) was the plain-vau
 - Slice 1–3 open items (Q3/Q4, Q5, Q8/Q9, Q10/Q11, no folder-versioning, no HTML export, the scanner's camera
   and multi-QR accumulation, the chooser's "Add custom") stand as they were.
 
+### The judge (slice 4)
+`factory review judge --screens Security,Behavior,Appearance,IconPacks,AuditLog,About,Licenses` ($0.45, one of
+the session's three sessions): it found four real issues, all fixed and re-verified —
+- **V27/V28** (major): the strings imported from the original kept raw `\'`/`\"` escapes, so the backup-password
+  row and the freeze-tokens hint showed literal backslashes. The import now unescapes `\'`→`'` and `\"`→`"` in
+  every string.
+- **V29** (major): the icon-pack row showed the raw `%d icons` — the plural resource's `%d` did not substitute
+  through `Text($r('app.plural.icon_pack_info', n))` on this platform, so the row picks between
+  `icon_pack_info_one`/`icon_pack_info_other` string resources instead.
+- **V26** (major): the editor's leading field symbols were still missing. The slice 3 fix wrote
+  `$r('sys.symbol.…')` names directly, which did not draw; the fields now use the kit's `Icons.person`
+  (Name), `Icons.note` (Note), `Icons.key` (Secret) and the group row uses `Icons.people`.
+- **V20/V21** (the Backups screen's Android section and the Settings Backups row's Android sentence) are Q8/Q9:
+  asked in slice 2, the port leaves them as the original has them (no Android cloud-backup system here, the
+  original's own sentence verbatim). **V30** (the theme dialog shows a check only on the selected option) needs
+  no change.
+
 ## For a next session
 - The port's scope is complete: 25 of 25 features verified, nothing in `later` that the task asked for. A next
   session would be polish: wire the appearance/behaviour effects into the list, split the long files, fix the

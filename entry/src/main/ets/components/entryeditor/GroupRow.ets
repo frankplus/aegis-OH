@@ -19,7 +19,7 @@ export struct GroupRow {
         .fontWeight(FontWeight.Medium)
         .fontColor(AppColors.textSecondary)
       Row({ space: Space.m }) {
-        SymbolGlyph($r('sys.symbol.person_2'))
+        SymbolGlyph(Icons.people)
           .fontSize(Size.icon)
           .fontColor([AppColors.iconSecondary])
         Text(this.value)
