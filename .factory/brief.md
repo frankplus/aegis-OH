@@ -498,6 +498,10 @@ two more, fixed and re-verified:
   rows now carry a checkbox symbol on every row (`Icons.checkCircleFilled` / `Icons.circle`, as the list's
   selection does), driven by `searchMask` — the kit has no multi-select row.
 
+A third session (EntryEditor, Behavior, $0.18) returned **no findings**: V31 and V32 are fixed. The session's
+three judge sessions are used. The verdict still stands on V20/V21 (Q8/Q9, asked, left as the original) and
+V30 (the theme dialog's check mark — no change needed).
+
 ## For a next session
 - The port's scope is complete: 25 of 25 features verified, nothing in `later` that the task asked for. A next
   session would be polish: wire the appearance/behaviour effects into the list, split the long files, fix the
