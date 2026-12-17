@@ -14,6 +14,7 @@ import { EntryRow } from '../components/entrylist/EntryRow';
 import { GroupChips } from '../components/entrylist/GroupChips';
 import { VaultStore } from '../model/VaultStore';
 import { Prefs } from '../model/Prefs';
+import { codeGroupSize } from '../model/Options';
 import { BackupBar } from '../components/entrylist/BackupBar';
 import { VaultEntryData, VaultGroupData, entryCode } from '../model/VaultEntry';
 import { SortCategory, sortCategoryFromOrdinal, visibleEntries } from '../model/Sort';
@@ -37,6 +38,9 @@ export struct EntryListPage {
   @Local entries: VaultEntryData[] = [];
   @Local groups: VaultGroupData[] = [];
   @Local selected: string[] = [];
+  /** `pref_show_icons` and `pref_code_group_size_string`, read when the list reloads. */
+  @Local showIcons: boolean = true;
+  @Local codeGroup: number = 3;
   @Local searchShown: boolean = false;
   @Local query: string = '';
   @Local copiedShown: boolean = false;
@@ -110,6 +114,11 @@ export struct EntryListPage {
     if (this.pathStack.size() > 1) {
       return false;
     }
+    // Auto lock on the back button (on by default for an encrypted vault): Back locks the vault.
+    if (VaultStore.getInstance().shouldLockOnBack()) {
+      this.lockNow();
+      return true;
+    }
     this.exitApp();
     return true;
   }
@@ -157,10 +166,13 @@ export struct EntryListPage {
    */
   private reload(): void {
     const store = VaultStore.getInstance();
+    const prefs = Prefs.getInstance();
     const all = store.isUnlocked() ? store.getEntries() : [];
     this.groups = store.isUnlocked() ? store.getUsedGroups() : [];
-    this.entries = visibleEntries(all, this.query, Prefs.getInstance().getSearchBehaviorMask(),
+    this.entries = visibleEntries(all, this.query, prefs.getSearchBehaviorMask(),
       store.isUnlocked() ? store.getGroups() : [], this.groupFilter, this.sortMode as SortCategory);
+    this.showIcons = prefs.isIconVisible();
+    this.codeGroup = codeGroupSize(prefs.getCodeGroupSize());
     this.revision = this.revision + 1;
   }
 
@@ -503,6 +515,12 @@ export struct EntryListPage {
           this.menuShown = false;
           this.pathStack.pushPathByName('Settings', null);
         })
+      MenuItem({ content: $r('app.string.action_about') })
+        .id('menu_about')
+        .onClick(() => {
+          this.menuShown = false;
+          this.pathStack.pushPathByName('About', null);
+        })
     }
   }
 
@@ -651,6 +669,8 @@ export struct EntryListPage {
                       favorite: ri.item.favorite,
                       selecting: this.selected.length > 0,
                       selected: this.isSelected(ri.item.uuid),
+                      showIcons: this.showIcons,
+                      codeGroup: this.codeGroup,
                       onTap: () => {
                         if (Date.now() < this.suppressTapUntil) {
                           return;
@@ -673,7 +693,7 @@ export struct EntryListPage {
                     })
                   }
                 })
-                .key((item: VaultEntryData) => `${item.uuid}_${this.isSelected(item.uuid)}_${item.favorite}_${item.iconHash}`)
+                .key((item: VaultEntryData) => `${item.uuid}_${this.isSelected(item.uuid)}_${item.favorite}_${item.iconHash}_${this.showIcons}_${this.codeGroup}`)
             }
             .id('entry_list')
             .width('100%')
@@ -749,7 +769,15 @@ export struct EntryListPage {
       .backgroundColor(AppColors.background)
     }
     .hideTitleBar(true)
-    .onShown(() => { this.reload(); })
+    .onShown(() => {
+      // Auto lock (minimize or the device locking) may have locked the vault while the list was on top:
+      // the lock screen takes its place, as the original's MainActivity returns to AuthActivity.
+      if (VaultStore.getInstance().isLocked()) {
+        this.lockNow();
+        return;
+      }
+      this.reload();
+    })
     .onBackPressed(() => this.handleBack())
     .id('page_EntryList')
   }

@@ -1019,6 +1019,918 @@
     {
       "name": "assign_icons_uncategorized",
       "value": "Uncategorized"
+    },
+    {
+      "name": "app_name",
+      "value": "Aegis"
+    },
+    {
+      "name": "app_name_full",
+      "value": "Aegis Authenticator"
+    },
+    {
+      "name": "action_reset_usage_count",
+      "value": "Reset usage count"
+    },
+    {
+      "name": "action_reset_usage_count_dialog",
+      "value": "Are you sure you want to set the usage count of this entry to 0?"
+    },
+    {
+      "name": "pref_cat_appearance_app",
+      "value": "App"
+    },
+    {
+      "name": "pref_cat_appearance_entries",
+      "value": "Entries"
+    },
+    {
+      "name": "pref_cat_backups_android",
+      "value": "Android"
+    },
+    {
+      "name": "pref_section_behavior_title",
+      "value": "Behavior"
+    },
+    {
+      "name": "pref_section_behavior_summary",
+      "value": "Customize the behavior when interacting with the entry list."
+    },
+    {
+      "name": "pref_section_appearance_title",
+      "value": "Appearance"
+    },
+    {
+      "name": "pref_section_appearance_summary",
+      "value": "Adjust the theme, language and other settings that affect the appearance of the app."
+    },
+    {
+      "name": "pref_section_security_title",
+      "value": "Security"
+    },
+    {
+      "name": "pref_section_security_summary",
+      "value": "Configure encryption, biometric unlock, auto lock and other security settings."
+    },
+    {
+      "name": "pref_section_import_export_title",
+      "value": "Import & Export"
+    },
+    {
+      "name": "pref_section_import_export_summary",
+      "value": "Import backups of Aegis or other authenticator apps. Create manual exports of your Aegis vault."
+    },
+    {
+      "name": "pref_section_audit_log_title",
+      "value": "Audit log"
+    },
+    {
+      "name": "pref_section_audit_log_summary",
+      "value": "Find a list of all reported important events that happened within the app."
+    },
+    {
+      "name": "pref_section_backups_title",
+      "value": "Backups"
+    },
+    {
+      "name": "pref_section_backups_summary",
+      "value": "Set up automatic backups to a location of your choosing or enable participation in Android\\'s cloud backup system."
+    },
+    {
+      "name": "pref_section_icon_packs",
+      "value": "Icon packs"
+    },
+    {
+      "name": "pref_section_icon_packs_summary",
+      "value": "Manage and import icon packs"
+    },
+    {
+      "name": "pref_select_theme_title",
+      "value": "Theme"
+    },
+    {
+      "name": "pref_dynamic_colors_title",
+      "value": "Dynamic colors"
+    },
+    {
+      "name": "pref_dynamic_colors_summary",
+      "value": "Apply an overlay based on the colors of your Android theme"
+    },
+    {
+      "name": "pref_view_mode_title",
+      "value": "View mode"
+    },
+    {
+      "name": "pref_lang_title",
+      "value": "Language"
+    },
+    {
+      "name": "pref_show_icons_title",
+      "value": "Show icons"
+    },
+    {
+      "name": "pref_show_icons_summary",
+      "value": "Display icons next to each entry"
+    },
+    {
+      "name": "pref_code_group_size_title",
+      "value": "Code digit grouping"
+    },
+    {
+      "name": "pref_code_group_size_summary",
+      "value": "Select number of digits to group codes by"
+    },
+    {
+      "name": "pref_account_name_position_title",
+      "value": "Show the account name"
+    },
+    {
+      "name": "pref_show_next_code_title",
+      "value": "Show next code"
+    },
+    {
+      "name": "pref_show_next_code_summary",
+      "value": "Generate and show the next code ahead of time"
+    },
+    {
+      "name": "pref_expiration_state_title",
+      "value": "Indicate when codes are about to expire"
+    },
+    {
+      "name": "pref_expiration_state_summary",
+      "value": "Change the color of the codes and have them blink when they are about to expire"
+    },
+    {
+      "name": "pref_expiration_state_fallback",
+      "value": "Change the color of the codes when they are about to expire"
+    },
+    {
+      "name": "pref_shared_issuer_account_name_title",
+      "value": "Only show account name when necessary"
+    },
+    {
+      "name": "pref_shared_issuer_account_name_summary",
+      "value": "Only show account names whenever they share the same issuer. Other account names will be hidden."
+    },
+    {
+      "name": "pref_account_name_position_summary_override",
+      "value": "This setting is overridden by the tiles view mode. Account name will be shown below the issuer."
+    },
+    {
+      "name": "pref_import_file_title",
+      "value": "Import from file"
+    },
+    {
+      "name": "pref_import_file_summary",
+      "value": "Import tokens from a file"
+    },
+    {
+      "name": "pref_android_backups_title",
+      "value": "Android cloud backups"
+    },
+    {
+      "name": "pref_android_backups_summary",
+      "value": "Allow Android\\'s cloud backup system to include Aegis\\' vault in its backups. This is only supported for encrypted vaults."
+    },
+    {
+      "name": "pref_android_backups_hint",
+      "value": "Device-to-device (D2D) backups are always allowed, regardless of the setting above"
+    },
+    {
+      "name": "pref_import_app_title",
+      "value": "Import from app"
+    },
+    {
+      "name": "pref_import_app_summary",
+      "value": "Import tokens from an app (requires root access)"
+    },
+    {
+      "name": "pref_export_title",
+      "value": "Export"
+    },
+    {
+      "name": "pref_export_summary",
+      "value": "Export the vault"
+    },
+    {
+      "name": "pref_password_reminder_title",
+      "value": "Password reminder"
+    },
+    {
+      "name": "pref_password_reminder_summary",
+      "value": "Show a %s reminder to enter the password, so that you don\\'t forget it."
+    },
+    {
+      "name": "pref_password_reminder_summary_disabled",
+      "value": "Disabled"
+    },
+    {
+      "name": "pref_secure_screen_title",
+      "value": "Screen security"
+    },
+    {
+      "name": "pref_secure_screen_summary",
+      "value": "Block screenshots and other attempts to capture the screen within the app"
+    },
+    {
+      "name": "pref_tap_to_reveal_title",
+      "value": "Tap to reveal"
+    },
+    {
+      "name": "pref_tap_to_reveal_summary",
+      "value": "Tokens will be hidden by default. Tap on the tokens to reveal code."
+    },
+    {
+      "name": "pref_tap_to_reveal_time_title",
+      "value": "Timeout for tap to reveal"
+    },
+    {
+      "name": "pref_auto_lock_title",
+      "value": "Auto lock"
+    },
+    {
+      "name": "pref_auto_lock_summary",
+      "value": "When %s"
+    },
+    {
+      "name": "pref_auto_lock_summary_disabled",
+      "value": "Disabled"
+    },
+    {
+      "name": "pref_auto_lock_prompt",
+      "value": "Automatically lock Aegis when"
+    },
+    {
+      "name": "pref_auto_lock_type_back_button",
+      "value": "The back button is pressed"
+    },
+    {
+      "name": "pref_auto_lock_type_minimize",
+      "value": "The app is minimized"
+    },
+    {
+      "name": "pref_auto_lock_type_device_lock",
+      "value": "The device is locked"
+    },
+    {
+      "name": "pref_backup_password_category",
+      "value": "Backup & Export"
+    },
+    {
+      "name": "pref_backup_password_title",
+      "value": "Separate password for backup & export"
+    },
+    {
+      "name": "pref_backup_password_summary",
+      "value": "If enabled, the password that is used to unlock the app can\\'t be used to decrypt backups and exports anymore."
+    },
+    {
+      "name": "pref_backup_password_change_title",
+      "value": "Change password for backup & export"
+    },
+    {
+      "name": "pref_backup_password_change_summary",
+      "value": "Set a new password that\\'ll be used to encrypt the vault during backup and export."
+    },
+    {
+      "name": "pref_encryption_title",
+      "value": "Encryption"
+    },
+    {
+      "name": "pref_encryption_summary",
+      "value": "Encrypt the vault and unlock it with a password or biometrics"
+    },
+    {
+      "name": "pref_biometrics_title",
+      "value": "Biometric unlock"
+    },
+    {
+      "name": "pref_biometrics_summary",
+      "value": "Allow biometric authentication to unlock the vault"
+    },
+    {
+      "name": "pref_search_behavior_summary",
+      "value": "Search through: %s"
+    },
+    {
+      "name": "pref_search_behavior_prompt",
+      "value": "Search in any of the following fields"
+    },
+    {
+      "name": "pref_search_behavior_type_name",
+      "value": "Name"
+    },
+    {
+      "name": "pref_search_behavior_type_issuer",
+      "value": "Issuer"
+    },
+    {
+      "name": "pref_search_behavior_type_note",
+      "value": "Note"
+    },
+    {
+      "name": "pref_search_behavior_type_groups",
+      "value": "Groups"
+    },
+    {
+      "name": "pref_set_password_title",
+      "value": "Change password"
+    },
+    {
+      "name": "pref_set_password_summary",
+      "value": "Set a new password which you will need to unlock your vault"
+    },
+    {
+      "name": "event_title_vault_unlock_failed_password",
+      "value": "Vault unlock failed (password)"
+    },
+    {
+      "name": "event_description_vault_unlock_failed_password",
+      "value": "An attempt to unlock the vault with a password failed"
+    },
+    {
+      "name": "event_title_vault_unlock_failed_biometrics",
+      "value": "Vault unlock failed (biometrics)"
+    },
+    {
+      "name": "event_description_vault_unlock_failed_biometrics",
+      "value": "An attempt to unlock the vault with biometrics failed"
+    },
+    {
+      "name": "audit_log_entry_deleted",
+      "value": "(deleted)"
+    },
+    {
+      "name": "export_warning_password",
+      "value": "Exports are encrypted using a separate password configured in Security settings."
+    },
+    {
+      "name": "export_choose_groups",
+      "value": "Select which groups to export"
+    },
+    {
+      "name": "export_no_groups_selected",
+      "value": "No groups selected to export"
+    },
+    {
+      "name": "auth_use_biometrics",
+      "value": "Or tap here to use biometrics"
+    },
+    {
+      "name": "invalidated_biometrics",
+      "value": "A change in your device\\'s security settings has been detected. Please go to \\\"Aegis -> Settings -> Security -> Biometric unlock\\\" to disable and re-enable biometric unlock."
+    },
+    {
+      "name": "password_reminder",
+      "value": "Please enter your password. We occasionally ask you to do this so that you don\\'t forget it."
+    },
+    {
+      "name": "password_reminder_dialog_title",
+      "value": "Biometric unlock by default"
+    },
+    {
+      "name": "password_reminder_dialog_message",
+      "value": "We occasionally prompt you to enter your password instead to ensure you haven\\'t forgotten it and won\\'t get locked out of your vault. After entering your password once, Aegis will default back to biometric unlock until it\\'s time for another password reminder."
+    },
+    {
+      "name": "password_reminder_freq_never",
+      "value": "Never"
+    },
+    {
+      "name": "password_reminder_freq_weekly",
+      "value": "Weekly"
+    },
+    {
+      "name": "password_reminder_freq_biweekly",
+      "value": "Biweekly"
+    },
+    {
+      "name": "password_reminder_freq_monthly",
+      "value": "Monthly"
+    },
+    {
+      "name": "password_reminder_freq_quarterly",
+      "value": "Quarterly"
+    },
+    {
+      "name": "enter_password_proton_message",
+      "value": "It looks like this Proton Authenticator backup is encrypted. Please enter the password below."
+    },
+    {
+      "name": "enter_password_2fas_message",
+      "value": "It looks like this 2FAS backup is encrypted. Please enter the password below."
+    },
+    {
+      "name": "enter_password_authy_message",
+      "value": "It looks like your Authy tokens are encrypted. Please close Aegis, open Authy and unlock the tokens with your password. Instead, Aegis can also attempt to decrypt your Authy tokens for you, if you enter your password below."
+    },
+    {
+      "name": "set_up_biometric",
+      "value": "Set up biometric unlock"
+    },
+    {
+      "name": "password",
+      "value": "Password"
+    },
+    {
+      "name": "confirm_password",
+      "value": "Confirm password"
+    },
+    {
+      "name": "importing_icon_pack",
+      "value": "Importing icon pack"
+    },
+    {
+      "name": "version_copied",
+      "value": "Version copied to the clipboard"
+    },
+    {
+      "name": "error_occurred",
+      "value": "An error occurred"
+    },
+    {
+      "name": "biometric_decrypt_error",
+      "value": "An error occurred while trying to decrypt the vault with biometric authentication. This usually only happens if the security settings of your device were changed. Please unlock the vault with your password and reconfigure biometric authentication in the settings of Aegis."
+    },
+    {
+      "name": "biometric_init_error",
+      "value": "An error occurred while trying to prepare biometric authentication. This usually only happens if the security settings of your device were changed. Please unlock the vault with your password and reconfigure biometric authentication in the settings of Aegis."
+    },
+    {
+      "name": "disable_encryption",
+      "value": "Disable encryption"
+    },
+    {
+      "name": "disable_encryption_description",
+      "value": "Are you sure you want to disable encryption? This will cause the vault to be stored in plain text. Automatic backups will also be disabled."
+    },
+    {
+      "name": "enable_encryption_error",
+      "value": "An error occurred while enabling encryption"
+    },
+    {
+      "name": "disable_encryption_error",
+      "value": "An error occurred while disabling encryption"
+    },
+    {
+      "name": "icon_pack_import_error",
+      "value": "An error occurred while trying to import an icon pack"
+    },
+    {
+      "name": "icon_pack_import_exists_error",
+      "value": "The icon pack you\\'re trying to import already exists. Do you want to overwrite it?"
+    },
+    {
+      "name": "icon_pack_delete_error",
+      "value": "An error occurred while trying to delete an icon pack"
+    },
+    {
+      "name": "choose_andotp_importer",
+      "value": "Which format does the andOTP backup file have?"
+    },
+    {
+      "name": "choose_totpauth_importer",
+      "value": "Is this TOTP Authenticator backup encrypted with a password?"
+    },
+    {
+      "name": "choose_application",
+      "value": "Select the application you\\'d like to import from"
+    },
+    {
+      "name": "choose_theme",
+      "value": "Select your desired theme"
+    },
+    {
+      "name": "choose_account_name_position",
+      "value": "Select your desired account name position"
+    },
+    {
+      "name": "choose_view_mode",
+      "value": "Select your desired view mode"
+    },
+    {
+      "name": "choose_copy_behavior",
+      "value": "Select your desired copy behavior"
+    },
+    {
+      "name": "encryption_set_password_error",
+      "value": "An error occurred while trying to set the password."
+    },
+    {
+      "name": "encryption_enable_biometrics_error",
+      "value": "An error occurred while trying to enable biometric unlock. Some devices have poor implementations of biometric authentication and it is likely that yours is one of them. Consider switching to a password-only configuration instead."
+    },
+    {
+      "name": "remove_icon_pack",
+      "value": "Remove icon pack"
+    },
+    {
+      "name": "remove_icon_pack_description",
+      "value": "Are you sure you want to remove this icon pack? Entries that use icons from this pack will not be affected."
+    },
+    {
+      "name": "preference_reset_usage_count",
+      "value": "Reset usage count"
+    },
+    {
+      "name": "preference_reset_usage_count_summary",
+      "value": "Reset the usage count of every entry in your vault"
+    },
+    {
+      "name": "preference_reset_usage_count_dialog",
+      "value": "Are you sure you want to set the usage count of every entry in your vault to 0?"
+    },
+    {
+      "name": "pref_haptic_feedback_summary",
+      "value": "Make your device vibrate when codes are refreshing"
+    },
+    {
+      "name": "pref_haptic_feedback_title",
+      "value": "Haptic feedback"
+    },
+    {
+      "name": "pref_highlight_entry_title",
+      "value": "Highlight tokens when tapped"
+    },
+    {
+      "name": "pref_highlight_entry_summary",
+      "value": "Make tokens easier to distinguish from each other by temporarily highlighting them when tapped"
+    },
+    {
+      "name": "pref_groups_multiselect_title",
+      "value": "Multiselect groups"
+    },
+    {
+      "name": "pref_groups_multiselect_summary",
+      "value": "Allow the selection of multiple groups at the same time"
+    },
+    {
+      "name": "pref_minimize_on_copy_title",
+      "value": "Minimize on copy"
+    },
+    {
+      "name": "pref_minimize_on_copy_summary",
+      "value": "Minimize the app after copying a token"
+    },
+    {
+      "name": "pref_copy_behavior_title",
+      "value": "Copy tokens to the clipboard"
+    },
+    {
+      "name": "pref_search_behavior_title",
+      "value": "Search behavior"
+    },
+    {
+      "name": "pref_pause_entry_title",
+      "value": "Freeze tokens when tapped"
+    },
+    {
+      "name": "pref_pause_entry_summary",
+      "value": "Pause automatic refresh of tokens by tapping them. Tokens will not update as long as they are focused. Requires \\\"Highlight tokens when tapped\\\" or \\\"Tap to reveal\\\"."
+    },
+    {
+      "name": "pin_keyboard_description",
+      "value": "Enter your password to enable the PIN keyboard. Note that this only works if your password only consists of numbers"
+    },
+    {
+      "name": "pin_keyboard_error",
+      "value": "Error enabling PIN keyboard"
+    },
+    {
+      "name": "pin_keyboard_error_description",
+      "value": "It\\'s not possible to set PIN keyboard. Your password must only consists of numbers."
+    },
+    {
+      "name": "pin_keyboard_disabled",
+      "value": "Password changed. The PIN keyboard will no longer be shown."
+    },
+    {
+      "name": "selected",
+      "value": "Selected"
+    },
+    {
+      "name": "dark_theme_title",
+      "value": "Dark theme"
+    },
+    {
+      "name": "light_theme_title",
+      "value": "Light theme"
+    },
+    {
+      "name": "amoled_theme_title",
+      "value": "AMOLED theme"
+    },
+    {
+      "name": "system_theme_title",
+      "value": "Set by Battery Saver"
+    },
+    {
+      "name": "system_amoled_theme_title",
+      "value": "Set by Battery Saver (AMOLED)"
+    },
+    {
+      "name": "normal_viewmode_title",
+      "value": "Normal"
+    },
+    {
+      "name": "compact_mode_title",
+      "value": "Compact"
+    },
+    {
+      "name": "small_mode_title",
+      "value": "Small"
+    },
+    {
+      "name": "tiles_mode_title",
+      "value": "Tiles"
+    },
+    {
+      "name": "unknown_account_name",
+      "value": "Unknown account name"
+    },
+    {
+      "name": "changelog",
+      "value": "Changelog"
+    },
+    {
+      "name": "github",
+      "value": "GitHub"
+    },
+    {
+      "name": "github_description",
+      "value": "Source code, issues and information"
+    },
+    {
+      "name": "license",
+      "value": "License"
+    },
+    {
+      "name": "license_description",
+      "value": "Aegis Authenticator is licensed under GPLv3"
+    },
+    {
+      "name": "third_party_licenses",
+      "value": "Third-party licenses"
+    },
+    {
+      "name": "third_party_licenses_description",
+      "value": "Licenses of the third-party libraries Aegis uses"
+    },
+    {
+      "name": "email_us",
+      "value": "Write an email"
+    },
+    {
+      "name": "visit_website",
+      "value": "Visit our website"
+    },
+    {
+      "name": "about_support",
+      "value": "Support"
+    },
+    {
+      "name": "support_rate",
+      "value": "Rate"
+    },
+    {
+      "name": "support_rate_description",
+      "value": "Support us by leaving a review in the Google Play Store"
+    },
+    {
+      "name": "email",
+      "value": "Email"
+    },
+    {
+      "name": "no_icon_packs",
+      "value": "No icon packs have been imported yet. Tap the plus sign to import one. Tip: try aegis-icons."
+    },
+    {
+      "name": "no_icon_packs_title",
+      "value": "No icon packs"
+    },
+    {
+      "name": "password_strength_very_weak",
+      "value": "Very weak"
+    },
+    {
+      "name": "password_strength_weak",
+      "value": "Weak"
+    },
+    {
+      "name": "password_strength_fair",
+      "value": "Fair"
+    },
+    {
+      "name": "password_strength_good",
+      "value": "Good"
+    },
+    {
+      "name": "password_strength_strong",
+      "value": "Strong"
+    },
+    {
+      "name": "password_strength_unknown",
+      "value": "Password too long for strength analysis"
+    },
+    {
+      "name": "pref_pin_keyboard_title",
+      "value": "Use PIN keyboard on lockscreen"
+    },
+    {
+      "name": "pref_pin_keyboard_summary",
+      "value": "Enable this if you want to enable the PIN keyboard on the lockscreen. This only works for numeric passwords"
+    },
+    {
+      "name": "title_activity_licenses",
+      "value": "Third-party licenses"
+    },
+    {
+      "name": "panic_trigger_ignore_toast",
+      "value": "Aegis received panic trigger but setting is disabled, ignoring"
+    },
+    {
+      "name": "pref_panic_trigger_title",
+      "value": "Delete vault on panic trigger"
+    },
+    {
+      "name": "pref_panic_trigger_summary",
+      "value": "Delete vault when a panic trigger is received from Ripple"
+    },
+    {
+      "name": "pref_focus_search",
+      "value": "Focus search on app start"
+    },
+    {
+      "name": "pref_focus_search_summary",
+      "value": "Focus the search immediately after opening the app."
+    },
+    {
+      "name": "pref_grouping_halves",
+      "value": "Halves"
+    },
+    {
+      "name": "pref_grouping_none",
+      "value": "No grouping"
+    },
+    {
+      "name": "pref_grouping_size_two",
+      "value": "Groups of 2"
+    },
+    {
+      "name": "pref_grouping_size_three",
+      "value": "Groups of 3"
+    },
+    {
+      "name": "pref_grouping_size_four",
+      "value": "Groups of 4"
+    },
+    {
+      "name": "pref_copy_behavior_never",
+      "value": "Never"
+    },
+    {
+      "name": "pref_copy_behavior_single_tap",
+      "value": "Single tap"
+    },
+    {
+      "name": "pref_copy_behavior_double_tap",
+      "value": "Double tap"
+    },
+    {
+      "name": "pref_account_name_position_hidden",
+      "value": "Hidden"
+    },
+    {
+      "name": "pref_account_name_position_end",
+      "value": "Next to the issuer"
+    },
+    {
+      "name": "pref_account_name_position_below",
+      "value": "Below the issuer"
+    },
+    {
+      "name": "no_events_title",
+      "value": "No reported events"
+    },
+    {
+      "name": "no_events_description",
+      "value": "No important events have been reported within the app"
+    },
+    {
+      "name": "event_title_vault_unlocked",
+      "value": "Vault unlocked"
+    },
+    {
+      "name": "event_description_vault_unlocked",
+      "value": "The vault has been successfully unlocked"
+    },
+    {
+      "name": "event_title_backup_created",
+      "value": "Backup created"
+    },
+    {
+      "name": "event_description_backup_created",
+      "value": "A backup of the vault has been successfully created"
+    },
+    {
+      "name": "event_title_android_backup_created",
+      "value": "Backup created by Android"
+    },
+    {
+      "name": "event_description_android_backup_created",
+      "value": "A backup of the vault has been successfully created by Android"
+    },
+    {
+      "name": "event_title_vault_exported",
+      "value": "Vault exported"
+    },
+    {
+      "name": "event_description_vault_exported",
+      "value": "A copy of the vault has been exported"
+    },
+    {
+      "name": "event_title_entry_shared",
+      "value": "Entry shared"
+    },
+    {
+      "name": "event_description_entry_shared",
+      "value": "An entry was shared"
+    },
+    {
+      "name": "event_unknown",
+      "value": "Unknown event type"
+    },
+    {
+      "name": "title_activity_about",
+      "value": "About"
+    },
+    {
+      "name": "title_Security",
+      "value": "Security"
+    },
+    {
+      "name": "title_Behavior",
+      "value": "Behavior"
+    },
+    {
+      "name": "title_IconPacks",
+      "value": "Icon packs"
+    },
+    {
+      "name": "title_AuditLog",
+      "value": "Audit log"
+    },
+    {
+      "name": "title_About",
+      "value": "About"
+    },
+    {
+      "name": "title_Licenses",
+      "value": "Third-party licenses"
+    },
+    {
+      "name": "seconds_value",
+      "value": "%d seconds"
+    },
+    {
+      "name": "version",
+      "value": "Version"
+    },
+    {
+      "name": "whats_new",
+      "value": "What's new"
+    },
+    {
+      "name": "org_name_full",
+      "value": "Beem Development"
+    },
+    {
+      "name": "author_alex",
+      "value": "Alexander Bakker"
+    },
+    {
+      "name": "author_michael",
+      "value": "Michael Schättgen"
+    },
+    {
+      "name": "country_netherlands",
+      "value": "Netherlands"
+    },
+    {
+      "name": "selected_value",
+      "value": "Selected: %s"
+    },
+    {
+      "name": "selected_hint",
+      "value": "Selected"
+    },
+    {
+      "name": "lang_system_default",
+      "value": "System default"
+    },
+    {
+      "name": "lang_english",
+      "value": "English"
     }
   ]
 }

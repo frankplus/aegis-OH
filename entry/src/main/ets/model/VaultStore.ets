@@ -14,12 +14,15 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { VaultDb, VaultEntryData, VaultGroupData, parseVaultDb, serializeVaultDb } from './VaultEntry';
 import {
-  KEY_SIZE, PasswordSlot, ParsedVault, buildVaultFile, createPasswordSlotAsync, decryptVaultDb,
-  parseVaultFile, unlockSlotAsync,
+  KEY_SIZE, PasswordSlot, ParsedVault, buildVaultFile, createBiometricSlot, createPasswordSlotAsync,
+  decryptVaultDb, exportableSlots, parseVaultFile, unlockBiometricSlot, unlockSlotAsync, SCRYPT_N,
+  SLOT_TYPE_BIOMETRIC, SLOT_TYPE_PASSWORD,
 } from './Vault';
-import { Prefs } from './Prefs';
+import { Prefs, AUTO_LOCK_ON_BACK_BUTTON, AUTO_LOCK_ON_MINIMIZE, AUTO_LOCK_ON_DEVICE_LOCK } from './Prefs';
 import { BackupManager } from './BackupManager';
 import { IconPacks } from './IconPacks';
+import { Biometric } from './Biometric';
+import { AuditLog, AuditEventType } from './AuditLog';
 
 const DOMAIN = 0x0000;
 const TAG = 'VaultStore';
@@ -51,6 +54,8 @@ export class VaultStore {
     this.context = context;
     Prefs.init(context);
     IconPacks.init(context);
+    AuditLog.init(context);
+    Biometric.init(context);
     // A backup location picked in an earlier run is usable again only after the grant is activated.
     BackupManager.activate();
     this.path = `${context.filesDir}/${FILENAME}`;
@@ -139,6 +144,7 @@ export class VaultStore {
       try {
         this.db = parseVaultDb(f.dbRaw);
         this.revision++;
+        AuditLog.getInstance().add(AuditEventType.VAULT_UNLOCKED);
         return true;
       } catch (e) {
         hilog.error(DOMAIN, TAG, 'plain vault parse failed: %{public}s', JSON.stringify(e));
@@ -146,7 +152,7 @@ export class VaultStore {
       }
     }
     for (const slot of f.slots) {
-      if (slot.type !== 1) {
+      if (slot.type !== SLOT_TYPE_PASSWORD) {
         continue;
       }
       const key = await unlockSlotAsync(slot, password);
@@ -157,12 +163,172 @@ export class VaultStore {
         this.db = parseVaultDb(decryptVaultDb(f, key));
         this.masterKey = key;
         this.revision++;
+        AuditLog.getInstance().add(AuditEventType.VAULT_UNLOCKED);
         return true;
       } catch (e) {
         hilog.error(DOMAIN, TAG, 'vault decrypt failed: %{public}s', JSON.stringify(e));
       }
     }
+    AuditLog.getInstance().add(AuditEventType.VAULT_UNLOCK_FAILED_PASSWORD);
     return false;
+  }
+
+  /** Unlock with the vault's biometric slot, after the system prompt. Returns false when it does not fit. */
+  async unlockBiometric(): Promise<boolean> {
+    const f = this.file;
+    if (f === null || !f.encrypted) {
+      return false;
+    }
+    const slot = f.slots.find((s) => s.type === SLOT_TYPE_BIOMETRIC);
+    if (slot === undefined) {
+      return false;
+    }
+    const ok = await Biometric.authenticate('Unlock Aegis');
+    if (!ok) {
+      AuditLog.getInstance().add(AuditEventType.VAULT_UNLOCK_FAILED_BIOMETRICS);
+      return false;
+    }
+    const key = unlockBiometricSlot(slot, Biometric.deviceKey());
+    if (key === null) {
+      return false;
+    }
+    try {
+      this.db = parseVaultDb(decryptVaultDb(f, key));
+      this.masterKey = key;
+      this.revision++;
+      AuditLog.getInstance().add(AuditEventType.VAULT_UNLOCKED);
+      return true;
+    } catch (e) {
+      hilog.error(DOMAIN, TAG, 'biometric vault decrypt failed: %{public}s', JSON.stringify(e));
+      return false;
+    }
+  }
+
+  /** A biometric credential is enrolled and the vault holds a biometric slot. */
+  canUnlockWithBiometrics(): boolean {
+    const f = this.file;
+    return f !== null && f.encrypted && f.slots.some((s) => s.type === SLOT_TYPE_BIOMETRIC);
+  }
+
+  hasBiometricSlot(): boolean {
+    const f = this.file;
+    return f !== null && f.slots.some((s) => s.type === SLOT_TYPE_BIOMETRIC);
+  }
+
+  /** Add a biometric slot that seals the master key under the device key (after the user authenticates). */
+  async addBiometricSlot(): Promise<boolean> {
+    if (this.masterKey === null || this.file === null) {
+      return false;
+    }
+    const ok = await Biometric.authenticate('Set up biometric unlock');
+    if (!ok) {
+      return false;
+    }
+    this.file.slots = this.file.slots.filter((s) => s.type !== SLOT_TYPE_BIOMETRIC);
+    this.file.slots.push(createBiometricSlot(Biometric.deviceKey(), this.masterKey, util.generateRandomUUID(true)));
+    this.revision++;
+    this.writeFile();
+    this.afterChange();
+    return true;
+  }
+
+  /** Remove the biometric slot and the device key it used (the original's "remove the biometric slot"). */
+  removeBiometricSlot(): void {
+    if (this.file === null) {
+      return;
+    }
+    this.file.slots = this.file.slots.filter((s) => s.type !== SLOT_TYPE_BIOMETRIC);
+    Biometric.clearDeviceKey();
+    this.revision++;
+    this.writeFile();
+    this.afterChange();
+  }
+
+  // ---- encryption, the password and the backup password ------------------------
+
+  /** `pref_encryption`: the vault on disk is sealed by at least one password slot. */
+  isEncryptionEnabled(): boolean {
+    return this.isEncrypted();
+  }
+
+  /** Turn encryption on: seal the (plain) db under a fresh master key and a password the user chose. */
+  async enableEncryption(password: string): Promise<boolean> {
+    if (this.db === null || this.file === null || this.file.encrypted) {
+      return false;
+    }
+    const master = randomBytes(KEY_SIZE);
+    this.file.slots = [await createPasswordSlotAsync(password, master, util.generateRandomUUID(true))];
+    this.file.encrypted = true;
+    this.masterKey = master;
+    this.revision++;
+    this.writeFile();
+    this.afterChange();
+    return true;
+  }
+
+  /** Turn encryption off (the original's `disableEncryption`): the db is written plain again. */
+  disableEncryption(): boolean {
+    if (this.db === null || this.file === null) {
+      return false;
+    }
+    this.file.slots = [];
+    this.file.encrypted = false;
+    this.masterKey = null;
+    this.revision++;
+    this.writeFile();
+    this.afterChange();
+    return true;
+  }
+
+  /** Replace the vault's password (the original's `SetPasswordListener`): only the regular password slot. */
+  async changePassword(password: string): Promise<boolean> {
+    if (this.masterKey === null || this.file === null) {
+      return false;
+    }
+    const kept = this.file.slots.filter((s) => s.type !== SLOT_TYPE_PASSWORD || s.isBackup);
+    kept.push(await createPasswordSlotAsync(password, this.masterKey, util.generateRandomUUID(true)));
+    this.file.slots = kept;
+    this.file.encrypted = true;
+    this.revision++;
+    this.writeFile();
+    this.afterChange();
+    return true;
+  }
+
+  /** A separate password for backups and exports is set (the original's `isBackupPasswordSet`). */
+  hasBackupPassword(): boolean {
+    const f = this.file;
+    return f !== null && f.slots.some((s) => s.type === SLOT_TYPE_PASSWORD && s.isBackup);
+  }
+
+  /** Set (or replace) the backup password (the original's `SetBackupPasswordListener`). */
+  async setBackupPassword(password: string): Promise<boolean> {
+    if (this.masterKey === null || this.file === null) {
+      return false;
+    }
+    const kept = this.file.slots.filter((s) => !(s.type === SLOT_TYPE_PASSWORD && s.isBackup));
+    kept.push(await createPasswordSlotAsync(password, this.masterKey, util.generateRandomUUID(true), SCRYPT_N, true));
+    this.file.slots = kept;
+    this.revision++;
+    this.writeFile();
+    this.afterChange();
+    return true;
+  }
+
+  /** Remove the backup password (the original's `pref_backup_password` turned off). */
+  removeBackupPassword(): void {
+    if (this.file === null) {
+      return;
+    }
+    this.file.slots = this.file.slots.filter((s) => !(s.type === SLOT_TYPE_PASSWORD && s.isBackup));
+    this.revision++;
+    this.writeFile();
+    this.afterChange();
+  }
+
+  /** The slots a backup or an export keeps (no biometric slot; the backup slots win when set). */
+  getExportSlots(): PasswordSlot[] {
+    return this.file !== null ? exportableSlots(this.file.slots) : [];
   }
 
   lock(): void {
@@ -188,9 +354,46 @@ export class VaultStore {
     const prefs = Prefs.getInstance();
     if (this.isEncrypted() && prefs.isBackupsEnabled() && prefs.getBackupsLocation().length > 0) {
       BackupManager.run(this.toFileText(true), Date.now());
+      const result = prefs.getBuiltInBackupResult();
+      if (result !== null && result.isSuccessful()) {
+        AuditLog.getInstance().add(AuditEventType.VAULT_BACKUP_CREATED);
+      }
     } else {
       prefs.setIsBackupReminderNeeded(true);
     }
+  }
+
+  /** The vault was written out (an export): the audit log's "Vault exported". */
+  logExported(): void {
+    AuditLog.getInstance().add(AuditEventType.VAULT_EXPORTED);
+  }
+
+  /** An entry was handed to another device (a transfer): the audit log's "Entry shared". */
+  logEntryShared(uuid: string): void {
+    AuditLog.getInstance().add(AuditEventType.ENTRY_SHARED, uuid);
+  }
+
+  // ---- auto-lock -------------------------------------------------------------
+
+  /**
+   * The original only auto-locks a vault that is encrypted, and only for the triggers the user turned
+   * on (`VaultManager.isAutoLockEnabled`). `pref_auto_lock_mask`'s default is the back button and the
+   * device locking.
+   */
+  private autoLockOn(type: number): boolean {
+    return this.isEncrypted() && this.masterKey !== null && Prefs.getInstance().isAutoLockTypeEnabled(type);
+  }
+
+  shouldLockOnBack(): boolean {
+    return this.autoLockOn(AUTO_LOCK_ON_BACK_BUTTON);
+  }
+
+  shouldLockOnMinimize(): boolean {
+    return this.autoLockOn(AUTO_LOCK_ON_MINIMIZE);
+  }
+
+  shouldLockOnDeviceLock(): boolean {
+    return this.autoLockOn(AUTO_LOCK_ON_DEVICE_LOCK);
   }
 
   deleteEntries(uuids: string[]): void {
@@ -324,7 +527,7 @@ export class VaultStore {
 
   /** The whole vault as the text a backup or an export writes. */
   toFileText(encrypt: boolean): string {
-    const slots = this.file !== null ? this.file.slots : [];
+    const slots = this.getExportSlots();
     const key = encrypt && this.isEncrypted() ? this.masterKey : null;
     return buildVaultFile(serializeVaultDb(this.getDb()), key !== null ? slots : [], key);
   }

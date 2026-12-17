@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "at": "2026-12-16T22:39:27.280Z",
+  "at": "2026-12-17T05:41:16.591Z",
   "api": 23,
   "template": "EmptyAbility",
   "icon": "given",
@@ -10,14 +10,25 @@
     "entry/src/main/ets/common/BackBridge.ets": "b1fa810213918e2bf1d73dc12d0ed608c6ad0873",
     "entry/src/main/ets/entryability/EntryAbility.ets": "046e2724f76061e12dc7bb4af1ca0b225b7b599b",
     "entry/src/main/ets/kit/Kit.ets": "7ce984542263c3ff6b41769367e6e6e22ebbd29d",
-    "entry/src/main/ets/pages/Index.ets": "913bc7ee666f5f4cca5c42fe197ce0eacb107b0f",
+    "entry/src/main/ets/pages/Index.ets": "5b420dfee7d99b88bceb7b64d5e334a02aa64276",
+    "entry/src/main/ets/screens/AboutPage.ets": "e831ad60fa016a9bcc8afc1c28ac92ca5eff5fbb",
+    "entry/src/main/ets/screens/AppearancePage.ets": "32f5cdc4ac0a5c90c68a30c469c2054c59dfaae2",
+    "entry/src/main/ets/screens/AssignIconsPage.ets": "d4a2f7d6d633ebe0322c491dd34e36a96cb93143",
+    "entry/src/main/ets/screens/AuditLogPage.ets": "1786d5a8a01f8d6b6387bcd5137f7386aa058a97",
     "entry/src/main/ets/screens/BackupsPage.ets": "ebf1cdfd167d684b7e3e37c1de977c015c9d7d08",
+    "entry/src/main/ets/screens/BehaviorPage.ets": "66a0f5aa6c071dece02dfda8a630ec239014f57a",
     "entry/src/main/ets/screens/EntryEditorPage.ets": "51b3a366624c7af01d149f644fb358d28a405814",
     "entry/src/main/ets/screens/EntryListPage.ets": "b9c294d480c1eed0c9d64cbe98e156f455f9558c",
+    "entry/src/main/ets/screens/GroupManagerPage.ets": "928b3414ce0c9f2c34b9998b59b228e3185e6806",
+    "entry/src/main/ets/screens/IconPacksPage.ets": "afa78c91e3b98727ccc50e7f63840c313d371c74",
     "entry/src/main/ets/screens/ImportEntriesPage.ets": "6ebf2e823c534b6407867143adeba87498cd740a",
     "entry/src/main/ets/screens/ImportExportPage.ets": "1af428cdd1c0039b1ac9ff3e9ce5e97fe4ab0c4d",
     "entry/src/main/ets/screens/IntroPage.ets": "0193a56fea3c320c1c8dd725db13d60a668f6f71",
-    "entry/src/main/ets/screens/SettingsPage.ets": "a4e13b68a85c14f09745a2aec3087d40af2fad6a",
+    "entry/src/main/ets/screens/LicensesPage.ets": "f83e2f1cf6f2df7b7d6016906ccc94b2cf05d60a",
+    "entry/src/main/ets/screens/ScannerPage.ets": "ebbe963248b6666dc06e31d6226e3c24afaf22fa",
+    "entry/src/main/ets/screens/SecurityPage.ets": "e3097ccf7638428c5d6177c6b3c224a24c0459ea",
+    "entry/src/main/ets/screens/SettingsPage.ets": "85df128c4d0fcbb977a7f465e2bf5f189cee97fb",
+    "entry/src/main/ets/screens/TransferEntriesPage.ets": "30f168c7f3df7b4543bd88d94b7d42a66d94a438",
     "entry/src/main/ets/screens/UnlockPage.ets": "ac98fc6130c65f13235a0f8346eaf807a352f310",
     "entry/src/main/ets/theme/Theme.ets": "b2d5097e945311dabc1c08f7630864e0300c6735",
     "entry/src/main/resources/base/media/background.png": "6e7cb4f21f580b5c18c20a2c51281f1f9e01b51b",
@@ -25,5 +36,18 @@
     "entry/src/main/resources/base/media/startIcon.png": "a99bc02c017ff72f77260acc0a10edf43abc4f83",
     "entry/src/ohosTest/ets/test/Index.test.ets": "b54d030563823ed1263fe6a80e3e4858ecb0f8e4"
   },
-  "own": []
+  "own": [
+    {
+      "file": "entry/src/main/ets/pages/Index.ets",
+      "by": "agent",
+      "why": "the sessions added the home screen's start-on list and Back handling the spec cannot express; the file is kept in line with the spec's routes by hand",
+      "at": "2026-12-17T05:41:40.787Z"
+    },
+    {
+      "file": "entry/src/main/ets/entryability/EntryAbility.ets",
+      "by": "agent",
+      "why": "the port applies the window's privacy mode from pref_secure_screen at start-up and locks the vault on the platform's background and screen-off events (auto lock), which the generated ability does not hold",
+      "at": "2026-12-17T05:44:17.077Z"
+    }
+  ]
 }

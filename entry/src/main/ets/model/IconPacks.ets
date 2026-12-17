@@ -15,6 +15,7 @@
 
 import { common } from '@kit.AbilityKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
+import { zlib } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -319,6 +320,119 @@ export class IconPacks {
   static getDefaultPack(): IconPack | null {
     return IconPacks.packs.length > 0 ? IconPacks.packs[0] : null;
   }
+
+  /**
+   * Import an icon pack from a ZIP (the original's `IconPackManager.importPack`): the ZIP holds a
+   * `pack.json` at its root and one file per icon under it. Extracted under `<icons>/<uuid>/<version>/`.
+   * Refuses a pack that is already installed (same uuid), as the original's `IconPackExistsException`.
+   */
+  static async importPack(zipPath: string): Promise<ImportPackResult> {
+    const result = new ImportPackResult();
+    const tmp = `${IconPacks.baseDir}/.import`;
+    try {
+      IconPacks.removeDir(tmp);
+      fs.mkdirSync(tmp, true);
+      await zlib.decompressFile(zipPath, tmp);
+      const defText = fs.readTextSync(`${tmp}/${PACK_DEF}`);
+      const pack = parsePack(defText, tmp);
+      if (pack === null || pack.uuid.length === 0 || pack.version <= 0) {
+        result.status = 'error';
+        return result;
+      }
+      const existing = IconPacks.packs.find((p) => p.uuid === pack.uuid);
+      if (existing !== undefined) {
+        result.status = 'exists';
+        result.existing = existing;
+        return result;
+      }
+      const packDir = `${IconPacks.baseDir}/${pack.uuid}/${pack.version}`;
+      if (fs.accessSync(packDir)) {
+        result.status = 'exists';
+        result.existing = IconPacks.packs.find((p) => p.uuid === pack.uuid) ?? null;
+        return result;
+      }
+      fs.mkdirSync(`${IconPacks.baseDir}/${pack.uuid}`, true);
+      IconPacks.copyDir(tmp, packDir);
+      result.status = 'ok';
+      IconPacks.rescan();
+      result.pack = IconPacks.packs.find((p) => p.uuid === pack.uuid) ?? null;
+      return result;
+    } catch (e) {
+      hilog.error(DOMAIN, TAG, 'importing a pack failed: %{public}s', JSON.stringify(e));
+      result.status = 'error';
+      return result;
+    } finally {
+      IconPacks.removeDir(tmp);
+    }
+  }
+
+  /** Remove an installed pack (the original's `IconPackManager.removeIconPack`): its version directory goes. */
+  static removePack(pack: IconPack): boolean {
+    try {
+      IconPacks.removeDir(pack.dir);
+      const parent = pack.dir.substring(0, pack.dir.lastIndexOf('/'));
+      try {
+        if (fs.accessSync(parent) && fs.listFileSync(parent).length === 0) {
+          fs.rmdirSync(parent);
+        }
+      } catch (e) {
+        // an empty parent directory left behind is harmless
+      }
+      IconPacks.rescan();
+      return true;
+    } catch (e) {
+      hilog.error(DOMAIN, TAG, 'removing a pack failed: %{public}s', JSON.stringify(e));
+      return false;
+    }
+  }
+
+  private static removeDir(path: string): void {
+    try {
+      if (!fs.accessSync(path)) {
+        return;
+      }
+      const stat = fs.statSync(path);
+      if (!stat.isDirectory()) {
+        fs.unlinkSync(path);
+        return;
+      }
+      for (const name of fs.listFileSync(path)) {
+        IconPacks.removeDir(`${path}/${name}`);
+      }
+      fs.rmdirSync(path);
+    } catch (e) {
+      // not there, or being used elsewhere: leave it
+    }
+  }
+
+  private static copyDir(from: string, to: string): void {
+    fs.mkdirSync(to, true);
+    for (const name of fs.listFileSync(from)) {
+      const src = `${from}/${name}`;
+      const dst = `${to}/${name}`;
+      const stat = fs.statSync(src);
+      if (stat.isDirectory()) {
+        IconPacks.copyDir(src, dst);
+      } else {
+        const bytes = readIconBytes(src);
+        const file = fs.openSync(dst, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
+        try {
+          fs.writeSync(file.fd, bytes);
+        } finally {
+          fs.closeSync(file);
+        }
+      }
+    }
+  }
+}
+
+/** What importing a pack did (the original's `ImportIconPackTask` result and its exceptions). */
+export class ImportPackResult {
+  /** 'ok' | 'exists' | 'error' */
+  status: string = 'error';
+  pack: IconPack | null = null;
+  /** The pack already installed that made the import fail with 'exists'. */
+  existing: IconPack | null = null;
 }
 
 /** The bytes of an icon file. Throws when it cannot be read. */

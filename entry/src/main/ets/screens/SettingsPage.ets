@@ -56,14 +56,29 @@ export struct SettingsPage {
             title: $r('app.string.title_Settings'),
             onBack: () => { this.pathStack.pop(); },
           })
-          Column() {
+          Scroll() {
             Column() {
               // The original's preference rows show the summary under the title, where the kit's ListRow
               // puts it beside it: these two summaries are a whole sentence, and beside the title they
               // were cut mid-sentence ("enable participation in ...").
-              this.categoryRow('settings_appearance', Icons.gridView, $r('app.string.title_Appearance'),
+              this.categoryRow('settings_appearance', Icons.brush, $r('app.string.title_Appearance'),
                 $r('app.string.settings_appearance_summary'), () => {
                   this.pathStack.pushPathByName('Appearance', null);
+                })
+              Divider().color(AppColors.divider)
+              this.categoryRow('settings_behavior', Icons.tune, $r('app.string.pref_section_behavior_title'),
+                $r('app.string.pref_section_behavior_summary'), () => {
+                  this.pathStack.pushPathByName('Behavior', null);
+                })
+              Divider().color(AppColors.divider)
+              this.categoryRow('settings_icon_packs', Icons.archive, $r('app.string.pref_section_icon_packs'),
+                $r('app.string.pref_section_icon_packs_summary'), () => {
+                  this.pathStack.pushPathByName('IconPacks', null);
+                })
+              Divider().color(AppColors.divider)
+              this.categoryRow('settings_security', Icons.key, $r('app.string.pref_section_security_title'),
+                $r('app.string.pref_section_security_summary'), () => {
+                  this.pathStack.pushPathByName('Security', null);
                 })
               Divider().color(AppColors.divider)
               this.categoryRow('settings_backups', Icons.upload, $r('app.string.title_Backups'),
@@ -75,6 +90,11 @@ export struct SettingsPage {
                 $r('app.string.settings_import_export_summary'), () => {
                   this.pathStack.pushPathByName('ImportExport', null);
                 })
+              Divider().color(AppColors.divider)
+              this.categoryRow('settings_audit_log', Icons.history, $r('app.string.pref_section_audit_log_title'),
+                $r('app.string.pref_section_audit_log_summary'), () => {
+                  this.pathStack.pushPathByName('AuditLog', null);
+                })
             }
             .width('100%')
             .backgroundColor(AppColors.surface)
@@ -82,7 +102,10 @@ export struct SettingsPage {
             .clip(true)
           }
           .width('100%')
-          .padding({ left: Space.l, right: Space.l, top: Space.s })
+          .layoutWeight(1)
+          .align(Alignment.Top)
+          .scrollBar(BarState.Off)
+          .padding({ left: Space.l, right: Space.l, top: Space.s, bottom: Space.xl })
         }
         .width('100%')
         .height('100%')

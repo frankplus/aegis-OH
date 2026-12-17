@@ -1,0 +1,58 @@
+Version 3.4.3
+
+New
+- Support for importing encrypted Proton Authenticator exports
+
+Fixes
+- A maliciously crafted icon pack could overwrite Aegis' internal files if imported, including the vault file
+
+
+Version 3.4.2
+
+This version fixes the quick settings tile staying inactive permanently after upgrading to Android 16.
+
+New
+- Redesigned FAB menu
+- Ability to import otpauth uri from clipboard
+
+Fixes
+- Fix quick settings tile state
+- Disable autofill services in 'Edit Entry' screen to avoid accidental overwriting master password
+- Inverted positions of buttons in 'Select Group' dialog
+- Remove redundant padding in tiles view
+
+
+Version 3.4.1
+
+New
+- Support for importing from Proton Authenticator
+
+Fixes
+- The autofill service would show a prompt to save the PIN as a password
+
+
+Version 3.4
+
+New
+- Haptic feedback when an entry is about to expire
+- Brightness increase is now toggleable in the entry transfer view
+- Filter on multiple groups simultaneously
+- Color contrast on hidden codes has been improved
+- Prompt before the user is about to save an entry with a duplicate name/issuer combination
+- New languages: Estonian, Korean, Malayalam, Norwegian (Bokmål) and Serbian
+
+Fixes
+- A crash could occur if an entry with period 7 exists and code expiry indication is enabled
+- The Portuguese (Brazilian) locale was used even if Portuguese was configured
+- FreeOTP import would fail if the algorithm or digits field was not specified for an entry
+- The divider between entries would be missing in certain filter configurations
+- The snackbar in try entry importing view could obstruct the name of an entry
+
+Miscellaneous
+- Android 6 or newer is now required the run the app
+
+
+Version 3.3.4
+
+Fixes
+- Icons are now resized to 512x512 to reduce the size of the vault file and to reduce the chance of encountering out of memory conditions

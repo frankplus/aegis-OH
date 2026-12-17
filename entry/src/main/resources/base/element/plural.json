@@ -64,6 +64,19 @@
           "value": "Skipped %d incompatible entries"
         }
       ]
+    },
+    {
+      "name": "icon_pack_info",
+      "value": [
+        {
+          "quantity": "one",
+          "value": "%d icon"
+        },
+        {
+          "quantity": "other",
+          "value": "%d icons"
+        }
+      ]
     }
   ]
 }

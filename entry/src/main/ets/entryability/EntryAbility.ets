@@ -3,8 +3,10 @@
 // factory's walker uses it to photograph every page in both modes.
 import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError, commonEventManager } from '@kit.BasicServicesKit';
 import { KeyboardAvoidMode, window } from '@kit.ArkUI';
+import { VaultStore } from '../model/VaultStore';
+import { Prefs } from '../model/Prefs';
 
 const DOMAIN = 0x0000;
 const TAG = 'EntryAbility';
@@ -51,9 +53,44 @@ export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     this.systemDark = this.context.config.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
     this.applyColorMode(want);
+    VaultStore.getInstance().init(this.context);
     // A launch may name the screen to open ('factory_start_on'); the navigation host reads it once.
     const startOn = want.parameters?.['factory_start_on'];
     AppStorage.setOrCreate<string>('factory_start_on', typeof startOn === 'string' ? startOn : '');
+    this.subscribeDeviceLock();
+  }
+
+  /** Auto lock on the device locking: the screen going off is the platform's sign, the original's VaultLockReceiver. */
+  private subscribeDeviceLock(): void {
+    try {
+      commonEventManager.createSubscriber({
+        events: [commonEventManager.Support.COMMON_EVENT_SCREEN_OFF],
+      }).then((subscriber: commonEventManager.CommonEventSubscriber) => {
+        try {
+          commonEventManager.subscribe(subscriber, (err: BusinessError) => {
+            if (err) {
+              return;
+            }
+            if (VaultStore.getInstance().shouldLockOnDeviceLock()) {
+              VaultStore.getInstance().lock();
+            }
+          });
+        } catch (e) {
+          hilog.warn(DOMAIN, TAG, 'the screen-off subscriber failed: %{public}s', JSON.stringify(e));
+        }
+      }).catch((e: BusinessError) => {
+        hilog.warn(DOMAIN, TAG, 'the screen-off subscriber could not be made: %{public}s', JSON.stringify(e));
+      });
+    } catch (e) {
+      hilog.warn(DOMAIN, TAG, 'subscribing to the screen failed: %{public}s', JSON.stringify(e));
+    }
+  }
+
+  onBackground(): void {
+    // Auto lock on minimize (the original's AegisApplicationBase.onActivityStopped).
+    if (VaultStore.getInstance().shouldLockOnMinimize()) {
+      VaultStore.getInstance().lock();
+    }
   }
 
   onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
@@ -66,6 +103,13 @@ export default class EntryAbility extends UIAbility {
     try {
       this.mainWindow = windowStage.getMainWindowSync();
       this.applyBarColor();
+      // pref_secure_screen (on by default, as the original's release build): the window's privacy mode
+      // blocks screenshots and the recents thumbnail.
+      try {
+        this.mainWindow.setWindowPrivacyMode(Prefs.getInstance().isSecureScreenEnabled());
+      } catch (err) {
+        hilog.warn(DOMAIN, TAG, 'setting the privacy mode failed: %{public}s', JSON.stringify(err));
+      }
     } catch (err) {
       hilog.error(DOMAIN, TAG, 'getMainWindowSync failed: %{public}s', JSON.stringify(err));
     }

@@ -11,6 +11,13 @@ import { common } from '@kit.AbilityKit';
 import { preferences } from '@kit.ArkData';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { SEARCH_IN_ISSUER, SEARCH_IN_NAME } from './Sort';
+import {
+  AUTO_LOCK_OFF, AUTO_LOCK_ON_BACK_BUTTON, AUTO_LOCK_ON_DEVICE_LOCK, ACCOUNT_NAME_END, COPY_NEVER,
+  PASS_REMINDER_BIWEEKLY, THEME_SYSTEM, VIEW_NORMAL,
+} from './Options';
+import { BackupResult } from './BackupResult';
+
+export { BackupResult } from './BackupResult';
 
 const DOMAIN = 0x0000;
 const TAG = 'Prefs';
@@ -21,33 +28,6 @@ export enum BackupStrategy {
   UNDEFINED = 0,
   MULTIPLE_BACKUPS = 1,
   SINGLE_BACKUP = 2,
-}
-
-/** What the last built-in backup did: when, and the error when it failed. */
-export class BackupResult {
-  time: number = 0;
-  error: string = '';
-
-  static fromJson(text: string): BackupResult | null {
-    try {
-      const o = JSON.parse(text) as Record<string, Object>;
-      const r = new BackupResult();
-      r.time = typeof o['time'] === 'number' ? o['time'] as number : 0;
-      r.error = typeof o['error'] === 'string' ? o['error'] as string : '';
-      return r;
-    } catch (e) {
-      hilog.error(DOMAIN, TAG, 'a backup result could not be read: %{public}s', JSON.stringify(e));
-      return null;
-    }
-  }
-
-  toJson(): string {
-    return JSON.stringify({ time: this.time, error: this.error });
-  }
-
-  isSuccessful(): boolean {
-    return this.error.length === 0;
-  }
 }
 
 export class Prefs {
@@ -287,4 +267,233 @@ export class Prefs {
   isGroupMultiselectEnabled(): boolean {
     return this.getBool('pref_groups_multiselect', false);
   }
+
+  setGroupMultiselectEnabled(enabled: boolean): void {
+    this.setBool('pref_groups_multiselect', enabled);
+  }
+
+  // ---- security --------------------------------------------------------------
+
+  /**
+   * `pref_secure_screen`: screenshots and the recents thumbnail are blocked. The original's release
+   * build defaults it on (`!BuildConfig.DEBUG`), which is why a recording of the APK is black.
+   */
+  isSecureScreenEnabled(): boolean {
+    return this.getBool('pref_secure_screen', true);
+  }
+
+  setSecureScreenEnabled(enabled: boolean): void {
+    this.setBool('pref_secure_screen', enabled);
+  }
+
+  /** `pref_tap_to_reveal`: a code is hidden until the row is tapped. Off by default. */
+  isTapToRevealEnabled(): boolean {
+    return this.getBool('pref_tap_to_reveal', false);
+  }
+
+  setTapToRevealEnabled(enabled: boolean): void {
+    this.setBool('pref_tap_to_reveal', enabled);
+  }
+
+  /** `pref_tap_to_reveal_time`: how long a revealed code stays visible, in seconds (30 by default). */
+  getTapToRevealTime(): number {
+    return this.getNum('pref_tap_to_reveal_time', 30);
+  }
+
+  setTapToRevealTime(seconds: number): void {
+    this.put('pref_tap_to_reveal_time', seconds);
+  }
+
+  /** `pref_pin_keyboard`: the lock screen shows the platform's PIN keyboard. Off by default. */
+  isPinKeyboardEnabled(): boolean {
+    return this.getBool('pref_pin_keyboard', false);
+  }
+
+  setPinKeyboardEnabled(enabled: boolean): void {
+    this.setBool('pref_pin_keyboard', enabled);
+  }
+
+  /**
+   * `pref_auto_lock_mask`: the triggers that lock the vault (`AUTO_LOCK_*`). The original's default is
+   * the back button and the device locking, and it only applies while the vault is encrypted.
+   */
+  getAutoLockMask(): number {
+    return this.getNum('pref_auto_lock_mask', AUTO_LOCK_ON_BACK_BUTTON | AUTO_LOCK_ON_DEVICE_LOCK);
+  }
+
+  setAutoLockMask(mask: number): void {
+    this.put('pref_auto_lock_mask', mask);
+  }
+
+  isAutoLockEnabled(): boolean {
+    return this.getAutoLockMask() !== AUTO_LOCK_OFF;
+  }
+
+  isAutoLockTypeEnabled(type: number): boolean {
+    return (this.getAutoLockMask() & type) === type;
+  }
+
+  /** `pref_password_reminder_freq`: how often the lock screen asks for the password (biweekly default). */
+  getPasswordReminderFrequency(): number {
+    return this.getNum('pref_password_reminder_freq', PASS_REMINDER_BIWEEKLY);
+  }
+
+  setPasswordReminderFrequency(freq: number): void {
+    this.put('pref_password_reminder_freq', freq);
+  }
+
+  // ---- behavior --------------------------------------------------------------
+
+  /** `pref_focus_search`: the list focuses its search field as soon as the app opens. Off by default. */
+  isFocusSearchEnabled(): boolean {
+    return this.getBool('pref_focus_search', false);
+  }
+
+  setFocusSearchEnabled(enabled: boolean): void {
+    this.setBool('pref_focus_search', enabled);
+  }
+
+  /** `pref_current_copy_behavior` (the original's CopyBehavior: never / single tap / double tap). */
+  getCopyBehavior(): number {
+    return this.getNum('pref_current_copy_behavior', COPY_NEVER);
+  }
+
+  setCopyBehavior(behavior: number): void {
+    this.put('pref_current_copy_behavior', behavior);
+  }
+
+  /** `pref_minimize_on_copy`: the app goes to the background after a code is copied. Off by default. */
+  isMinimizeOnCopyEnabled(): boolean {
+    return this.getBool('pref_minimize_on_copy', false);
+  }
+
+  setMinimizeOnCopyEnabled(enabled: boolean): void {
+    this.setBool('pref_minimize_on_copy', enabled);
+  }
+
+  /** `pref_haptic_feedback`: the device vibrates when the codes refresh. On by default. */
+  isHapticFeedbackEnabled(): boolean {
+    return this.getBool('pref_haptic_feedback', true);
+  }
+
+  setHapticFeedbackEnabled(enabled: boolean): void {
+    this.setBool('pref_haptic_feedback', enabled);
+  }
+
+  /** `pref_highlight_entry`: the tapped row is highlighted for as long as it is paused. Off by default. */
+  isEntryHighlightEnabled(): boolean {
+    return this.getBool('pref_highlight_entry', false);
+  }
+
+  setEntryHighlightEnabled(enabled: boolean): void {
+    this.setBool('pref_highlight_entry', enabled);
+  }
+
+  /** `pref_pause_entry`: a tapped row stops refreshing. Only meaningful with tap-to-reveal or highlight. */
+  isPauseFocusedEnabled(): boolean {
+    if (!this.isTapToRevealEnabled() && !this.isEntryHighlightEnabled()) {
+      return false;
+    }
+    return this.getBool('pref_pause_entry', false);
+  }
+
+  setPauseFocusedEnabled(enabled: boolean): void {
+    this.setBool('pref_pause_entry', enabled);
+  }
+
+  // ---- appearance ------------------------------------------------------------
+
+  /** `pref_current_theme` (the original's Theme: light / dark / amoled / system / system-amoled). */
+  getCurrentTheme(): number {
+    return this.getNum('pref_current_theme', THEME_SYSTEM);
+  }
+
+  setCurrentTheme(theme: number): void {
+    this.put('pref_current_theme', theme);
+  }
+
+  /** `pref_dynamic_colors`: Material You. The platform has no wallpaper-derived palette. */
+  isDynamicColorsEnabled(): boolean {
+    return this.getBool('pref_dynamic_colors', false);
+  }
+
+  setDynamicColorsEnabled(enabled: boolean): void {
+    this.setBool('pref_dynamic_colors', enabled);
+  }
+
+  /** `pref_lang`: the app's language ('system' by default). */
+  getLanguage(): string {
+    return this.getText('pref_lang', 'system');
+  }
+
+  setLanguage(lang: string): void {
+    this.put('pref_lang', lang);
+  }
+
+  /** `pref_current_view_mode` (the original's ViewMode: normal / compact / small / tiles). */
+  getCurrentViewMode(): number {
+    return this.getNum('pref_current_view_mode', VIEW_NORMAL);
+  }
+
+  setCurrentViewMode(mode: number): void {
+    this.put('pref_current_view_mode', mode);
+  }
+
+  /** `pref_show_icons`: the account's icon or letter is drawn beside it. On by default. */
+  isIconVisible(): boolean {
+    return this.getBool('pref_show_icons', true);
+  }
+
+  setIconVisible(visible: boolean): void {
+    this.setBool('pref_show_icons', visible);
+  }
+
+  /** `pref_show_next_code`: the next code of every account is drawn under the current one. Off by default. */
+  getShowNextCode(): boolean {
+    return this.getBool('pref_show_next_code', false);
+  }
+
+  setShowNextCode(show: boolean): void {
+    this.setBool('pref_show_next_code', show);
+  }
+
+  /** `pref_expiration_state`: the code changes colour and blinks as its window runs out. On by default. */
+  getShowExpirationState(): boolean {
+    return this.getBool('pref_expiration_state', true);
+  }
+
+  setShowExpirationState(show: boolean): void {
+    this.setBool('pref_expiration_state', show);
+  }
+
+  /** `pref_code_group_size_string`: how the code's digits are grouped (the original's CodeGrouping name). */
+  getCodeGroupSize(): string {
+    return this.getText('pref_code_group_size_string', 'GROUPING_THREES');
+  }
+
+  setCodeGroupSize(name: string): void {
+    this.put('pref_code_group_size_string', name);
+  }
+
+  /** `pref_account_name_position` (the original's AccountNamePosition: hidden / next to / below). */
+  getAccountNamePosition(): number {
+    return this.getNum('pref_account_name_position', ACCOUNT_NAME_END);
+  }
+
+  setAccountNamePosition(position: number): void {
+    this.put('pref_account_name_position', position);
+  }
+
+  /** `pref_shared_issuer_account_name`: account names that share an issuer are hidden. Off by default. */
+  onlyShowNecessaryAccountNames(): boolean {
+    return this.getBool('pref_shared_issuer_account_name', false);
+  }
+
+  setOnlyShowNecessaryAccountNames(only: boolean): void {
+    this.setBool('pref_shared_issuer_account_name', only);
+  }
 }
+
+// The enum values the settings screens choose between live in Options.ets; re-exported here so
+// every screen that already reads them from Prefs keeps working.
+export * from './Options';

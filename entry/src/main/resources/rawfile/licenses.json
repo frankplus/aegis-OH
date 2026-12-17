@@ -1,0 +1,837 @@
+[
+{
+"name": "${proj-title} (${project.artifactId})",
+"version": "75.1",
+"license": "5be2dcb917a8d00d01258ff45d1f55b2"
+},
+{
+"name": "@BugPattern annotation",
+"version": "2.34.0",
+"license": "Apache-2.0"
+},
+{
+"name": "AboutLibraries Core Library",
+"version": "11.2.3",
+"license": "Apache-2.0"
+},
+{
+"name": "Accessibility Test Framework",
+"version": "3.1.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Activity",
+"version": "1.10.1",
+"license": "Apache-2.0"
+},
+{
+"name": "Activity Kotlin Extensions",
+"version": "1.10.1",
+"license": "Apache-2.0"
+},
+{
+"name": "Android App Startup Runtime",
+"version": "1.1.1",
+"license": "Apache-2.0"
+},
+{
+"name": "Android Arch-Common",
+"version": "2.2.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Android Arch-Runtime",
+"version": "2.2.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Android Emoji2 Compat",
+"version": "1.3.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Android Emoji2 Compat view helpers",
+"version": "1.3.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Android Multi-Dex Library",
+"version": "2.0.1",
+"license": "Apache-2.0"
+},
+{
+"name": "Android Resource Inspection - Annotations",
+"version": "1.0.1",
+"license": "Apache-2.0"
+},
+{
+"name": "Android Tracing",
+"version": "1.2.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Android Tracing Runtime Kotlin Extensions",
+"version": "1.2.0",
+"license": "Apache-2.0"
+},
+{
+"name": "AndroidSVG",
+"version": "1.4",
+"license": "Apache-2.0"
+},
+{
+"name": "AndroidX Futures",
+"version": "1.1.0",
+"license": "Apache-2.0"
+},
+{
+"name": "AndroidX Futures Kotlin Extensions",
+"version": "1.1.0",
+"license": "Apache-2.0"
+},
+{
+"name": "AndroidX Preference",
+"version": "1.2.1",
+"license": "Apache-2.0"
+},
+{
+"name": "AndroidX Test Library",
+"version": "3.6.1",
+"license": "Apache-2.0"
+},
+{
+"name": "AndroidX Test Library",
+"version": "1.2.1",
+"license": "Apache-2.0"
+},
+{
+"name": "AndroidX Test Library",
+"version": "1.5.0",
+"license": "Apache-2.0"
+},
+{
+"name": "AndroidX Test Library",
+"version": "1.6.1",
+"license": "Apache-2.0"
+},
+{
+"name": "androidx.core:core-viewtree",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "androidx.customview:poolingcontainer",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "androidx.databinding:viewbinding",
+"version": "8.5.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Annotation",
+"version": "1.9.1",
+"license": "Apache-2.0"
+},
+{
+"name": "annotations",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "AppCompat",
+"version": "1.7.0",
+"license": "Apache-2.0"
+},
+{
+"name": "AppCompat Resources",
+"version": "1.7.0",
+"license": "Apache-2.0"
+},
+{
+"name": "asm",
+"version": "9.7.1",
+"license": "BSD-3-Clause"
+},
+{
+"name": "asm-analysis",
+"version": "9.7.1",
+"license": "BSD-3-Clause"
+},
+{
+"name": "asm-commons",
+"version": "9.7.1",
+"license": "BSD-3-Clause"
+},
+{
+"name": "asm-tree",
+"version": "9.7.1",
+"license": "BSD-3-Clause"
+},
+{
+"name": "asm-util",
+"version": "9.7.1",
+"license": "BSD-3-Clause"
+},
+{
+"name": "AutoValue Annotations",
+"version": "1.6.3",
+"license": "Apache-2.0"
+},
+{
+"name": "Biometric",
+"version": "1.1.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Bouncy Castle Provider",
+"version": "1.80",
+"license": "73252b46f36df25ef51a7994de439aea"
+},
+{
+"name": "Camera Core",
+"version": "1.4.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Camera Lifecycle",
+"version": "1.4.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Camera Video",
+"version": "1.4.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Camera View",
+"version": "1.4.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Camera2",
+"version": "1.4.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Checker Qual",
+"version": "2.5.5",
+"license": "MIT"
+},
+{
+"name": "collections",
+"version": "1.4.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Collections Kotlin Extensions",
+"version": "1.4.2",
+"license": "Apache-2.0"
+},
+{
+"name": "com.github.avito-tech:krop",
+"version": "0.52",
+"license": "MIT"
+},
+{
+"name": "com.github.topjohnwu.libsu:core",
+"version": "6.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "com.github.topjohnwu.libsu:io",
+"version": "6.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "com.github.topjohnwu.libsu:nio",
+"version": "6.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "ConstraintLayout",
+"version": "2.2.1",
+"license": "Apache-2.0"
+},
+{
+"name": "ConstraintLayout Core",
+"version": "1.1.1",
+"license": "Apache-2.0"
+},
+{
+"name": "Core",
+"version": "1.16.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Core Kotlin Extensions",
+"version": "1.16.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Dagger",
+"version": "2.56.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Dagger Lint Rules AAR Distribution",
+"version": "2.56.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Document File",
+"version": "1.1.0",
+"license": "Apache-2.0"
+},
+{
+"name": "error-prone annotations",
+"version": "2.36.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Experimental annotation",
+"version": "1.4.1",
+"license": "Apache-2.0"
+},
+{
+"name": "FastAdapter Library",
+"version": "5.7.0",
+"license": "Apache-2.0"
+},
+{
+"name": "FindBugs-jsr305",
+"version": "3.0.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Fragment Kotlin Extensions",
+"version": "1.6.2",
+"license": "Apache-2.0"
+},
+{
+"name": "framework",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "Glide",
+"version": "4.16.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Glide Annotations",
+"version": "4.16.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Glide Disk LRU Cache Library",
+"version": "4.16.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Glide GIF Decoder Library",
+"version": "4.16.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Glide RecyclerView Integration",
+"version": "4.16.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Guava InternalFutureFailureAccess and InternalFutures",
+"version": "1.0.3",
+"license": "Apache-2.0"
+},
+{
+"name": "Guava ListenableFuture only",
+"version": "9999.0-empty-to-avoid-conflict-with-guava",
+"license": "Apache-2.0"
+},
+{
+"name": "Guava: Google Core Libraries for Java",
+"version": "33.4.8-android",
+"license": "Apache-2.0"
+},
+{
+"name": "Hamcrest",
+"version": "2.2",
+"license": "BSD-3-Clause"
+},
+{
+"name": "Hamcrest Core",
+"version": "2.2",
+"license": "BSD-3-Clause"
+},
+{
+"name": "Hamcrest Library",
+"version": "2.2",
+"license": "BSD-3-Clause"
+},
+{
+"name": "Hilt Android",
+"version": "2.56.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Hilt Android Testing",
+"version": "2.56.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Hilt Core",
+"version": "2.56.2",
+"license": "Apache-2.0"
+},
+{
+"name": "J2ObjC Annotations",
+"version": "3.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Jakarta Dependency Injection",
+"version": "2.0.1",
+"license": "Apache-2.0"
+},
+{
+"name": "javax.inject",
+"version": "1",
+"license": "Apache-2.0"
+},
+{
+"name": "JetBrains Java Annotations",
+"version": "23.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Jetpack WindowManager Library",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "JSON in Java",
+"version": "20250517",
+"license": "2eb05b85f440c8e759fccbda7eb4f77e"
+},
+{
+"name": "jsoup Java HTML Parser",
+"version": "1.12.2",
+"license": "MIT"
+},
+{
+"name": "JSpecify annotations",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "JUnit",
+"version": "4.13.2",
+"license": "EPL-1.0"
+},
+{
+"name": "junit",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "Kotlin Libraries bill-of-materials",
+"version": "1.8.22",
+"license": "Apache-2.0"
+},
+{
+"name": "Kotlin Stdlib",
+"version": "2.1.10",
+"license": "Apache-2.0"
+},
+{
+"name": "kotlinx-collections-immutable",
+"version": "0.3.7",
+"license": "Apache-2.0"
+},
+{
+"name": "kotlinx-coroutines-android",
+"version": "1.8.1",
+"license": "Apache-2.0"
+},
+{
+"name": "kotlinx-coroutines-bom",
+"version": "1.8.1",
+"license": "Apache-2.0"
+},
+{
+"name": "kotlinx-coroutines-core",
+"version": "1.8.1",
+"license": "Apache-2.0"
+},
+{
+"name": "kotlinx-serialization-bom",
+"version": "1.7.3",
+"license": "Apache-2.0"
+},
+{
+"name": "kotlinx-serialization-core",
+"version": "1.7.3",
+"license": "Apache-2.0"
+},
+{
+"name": "kotlinx-serialization-json",
+"version": "1.7.3",
+"license": "Apache-2.0"
+},
+{
+"name": "Lifecycle Kotlin Extensions",
+"version": "2.9.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Lifecycle LiveData",
+"version": "2.9.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Lifecycle LiveData Core",
+"version": "2.9.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Lifecycle Process",
+"version": "2.9.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Lifecycle Runtime",
+"version": "2.9.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Lifecycle ViewModel",
+"version": "2.9.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Lifecycle ViewModel Kotlin Extensions",
+"version": "2.9.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Lifecycle ViewModel with SavedState",
+"version": "2.9.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Lifecycle-Common",
+"version": "2.9.0",
+"license": "Apache-2.0"
+},
+{
+"name": "lightning-csv",
+"version": "8.2.3",
+"license": "MIT"
+},
+{
+"name": "LiveData Core Kotlin Extensions",
+"version": "2.9.0",
+"license": "Apache-2.0"
+},
+{
+"name": "LiveData Kotlin Extensions",
+"version": "2.9.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Material Components for Android",
+"version": "1.12.0",
+"license": "Apache-2.0"
+},
+{
+"name": "maven-dependency-resolver",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "nativeruntime",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "Navigation Common",
+"version": "2.7.7",
+"license": "Apache-2.0"
+},
+{
+"name": "Navigation Fragment",
+"version": "2.7.7",
+"license": "Apache-2.0"
+},
+{
+"name": "Navigation Runtime",
+"version": "2.7.7",
+"license": "Apache-2.0"
+},
+{
+"name": "org.conscrypt:conscrypt-openjdk-uber",
+"version": "2.5.2",
+"license": "Apache-2.0"
+},
+{
+"name": "pluginapi",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "Profile Installer",
+"version": "1.4.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Protocol Buffers [Lite]",
+"version": "4.31.0",
+"license": "BSD-3-Clause"
+},
+{
+"name": "RecyclerView",
+"version": "1.4.0",
+"license": "Apache-2.0"
+},
+{
+"name": "reflector",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "Repackaged OW2 ASM Core",
+"version": "6.2",
+"license": "c7cabdb83e11115cd5e288a296a76df7"
+},
+{
+"name": "resources",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "robolectric",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "Robolectric Nativeruntime Distribution Compat",
+"version": "1.0.16",
+"license": "Apache-2.0"
+},
+{
+"name": "Room-Common",
+"version": "2.7.1",
+"license": "Apache-2.0"
+},
+{
+"name": "Room-Runtime",
+"version": "2.7.1",
+"license": "Apache-2.0"
+},
+{
+"name": "sandbox",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "Saved State",
+"version": "1.3.0",
+"license": "Apache-2.0"
+},
+{
+"name": "SavedState Kotlin Extensions",
+"version": "1.3.0",
+"license": "Apache-2.0"
+},
+{
+"name": "sfm-converter",
+"version": "8.2.3",
+"license": "MIT"
+},
+{
+"name": "sfm-csv",
+"version": "8.2.3",
+"license": "MIT"
+},
+{
+"name": "sfm-map",
+"version": "8.2.3",
+"license": "MIT"
+},
+{
+"name": "sfm-reflect",
+"version": "8.2.3",
+"license": "MIT"
+},
+{
+"name": "sfm-tuples",
+"version": "8.2.3",
+"license": "MIT"
+},
+{
+"name": "sfm-util",
+"version": "8.2.3",
+"license": "MIT"
+},
+{
+"name": "shadowapi",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "SnakeYAML",
+"version": "2.3",
+"license": "Apache-2.0"
+},
+{
+"name": "SQLite",
+"version": "2.5.0",
+"license": "Apache-2.0"
+},
+{
+"name": "SQLite Framework Integration",
+"version": "2.5.0",
+"license": "Apache-2.0"
+},
+{
+"name": "sqlite4java",
+"version": "1.0.392",
+"license": "Apache-2.0"
+},
+{
+"name": "Support AnimatedVectorDrawable",
+"version": "1.1.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support CardView v7",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support Coordinator Layout",
+"version": "1.1.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support core utils",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support Cursor Adapter",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support Custom View",
+"version": "1.1.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support Drawer Layout",
+"version": "1.1.1",
+"license": "Apache-2.0"
+},
+{
+"name": "Support DynamicAnimation",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support ExifInterface",
+"version": "1.3.6",
+"license": "Apache-2.0"
+},
+{
+"name": "Support fragment",
+"version": "1.6.2",
+"license": "Apache-2.0"
+},
+{
+"name": "Support Interpolators",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support loader",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support Local Broadcast Manager",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support Print",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support Sliding Pane Layout",
+"version": "1.2.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support VectorDrawable",
+"version": "1.1.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Support View Pager",
+"version": "1.0.0",
+"license": "Apache-2.0"
+},
+{
+"name": "TestParameterInjector for JUnit4",
+"version": "1.18",
+"license": "Apache-2.0"
+},
+{
+"name": "textdrawable",
+"version": "1.0.1",
+"license": "MIT"
+},
+{
+"name": "Transition",
+"version": "1.5.0",
+"license": "Apache-2.0"
+},
+{
+"name": "TrustedIntents",
+"version": "0.2",
+"license": "3ca920d1875f7ad7ab04a2a331958577"
+},
+{
+"name": "utils",
+"version": "4.14.1",
+"license": "MIT"
+},
+{
+"name": "VersionedParcelable",
+"version": "1.1.1",
+"license": "Apache-2.0"
+},
+{
+"name": "ViewPager2",
+"version": "1.1.0",
+"license": "Apache-2.0"
+},
+{
+"name": "Zip4j",
+"version": "2.11.5",
+"license": "Apache-2.0"
+},
+{
+"name": "zxcvbn4j",
+"version": "1.9.0",
+"license": "MIT"
+},
+{
+"name": "ZXing Core",
+"version": "3.5.3",
+"license": "Apache-2.0"
+}
+]

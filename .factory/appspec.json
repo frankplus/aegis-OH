@@ -102,7 +102,7 @@
     {
       "name": "Settings",
       "title": "Settings",
-      "purpose": "The app's settings: the categories, each opening its own screen. This pass holds the categories the port has so far — Appearance (the group manager), Backups and Import & Export; the rest come with their own screens.",
+      "purpose": "The app's settings: the categories, each opening its own screen. This pass holds the categories the port has so far \u2014 Appearance (the group manager), Backups and Import & Export; the rest come with their own screens.",
       "mustShow": [
         "id=settings_appearance",
         "id=settings_backups",
@@ -177,7 +177,7 @@
       "title": "Appearance",
       "purpose": "The app's look. This pass holds the row that opens the group manager; the theme and the other appearance settings come with this screen's own slice.",
       "mustShow": [
-        "id=appearance_edit_groups"
+        "id=appearance_dark_mode"
       ],
       "source": {
         "component": "com.beemdevelopment.aegis.ui.PreferencesActivity",
@@ -255,6 +255,104 @@
           "app/src/main/java/com/beemdevelopment/aegis/helpers/QrCodeHelper.java",
           "app/src/main/res/layout/activity_scanner.xml",
           "app/src/main/res/menu/menu_scanner.xml"
+        ]
+      }
+    },
+    {
+      "name": "Security",
+      "title": "Security",
+      "purpose": "The vault's security settings: encryption, biometric unlock, the PIN keyboard, screen security, tap to reveal, auto lock and the separate backup password.",
+      "mustShow": [
+        "id=security_encryption",
+        "id=security_secure_screen",
+        "id=security_auto_lock"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.fragments.preferences.SecurityPreferencesFragment",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/SecurityPreferencesFragment.java",
+          "app/src/main/res/xml/preferences_security.xml"
+        ]
+      }
+    },
+    {
+      "name": "Behavior",
+      "title": "Behavior",
+      "purpose": "How the app behaves when the entry list is used: search focus and fields, copy behavior, minimize on copy, haptics, group multi-select, highlighting and pausing.",
+      "mustShow": [
+        "id=behavior_focus_search",
+        "id=behavior_search_behavior",
+        "id=behavior_haptic_feedback"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.fragments.preferences.BehaviorPreferencesFragment",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/BehaviorPreferencesFragment.java",
+          "app/src/main/res/xml/preferences_behavior.xml"
+        ]
+      }
+    },
+    {
+      "name": "IconPacks",
+      "title": "Icon packs",
+      "purpose": "The installed icon packs, their removal, and importing a new one from a ZIP.",
+      "mustShow": [
+        "id=icon_pack_row_0"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.fragments.preferences.IconPacksManagerFragment",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/IconPacksManagerFragment.java",
+          "app/src/main/res/layout/fragment_icon_packs.xml",
+          "app/src/main/res/layout/card_icon_pack.xml",
+          "app/src/main/java/com/beemdevelopment/aegis/icons/IconPackManager.java"
+        ]
+      }
+    },
+    {
+      "name": "AuditLog",
+      "title": "Audit log",
+      "purpose": "The important events the app reports, newest first, or a sentence when there are none.",
+      "mustShow": [
+        "id=audit_row_0"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.fragments.preferences.AuditLogPreferencesFragment",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/AuditLogPreferencesFragment.java",
+          "app/src/main/res/layout/fragment_audit_log.xml",
+          "app/src/main/res/layout/card_audit_log.xml",
+          "app/src/main/java/com/beemdevelopment/aegis/database/AuditLogEntry.java"
+        ]
+      }
+    },
+    {
+      "name": "About",
+      "title": "About",
+      "purpose": "The version of Aegis, its authors and links, the licence, the changelog and the third-party licences.",
+      "mustShow": [
+        "id=about_version"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.AboutActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/AboutActivity.java",
+          "app/src/main/res/layout/activity_about.xml",
+          "app/src/main/res/layout/content_about.xml"
+        ]
+      }
+    },
+    {
+      "name": "Licenses",
+      "title": "Third-party licenses",
+      "purpose": "The open-source libraries Aegis uses.",
+      "mustShow": [
+        "id=licenses_row_0"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.LicensesActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/LicensesActivity.java"
         ]
       }
     }
@@ -465,6 +563,47 @@
       "to": "TransferEntries",
       "trigger": "id=google_auth_export",
       "given": "seed"
+    },
+    {
+      "from": "Settings",
+      "to": "Security",
+      "trigger": "id=settings_security",
+      "given": "seed"
+    },
+    {
+      "from": "Settings",
+      "to": "Behavior",
+      "trigger": "id=settings_behavior",
+      "given": "seed"
+    },
+    {
+      "from": "Settings",
+      "to": "IconPacks",
+      "trigger": "id=settings_icon_packs",
+      "given": "seed"
+    },
+    {
+      "from": "Settings",
+      "to": "AuditLog",
+      "trigger": "id=settings_audit_log",
+      "given": "seed"
+    },
+    {
+      "from": "EntryList",
+      "to": "About",
+      "trigger": "id=menu_about",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=menu_button"
+        }
+      ],
+      "given": "seed"
+    },
+    {
+      "from": "About",
+      "to": "Licenses",
+      "trigger": "id=about_third_party_licenses"
     }
   ],
   "entities": [],
@@ -809,21 +948,19 @@
     {
       "id": "F12",
       "screen": "EntryList",
-      "description": "Back on the entry list leaves the app: the intro and the lock screen do not come back.",
+      "description": "Back on the entry list locks the vault: the lock screen appears and the list is not behind it (auto lock on the back button is on by default).",
       "steps": [
         {
           "action": "keyEvent",
-          "key": "Back",
-          "waitMs": 1500
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=unlock_password"
         },
         {
           "action": "wait",
           "selector": "id=page_EntryList",
-          "gone": true
-        },
-        {
-          "action": "wait",
-          "selector": "id=page_Unlock",
           "gone": true
         }
       ],
@@ -833,7 +970,7 @@
     {
       "id": "F13",
       "screen": "Intro",
-      "description": "After the wizard, Back does not bring the intro or the lock screen back.",
+      "description": "After the wizard, Back on the entry list locks the vault (it does not bring the intro back, and the lock screen shows).",
       "steps": [
         {
           "action": "click",
@@ -859,18 +996,19 @@
         },
         {
           "action": "click",
-          "selector": "id=intro_next",
-          "expect": "id=empty_state"
-        },
-        {
-          "action": "keyEvent",
-          "key": "Back",
-          "waitMs": 1500
+          "selector": "id=intro_next"
         },
         {
           "action": "wait",
-          "selector": "id=page_Unlock",
-          "gone": true
+          "selector": "id=empty_state"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=unlock_password"
         },
         {
           "action": "wait",
@@ -2865,6 +3003,1048 @@
           "text": "GitHub",
           "expect": "text*=GitHub"
         }
+      ]
+    },
+    {
+      "id": "F67",
+      "screen": "Security",
+      "description": "The Security screen holds the original's sections: the encryption switch, Change password, Biometric unlock and the Security section (screen security, tap to reveal and its timeout, auto lock, the PIN keyboard), and the separate backup password.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=security_encryption"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_password"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_biometrics"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_secure_screen"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_tap_to_reveal"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_auto_lock"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_pin_keyboard"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_backup_password"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-security-settings-screen",
+      "parts": [
+        "setting:Security",
+        "doc:README.md#features/secure"
+      ]
+    },
+    {
+      "id": "F68",
+      "screen": "Security",
+      "description": "Turning encryption off asks first, and the vault is then plain: the rows that need a password disappear and the switch goes off.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=security_encryption"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Disable encryption"
+        },
+        {
+          "action": "click",
+          "selector": "text=Yes"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_encryption,checked=false"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_biometrics",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_password",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "the-security-settings-screen",
+      "parts": [
+        "setting:pref_encryption"
+      ]
+    },
+    {
+      "id": "F69",
+      "screen": "Security",
+      "description": "Screen security can be turned off and on again.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=security_secure_screen"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_secure_screen,checked=false"
+        },
+        {
+          "action": "click",
+          "selector": "id=security_secure_screen"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_secure_screen,checked=true"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-security-settings-screen",
+      "parts": [
+        "setting:pref_secure_screen"
+      ],
+      "note": "the window's privacy mode is what this drives; a screenshot of the running app is the proof a person sees"
+    },
+    {
+      "id": "F70",
+      "screen": "Security",
+      "description": "Tap to reveal reveals its timeout row; the timeout is chosen in the original's dialog and the row shows the seconds.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=security_tap_to_reveal"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_tap_to_reveal_time"
+        },
+        {
+          "action": "click",
+          "selector": "id=security_tap_to_reveal_time"
+        },
+        {
+          "action": "wait",
+          "selector": "id=tap_to_reveal_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=tap_to_reveal_60"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_tap_to_reveal_value,text=60 seconds"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-security-settings-screen",
+      "parts": [
+        "setting:pref_tap_to_reveal",
+        "setting:pref_tap_to_reveal_time"
+      ]
+    },
+    {
+      "id": "F71",
+      "screen": "Security",
+      "description": "The PIN keyboard needs a password of digits only: enabling it with the vault's letters-only password is refused with the original's error, and the switch stays off.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=security_pin_keyboard"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pin_keyboard_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=pin_keyboard_password",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "text=Save"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Error enabling PIN keyboard"
+        },
+        {
+          "action": "click",
+          "selector": "text=OK"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_pin_keyboard,checked=false"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-security-settings-screen",
+      "parts": [
+        "setting:pref_pin_keyboard"
+      ]
+    },
+    {
+      "id": "F72",
+      "screen": "Security",
+      "description": "A separate password for backups and exports can be set; the Change row then appears and opens the same dialog.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=security_backup_password"
+        },
+        {
+          "action": "wait",
+          "selector": "id=backup_password_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=backup_password_new",
+          "text": "backup"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=backup_password_confirm",
+          "text": "backup"
+        },
+        {
+          "action": "click",
+          "selector": "text=Save"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_backup_password_change"
+        },
+        {
+          "action": "click",
+          "selector": "id=security_backup_password_change"
+        },
+        {
+          "action": "wait",
+          "selector": "id=backup_password_dialog"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-security-settings-screen",
+      "parts": [
+        "setting:pref_backup_password",
+        "setting:pref_backup_password_change"
+      ]
+    },
+    {
+      "id": "F73",
+      "screen": "Behavior",
+      "description": "The Behavior screen holds the original's rows: focus search, search behavior, minimize on copy, copy behavior, haptic feedback, multiselect groups, highlight tokens and freeze tokens.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=behavior_focus_search"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_search_behavior"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_minimize_on_copy"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_copy_behavior"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_haptic_feedback"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_groups_multiselect"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_highlight_entry"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_pause_entry"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-behaviour-settings-screen",
+      "parts": [
+        "setting:Behavior"
+      ]
+    },
+    {
+      "id": "F74",
+      "screen": "Behavior",
+      "description": "The fields the search looks in are picked in the original's dialog; the dialog refuses to be accepted with no field chosen, and the row then says what is searched through.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=behavior_search_behavior"
+        },
+        {
+          "action": "wait",
+          "selector": "id=search_behavior_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=search_behavior_issuer"
+        },
+        {
+          "action": "click",
+          "selector": "id=search_behavior_name"
+        },
+        {
+          "action": "wait",
+          "selector": "id=search_behavior_ok,enabled=false"
+        },
+        {
+          "action": "click",
+          "selector": "id=search_behavior_note"
+        },
+        {
+          "action": "click",
+          "selector": "id=search_behavior_ok"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_search_behavior,text*=Search through: note"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-behaviour-settings-screen",
+      "parts": [
+        "setting:pref_search_behavior"
+      ]
+    },
+    {
+      "id": "F75",
+      "screen": "Behavior",
+      "description": "The copy behavior is chosen in the original's dialog and the row says which one is picked.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=behavior_copy_behavior"
+        },
+        {
+          "action": "wait",
+          "selector": "id=copy_behavior_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=copy_behavior_double"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_copy_behavior,text*=Double tap"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-behaviour-settings-screen",
+      "parts": [
+        "setting:pref_copy_behavior"
+      ]
+    },
+    {
+      "id": "F76",
+      "screen": "Behavior",
+      "description": "Focus search on app start survives a restart.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=behavior_focus_search"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_focus_search,checked=true"
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "wait",
+          "selector": "id=unlock_password"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=unlock_password",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=unlock_submit"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_button"
+        },
+        {
+          "action": "click",
+          "selector": "id=settings_action"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Settings"
+        },
+        {
+          "action": "click",
+          "selector": "id=settings_behavior"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Behavior"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_focus_search,checked=true"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-behaviour-settings-screen",
+      "parts": [
+        "setting:pref_focus_search"
+      ]
+    },
+    {
+      "id": "F77",
+      "screen": "Behavior",
+      "description": "Minimize on copy, haptic feedback, multiselect groups, highlight tokens and freeze tokens each have their own switch, off or on as the original has them, and a tap turns it.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=behavior_haptic_feedback"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_haptic_feedback,checked=false"
+        },
+        {
+          "action": "click",
+          "selector": "id=behavior_minimize_on_copy"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_minimize_on_copy,checked=true"
+        },
+        {
+          "action": "click",
+          "selector": "id=behavior_groups_multiselect"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_groups_multiselect,checked=true"
+        },
+        {
+          "action": "click",
+          "selector": "id=behavior_highlight_entry"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_highlight_entry,checked=true"
+        },
+        {
+          "action": "click",
+          "selector": "id=behavior_pause_entry"
+        },
+        {
+          "action": "wait",
+          "selector": "id=behavior_pause_entry,checked=true"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-behaviour-settings-screen",
+      "parts": [
+        "setting:pref_minimize_on_copy",
+        "setting:pref_haptic_feedback",
+        "setting:pref_groups_multiselect",
+        "setting:pref_highlight_entry",
+        "setting:pref_pause_entry"
+      ]
+    },
+    {
+      "id": "F78",
+      "screen": "Appearance",
+      "description": "The Appearance screen holds the original's App and Entries sections: theme, language, view mode, show icons, show next code, expiration state, code digit grouping, account name position, the shared-issuer switch, Edit groups and Reset usage count (the dynamic-colors switch is left out with its reason in factory scope).",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=appearance_dark_mode"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_lang"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_view_mode"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_show_icons"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_show_next_code"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_expiration_state"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_code_grouping"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_account_name_position"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_shared_issuer_account_name"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_edit_groups"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_reset_usage_count"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-appearance-settings-screen",
+      "parts": [
+        "setting:Appearance"
+      ],
+      "note": "pref_dynamic_colors is left out with its reason in factory scope"
+    },
+    {
+      "id": "F79",
+      "screen": "Appearance",
+      "description": "The theme is chosen in the original's dialog and the row says which one is picked.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=appearance_dark_mode"
+        },
+        {
+          "action": "wait",
+          "selector": "id=theme_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=theme_dark"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_dark_mode,text*=Dark theme"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-appearance-settings-screen",
+      "parts": [
+        "setting:pref_dark_mode",
+        "doc:README.md#features/material-design-with-multiple-themes-light-dark"
+      ]
+    },
+    {
+      "id": "F80",
+      "screen": "Appearance",
+      "description": "The view mode is chosen in the original's dialog and the row says which one is picked.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=appearance_view_mode"
+        },
+        {
+          "action": "wait",
+          "selector": "id=view_mode_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=view_mode_compact"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_view_mode,text*=Compact"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-appearance-settings-screen",
+      "parts": [
+        "setting:pref_view_mode"
+      ]
+    },
+    {
+      "id": "F81",
+      "screen": "Appearance",
+      "description": "The code digit grouping is chosen in the original's dialog.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=appearance_code_grouping"
+        },
+        {
+          "action": "wait",
+          "selector": "id=grouping_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=grouping_fours"
+        },
+        {
+          "action": "wait",
+          "selector": "id=grouping_dialog",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "the-appearance-settings-screen",
+      "parts": [
+        "setting:pref_code_group_size_string"
+      ]
+    },
+    {
+      "id": "F82",
+      "screen": "Appearance",
+      "description": "The account name position is chosen in the original's dialog and the row says which one is picked.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=appearance_account_name_position"
+        },
+        {
+          "action": "wait",
+          "selector": "id=account_position_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=account_position_hidden"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_account_name_position,text*=Hidden"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-appearance-settings-screen",
+      "parts": [
+        "setting:pref_account_name_position"
+      ]
+    },
+    {
+      "id": "F83",
+      "screen": "Appearance",
+      "description": "Show icons, show next code, the expiration state and the shared-issuer switch each have their own switch and a tap turns it.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=appearance_show_icons"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_show_icons,checked=false"
+        },
+        {
+          "action": "click",
+          "selector": "id=appearance_show_next_code"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_show_next_code,checked=true"
+        },
+        {
+          "action": "click",
+          "selector": "id=appearance_expiration_state"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_expiration_state,checked=false"
+        },
+        {
+          "action": "click",
+          "selector": "id=appearance_shared_issuer_account_name"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_shared_issuer_account_name,checked=true"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-appearance-settings-screen",
+      "parts": [
+        "setting:pref_show_icons",
+        "setting:pref_show_next_code",
+        "setting:pref_expiration_state",
+        "setting:pref_shared_issuer_account_name"
+      ]
+    },
+    {
+      "id": "F84",
+      "screen": "Appearance",
+      "description": "Reset usage count asks first with the original's question, and Yes confirms it.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=appearance_reset_usage_count"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Are you sure you want to set the usage count of every entry in your vault to 0?"
+        },
+        {
+          "action": "click",
+          "selector": "text=Yes"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Are you sure you want to set the usage count of every entry in your vault to 0?",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "the-appearance-settings-screen",
+      "parts": [
+        "setting:pref_reset_usage_count"
+      ]
+    },
+    {
+      "id": "F85",
+      "screen": "Appearance",
+      "description": "The language is chosen in the original's dialog and the row says which one is picked.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=appearance_lang"
+        },
+        {
+          "action": "wait",
+          "selector": "id=lang_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=lang_english"
+        },
+        {
+          "action": "wait",
+          "selector": "id=appearance_lang,text*=English"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-appearance-settings-screen",
+      "parts": [
+        "setting:pref_lang"
+      ]
+    },
+    {
+      "id": "F86",
+      "screen": "Appearance",
+      "description": "The Edit groups row opens the group manager.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=appearance_edit_groups"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_GroupManager"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-appearance-settings-screen",
+      "parts": [
+        "setting:pref_groups"
+      ]
+    },
+    {
+      "id": "F87",
+      "screen": "IconPacks",
+      "description": "The Icon packs screen lists the installed packs; removing one asks first and the pack then goes, leaving the empty state.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=icon_pack_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=icon_pack_remove_0"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Remove icon pack"
+        },
+        {
+          "action": "click",
+          "selector": "text=Yes"
+        },
+        {
+          "action": "wait",
+          "selector": "id=icon_pack_row_0",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=icon_packs_empty"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-icon-packs-settings-screen",
+      "parts": [
+        "setting:Icon packs"
+      ]
+    },
+    {
+      "id": "F89",
+      "screen": "AuditLog",
+      "description": "The Audit log screen lists the events the app reported, newest first (the seed unlocked the vault).",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=audit_row_0"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-audit-log-settings-screen",
+      "parts": [
+        "setting:Audit log"
+      ]
+    },
+    {
+      "id": "F90",
+      "screen": "About",
+      "description": "The About screen shows the Aegis version and the author, support and project rows, and its third-party licenses row opens the licences list.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=about_version,text=3.4.3"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_github"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_email"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_website"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_rate"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_changelog"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_license"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_third_party_licenses"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Licenses"
+        }
+      ],
+      "given": "seed",
+      "feature": "about-and-licences",
+      "parts": [
+        "menu:menu_main/action_about",
+        "doc:README.md#features/free-and-open-source"
+      ]
+    },
+    {
+      "id": "F91",
+      "screen": "Licenses",
+      "description": "The third-party licences screen lists the open-source libraries Aegis uses.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=licenses_row_0"
+        }
+      ],
+      "given": "seed",
+      "feature": "about-and-licences",
+      "parts": [
+        "menu:menu_main/action_about"
+      ]
+    },
+    {
+      "id": "F92",
+      "screen": "Security",
+      "description": "The Security screen offers biometric unlock; the switch reflects whether the vault holds a biometric slot.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=security_biometrics"
+        }
+      ],
+      "given": "seed",
+      "feature": "unlock-with-biometrics",
+      "parts": [
+        "setting:pref_biometrics"
+      ],
+      "note": "the system biometric prompt itself cannot be driven by the walker; see the open items"
+    },
+    {
+      "id": "F93",
+      "screen": "Security",
+      "description": "The Auto lock row opens the original's dialog of triggers; with none chosen the row says Disabled, and choosing the back button says so.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=security_auto_lock"
+        },
+        {
+          "action": "wait",
+          "selector": "id=auto_lock_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=auto_lock_back"
+        },
+        {
+          "action": "click",
+          "selector": "id=auto_lock_device"
+        },
+        {
+          "action": "click",
+          "selector": "id=auto_lock_ok"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_auto_lock_value,text*=Disabled"
+        },
+        {
+          "action": "click",
+          "selector": "id=security_auto_lock"
+        },
+        {
+          "action": "wait",
+          "selector": "id=auto_lock_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=auto_lock_back"
+        },
+        {
+          "action": "click",
+          "selector": "id=auto_lock_ok"
+        },
+        {
+          "action": "wait",
+          "selector": "id=security_auto_lock_value,text*=back button"
+        }
+      ],
+      "given": "seed",
+      "feature": "auto-lock-the-vault",
+      "parts": [
+        "setting:pref_auto_lock"
+      ]
+    },
+    {
+      "id": "F94",
+      "screen": "EntryList",
+      "description": "Back on the entry list locks the vault: the lock screen appears and the list is not behind it (auto lock on the back button is on by default).",
+      "steps": [
+        {
+          "action": "keyEvent",
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=unlock_password"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "auto-lock-the-vault",
+      "parts": [
+        "setting:pref_auto_lock"
+      ]
+    },
+    {
+      "id": "F95",
+      "screen": "Security",
+      "description": "With the back-button trigger turned off, Back on the entry list leaves the app instead of locking the vault.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=security_auto_lock"
+        },
+        {
+          "action": "wait",
+          "selector": "id=auto_lock_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=auto_lock_back"
+        },
+        {
+          "action": "click",
+          "selector": "id=auto_lock_ok"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Settings"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Unlock",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "auto-lock-the-vault",
+      "parts": [
+        "setting:pref_auto_lock"
       ]
     }
   ],

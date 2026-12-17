@@ -24,6 +24,10 @@ export struct EntryRow {
   @Param favorite: boolean = false;
   @Param selecting: boolean = false;
   @Param selected: boolean = false;
+  /** `pref_show_icons`: draw the account's icon or letter avatar. On by default. */
+  @Param showIcons: boolean = true;
+  /** `pref_code_group_size_string`: the digits' group size (0 = no grouping; Steam has none of its own). */
+  @Param codeGroup: number = 3;
   @Event onTap: () => void = () => {
   };
   @Event onLongPress: () => void = () => {
@@ -75,6 +79,14 @@ export struct EntryRow {
     return millisTillRotation(this.entry.period, this.now) / (this.entry.period * 1000);
   }
 
+  /** The group size for a code of `length` digits: HALVES (`pref_code_group_size_string`) splits it in two. */
+  private effectiveGroup(length: number): number {
+    if (this.codeGroup === -1) {
+      return Math.ceil(length / 2);
+    }
+    return this.codeGroup;
+  }
+
   build() {
     Column({ space: Space.s }) {
       // The original's countdown bar is the card's top edge (the last child of its MaterialCardView, which
@@ -101,24 +113,26 @@ export struct EntryRow {
             .fontColor([this.selected ? AppColors.brand : AppColors.iconSecondary])
             .hitTestBehavior(HitTestMode.None)
         }
-        if (this.entry.icon.length > 0) {
-          // The account has an icon of its own (assigned from an icon pack): it takes the avatar's place.
-          EntryIcon({
-            icon: this.entry.icon,
-            iconMime: this.entry.iconMime,
-            iconHash: this.entry.iconHash,
-            dim: 44,
-            eid: `entry_icon_${this.index}`,
-          })
-        } else {
-          Text(this.initial())
-            .fontSize(Type.subtitle)
-            .fontColor($r('app.color.avatar_text'))
-            .width(44)
-            .height(44)
-            .borderRadius(Radius.pill)
-            .backgroundColor(this.avatarColor())
-            .textAlign(TextAlign.Center)
+        if (this.showIcons) {
+          if (this.entry.icon.length > 0) {
+            // The account has an icon of its own (assigned from an icon pack): it takes the avatar's place.
+            EntryIcon({
+              icon: this.entry.icon,
+              iconMime: this.entry.iconMime,
+              iconHash: this.entry.iconHash,
+              dim: 44,
+              eid: `entry_icon_${this.index}`,
+            })
+          } else {
+            Text(this.initial())
+              .fontSize(Type.subtitle)
+              .fontColor($r('app.color.avatar_text'))
+              .width(44)
+              .height(44)
+              .borderRadius(Radius.pill)
+              .backgroundColor(this.avatarColor())
+              .textAlign(TextAlign.Center)
+          }
         }
         Column({ space: Space.xs }) {
           // The original's card reads "Issuer (Account name)" on one line, the code below it.
@@ -143,7 +157,7 @@ export struct EntryRow {
           }
           .width('100%')
 
-          Text(formatCode(entryCode(this.entry, this.now), this.entry.type === 'steam' ? 0 : 3))
+          Text(formatCode(entryCode(this.entry, this.now), this.entry.type === 'steam' ? 0 : this.effectiveGroup(this.entry.digits)))
             .id(`entry_code_${this.index}`)
             .fontSize(CODE_SIZE)
             .fontWeight(FontWeight.Bold)

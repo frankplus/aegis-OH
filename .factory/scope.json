@@ -1278,7 +1278,14 @@
         "doc:README.md#features/material-design-with-multiple-themes-light-dark"
       ],
       "files": [],
-      "without": [],
+      "without": [
+        {
+          "ref": "setting:pref_dynamic_colors",
+          "why": "OpenHarmony has no wallpaper-derived dynamic colour palette (Material You): the system exposes fixed resource colours and a dark mode, not a per-wallpaper accent, so the switch would change nothing. The scope row itself notes the platform has only a partial equivalent.",
+          "by": "agent",
+          "at": "2026-12-17T05:41:11.859Z"
+        }
+      ],
       "proposed": {
         "status": "in",
         "reason": "Theme (light/dark/auto and dynamic colour where the platform has it), language, view mode, icons, next code, expiration state, code grouping, account name position and grouping.",

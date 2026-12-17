@@ -281,22 +281,22 @@ function slotToJson(s: PasswordSlot): SlotJson {
 }
 
 /** A new password slot that seals `masterKey` under `password` (fresh salt, n/r/p as the original). */
-export function createPasswordSlot(password: string, masterKey: Uint8Array, uuid: string, n: number = SCRYPT_N): PasswordSlot {
+export function createPasswordSlot(password: string, masterKey: Uint8Array, uuid: string, n: number = SCRYPT_N, isBackup: boolean = false): PasswordSlot {
   const salt = new Uint8Array(KEY_SIZE);
   salt.set(new Uint8Array(cryptoFramework.createRandom().generateRandomSync(KEY_SIZE).data));
   const key = scrypt(new util.TextEncoder().encodeInto(password), salt, n, SCRYPT_R, SCRYPT_P, KEY_SIZE);
-  return buildSlot(key, salt, masterKey, uuid, n);
+  return buildSlot(key, salt, masterKey, uuid, n, isBackup);
 }
 
 /** As `createPasswordSlot`, with the scrypt on a worker. */
-export async function createPasswordSlotAsync(password: string, masterKey: Uint8Array, uuid: string, n: number = SCRYPT_N): Promise<PasswordSlot> {
+export async function createPasswordSlotAsync(password: string, masterKey: Uint8Array, uuid: string, n: number = SCRYPT_N, isBackup: boolean = false): Promise<PasswordSlot> {
   const salt = new Uint8Array(KEY_SIZE);
   salt.set(new Uint8Array(cryptoFramework.createRandom().generateRandomSync(KEY_SIZE).data));
   const key = await scryptAsync(new util.TextEncoder().encodeInto(password), salt, n, SCRYPT_R, SCRYPT_P, KEY_SIZE);
-  return buildSlot(key, salt, masterKey, uuid, n);
+  return buildSlot(key, salt, masterKey, uuid, n, isBackup);
 }
 
-function buildSlot(key: Uint8Array, salt: Uint8Array, masterKey: Uint8Array, uuid: string, n: number): PasswordSlot {
+function buildSlot(key: Uint8Array, salt: Uint8Array, masterKey: Uint8Array, uuid: string, n: number, isBackup: boolean): PasswordSlot {
   const res = aesGcmEncrypt(key, masterKey);
   const slot = new PasswordSlot();
   slot.uuid = uuid;
@@ -307,5 +307,50 @@ function buildSlot(key: Uint8Array, salt: Uint8Array, masterKey: Uint8Array, uui
   slot.r = SCRYPT_R;
   slot.p = SCRYPT_P;
   slot.repaired = true;
+  slot.isBackup = isBackup;
   return slot;
+}
+
+/**
+ * A biometric slot (`type` 2, the original's `BiometricSlot`): the master key sealed under a device key
+ * that only the platform's key store (behind a biometric prompt) can use. The slot travels with the
+ * vault file, but the key does not, which is why the original strips it from every export (`exportable`).
+ */
+export function createBiometricSlot(deviceKey: Uint8Array, masterKey: Uint8Array, uuid: string): PasswordSlot {
+  const res = aesGcmEncrypt(deviceKey, masterKey);
+  const slot = new PasswordSlot();
+  slot.type = SLOT_TYPE_BIOMETRIC;
+  slot.uuid = uuid;
+  slot.key = hexEncode(res.data);
+  slot.keyParams = new KeyParams(hexEncode(res.nonce), hexEncode(res.tag));
+  return slot;
+}
+
+/** The master key from a biometric slot, using the device key (`Biometric.ets`); null when it does not fit. */
+export function unlockBiometricSlot(slot: PasswordSlot, deviceKey: Uint8Array): Uint8Array | null {
+  try {
+    return aesGcmDecrypt(deviceKey, hexDecode(slot.keyParams.nonce), hexDecode(slot.key), hexDecode(slot.keyParams.tag));
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * The slots an export keeps (the original's `SlotList.exportable`): a biometric slot is left out (its key
+ * cannot leave the device), and when a backup password slot exists the regular password slots are left out
+ * too, so an export asks for the backup password and not for the vault's own one.
+ */
+export function exportableSlots(slots: PasswordSlot[]): PasswordSlot[] {
+  const hasBackup = slots.some((s) => s.type === SLOT_TYPE_PASSWORD && s.isBackup);
+  const out: PasswordSlot[] = [];
+  for (const s of slots) {
+    if (s.type === SLOT_TYPE_BIOMETRIC) {
+      continue;
+    }
+    if (hasBackup && s.type === SLOT_TYPE_PASSWORD && !s.isBackup) {
+      continue;
+    }
+    out.push(s);
+  }
+  return out;
 }

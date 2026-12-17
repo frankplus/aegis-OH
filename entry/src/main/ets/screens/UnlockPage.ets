@@ -7,8 +7,10 @@
 import { common } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { AppColors, Space } from '../theme/Theme';
-import { AppBar, PrimaryButton, TextField } from '../kit/Kit';
+import { AppBar, IconButton, Icons, PrimaryButton, TextField } from '../kit/Kit';
 import { VaultStore } from '../model/VaultStore';
+import { Prefs } from '../model/Prefs';
+import { Biometric } from '../model/Biometric';
 
 const DOMAIN = 0x0000;
 const TAG = 'Unlock';
@@ -20,10 +22,17 @@ export struct UnlockPage {
   /** The wrong-password line under the field; empty until a submit has failed. */
   @Local error: ResourceStr = '';
   @Local busy: boolean = false;
+  /** The vault holds a biometric slot: the lock screen offers the system's biometric prompt. */
+  @Local biocan: boolean = false;
+  /** `pref_pin_keyboard`: the password is numeric, so the platform's number keyboard is the one to show. */
+  @Local pinKeyboard: boolean = false;
 
   aboutToAppear(): void {
     const context = this.getUIContext().getHostContext() as common.Context;
-    VaultStore.getInstance().init(context);
+    const store = VaultStore.getInstance();
+    store.init(context);
+    this.biocan = store.canUnlockWithBiometrics() && Biometric.isAvailable();
+    this.pinKeyboard = Prefs.getInstance().isPinKeyboardEnabled();
   }
 
   /**
@@ -38,6 +47,29 @@ export struct UnlockPage {
     this.busy = true;
     const store = VaultStore.getInstance();
     const ok = await store.unlock(this.password);
+    this.busy = false;
+    if (!ok) {
+      this.error = $r('app.string.invalid_password');
+      return;
+    }
+    this.error = '';
+    this.getUIContext().getFocusController().clearFocus();
+    if (this.pathStack.getAllPathName().includes('EntryList')) {
+      this.pathStack.popToName('EntryList');
+    } else {
+      this.pathStack.replacePathByName('EntryList', null, false);
+    }
+  }
+
+  /**
+   * Unlock with the system's biometric prompt, then go to the list the same way the password does.
+   */
+  private async submitBiometric(): Promise<void> {
+    if (this.busy) {
+      return;
+    }
+    this.busy = true;
+    const ok = await VaultStore.getInstance().unlockBiometric();
     this.busy = false;
     if (!ok) {
       this.error = $r('app.string.invalid_password');
@@ -77,7 +109,7 @@ export struct UnlockPage {
                 hint: $r('app.string.set_password'),
                 error: this.error,
                 errorId: 'unlock_error',
-                inputType: InputType.Password,
+                inputType: this.pinKeyboard ? InputType.Number : InputType.Password,
                 eid: 'unlock_password',
                 onChange: (value: string) => {
                   this.password = value;
@@ -90,6 +122,14 @@ export struct UnlockPage {
                 busy: this.busy,
                 onTap: () => { this.submit(); },
               })
+              if (this.biocan) {
+                IconButton({
+                  symbol: Icons.person,
+                  label: $r('app.string.authentication_method_biometrics'),
+                  eid: 'unlock_biometrics',
+                  onTap: () => { this.submitBiometric(); },
+                })
+              }
             }
             .width('100%')
             .alignItems(HorizontalAlign.Start)

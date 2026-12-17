@@ -59,6 +59,42 @@ export async function pickImageToRead(context: common.Context): Promise<string> 
   }
 }
 
+/** Let the user pick a ZIP (an icon pack to import); the URI, or '' when they cancelled. */
+export async function pickArchiveToRead(context: common.Context): Promise<string> {
+  const options = new picker.DocumentSelectOptions();
+  options.maxSelectNumber = 1;
+  options.fileSuffixFilters = ['.zip'];
+  const viewPicker = new picker.DocumentViewPicker(context);
+  try {
+    const uris = await viewPicker.select(options);
+    return uris.length > 0 ? uris[0] : '';
+  } catch (e) {
+    hilog.warn(DOMAIN, TAG, 'the archive picker returned nothing: %{public}s', JSON.stringify(e));
+    return '';
+  }
+}
+
+/**
+ * Copy a file the picker returned into the app's own sandbox and give its path. The picker hands back
+ * a `file://docs/...` URI that the file APIs here read, but not every API (the ZIP reader) takes it.
+ */
+export function copyUriToSandbox(uri: string, destPath: string): void {
+  const src = fs.openSync(uri, fs.OpenMode.READ_ONLY);
+  try {
+    const stat = fs.statSync(src.fd);
+    const buffer = new ArrayBuffer(stat.size);
+    fs.readSync(src.fd, buffer);
+    const dest = fs.openSync(destPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
+    try {
+      fs.writeSync(dest.fd, buffer);
+    } finally {
+      fs.closeSync(dest);
+    }
+  } finally {
+    fs.closeSync(src);
+  }
+}
+
 /** The bytes of a file the user picked. Throws when it cannot be read. */
 export function readBinaryFile(uri: string): Uint8Array {
   const file = fs.openSync(uri, fs.OpenMode.READ_ONLY);
