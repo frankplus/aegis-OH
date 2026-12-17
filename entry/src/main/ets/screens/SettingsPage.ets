@@ -2,8 +2,8 @@
 // Each row opens the screen of its category; this pass carries the ones the port has so far (Backups and
 // Import & Export), and the rest arrive with their own screens.
 import { common } from '@kit.AbilityKit';
-import { AppColors, Radius, Space } from '../theme/Theme';
-import { AppBar, ListRow } from '../kit/Kit';
+import { AppColors, Radius, Size, Space, Type } from '../theme/Theme';
+import { AppBar, Icons } from '../kit/Kit';
 import { VaultStore } from '../model/VaultStore';
 
 @ComponentV2
@@ -13,6 +13,39 @@ export struct SettingsPage {
   aboutToAppear(): void {
     const context = this.getUIContext().getHostContext() as common.Context;
     VaultStore.getInstance().init(context);
+  }
+
+  /** One category: its symbol, its name, its whole summary under it, and a chevron (the original's row). */
+  @Builder
+  categoryRow(eid: string, symbol: Resource, title: ResourceStr, summary: ResourceStr, onTap: () => void) {
+    Row({ space: Space.m }) {
+      SymbolGlyph(symbol)
+        .fontSize(Size.icon)
+        .fontColor([AppColors.iconSecondary])
+      Column({ space: Space.xs }) {
+        Text(title)
+          .fontSize(Type.body)
+          .fontColor(AppColors.textPrimary)
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+        Text(summary)
+          .fontSize(Type.secondary)
+          .fontColor(AppColors.textSecondary)
+          .maxLines(3)
+      }
+      .alignItems(HorizontalAlign.Start)
+      .layoutWeight(1)
+      SymbolGlyph(Icons.chevronRight)
+        .fontSize(Size.icon - 4)
+        .fontColor([AppColors.iconSecondary])
+    }
+    .id(eid)
+    .width('100%')
+    .constraintSize({ minHeight: Size.row })
+    .padding({ left: Space.l, right: Space.l, top: Space.m, bottom: Space.m })
+    .onClick(() => {
+      onTap();
+    })
   }
 
   build() {
@@ -25,21 +58,18 @@ export struct SettingsPage {
           })
           Column() {
             Column() {
-              ListRow({
-                title: $r('app.string.title_Backups'),
-                subtitle: $r('app.string.settings_backups_summary'),
-                chevron: true,
-                eid: 'settings_backups',
-                onTap: () => { this.pathStack.pushPathByName('Backups', ''); },
-              })
+              // The original's preference rows show the summary under the title, where the kit's ListRow
+              // puts it beside it: these two summaries are a whole sentence, and beside the title they
+              // were cut mid-sentence ("enable participation in ...").
+              this.categoryRow('settings_backups', Icons.upload, $r('app.string.title_Backups'),
+                $r('app.string.settings_backups_summary'), () => {
+                  this.pathStack.pushPathByName('Backups', '');
+                })
               Divider().color(AppColors.divider)
-              ListRow({
-                title: $r('app.string.title_ImportExport'),
-                subtitle: $r('app.string.settings_import_export_summary'),
-                chevron: true,
-                eid: 'settings_import_export',
-                onTap: () => { this.pathStack.pushPathByName('ImportExport', null); },
-              })
+              this.categoryRow('settings_import_export', Icons.document, $r('app.string.title_ImportExport'),
+                $r('app.string.settings_import_export_summary'), () => {
+                  this.pathStack.pushPathByName('ImportExport', null);
+                })
             }
             .width('100%')
             .backgroundColor(AppColors.surface)

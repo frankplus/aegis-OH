@@ -86,6 +86,12 @@ Intro, Unlock, EntryList, EntryEditor + the data layer + the native scrypt + uni
 ## Slice 2 — done (built, verified, committed)
 The settings shell and the vault's data portability: Settings, Import & Export, the import screen, the
 backups settings, the vault file out and back, and the list's backup bar.
+`factory verify --device GS6EVCTU800927 --full`: **NOTHING FAILED** — 46/46 flows (37 F-points and the
+9 routes), 22/22 unit cases (4 suites). `factory scope`: **11 of 25 features in scope verified — every
+feature of slices 1 and 2**. Score 0.780 (M1 1.00, M2 1.00, M3 1.00, M4 1.00, M5 0.22, M7 0.40 —
+M5/M7 are the recording coverage of the screens of later slices); quality Q 0.980 (labels 0.81, the
+kit's unlabelled icons). `factory review`: nothing new of slice 2 to fix — the only finding is V13
+(the editor's Group row, slice 3).
 
 ### What slice 2 holds, and where
 - **`entry/src/main/ets/model/Prefs.ets`** — every setting of the original's `Preferences.java` under its
@@ -188,8 +194,23 @@ one of the features this port was asked for).
   two switches are disabled and the dependent rows are hidden there; the port's seeded vault is encrypted,
   so its switches are enabled. The rows that are hidden in both agree.
 - The kit's unlabelled icon controls (see Factory bugs) — not fixable from the port.
+- **Q8 (judge V16/V17/V20)**: the judge reads the Backups screen's missing "Android" section (and the app
+  bar's word on the reminder-bar path) as a defect. The port leaves the section out — OpenHarmony has no
+  Android cloud backup system — and copies the original's title on each path. Asked; it stays as it is.
+- **Q9 (judge V21)**: the judge would drop the Android half of the Settings screen's Backups row
+  description. That sentence is the original's, word for word. Asked; it stays verbatim.
+- **The judge's V14/V15 were fixed**: the backups rows now show their summary under the title (the
+  original's preference shape) instead of beside it, the settings rows show their whole summary and a
+  leading symbol each, and the automatic-backup row has the original's cloud-upload icon.
 - The port has no separate **backup password** (slice 4's Security screen) and no **Web page (.HTML)**
   export (slice 3's QR encoder), and the export dialog has no Share button.
+- **"Number of versions to keep" has no effect on this platform**: the picker cannot pick a folder for
+  an app and a write next to a picked file is refused, so the backups location is one file the user
+  picks and the strategy is the user's own choice (`pref_backups_strategy`). The row, its dialog and the
+  stored count are the original's; no old backup is deleted. The rest of the backups work end to end
+  (F37, and by hand: a 4.9 KB `aegis-backup-<stamp>.json` appeared where the user chose).
+- The **Android category** of the backups screen (the cloud-backup switch and its D2D hint) is left out
+  with a reason: the platform has no Android cloud backup system for an app to join.
 
 ## For slice 3 (scanner, transfer by QR, groups, icons, sort, search)
 - The QR encoder is slice 3's and three things wait on it: the scanner, the transfer-by-QR screen (which

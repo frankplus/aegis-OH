@@ -11,6 +11,7 @@ import { common } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { AppColors, Radius, Size, Space, Type } from '../theme/Theme';
 import { AppBar, ConfirmDialog, ContentDialog, ListRow, SectionHeader, Snackbar, ToggleRow } from '../kit/Kit';
+import { AutoBackupRow } from '../components/backups/AutoBackupRow';
 import { BackupStrategy, Prefs } from '../model/Prefs';
 import { BackupFileInfo, BackupManager, FILENAME_PREFIX, FILENAME_SINGLE } from '../model/BackupManager';
 import { pickFileToWrite } from '../model/Pickers';
@@ -264,14 +265,7 @@ export struct BackupsPage {
   @Builder
   rows() {
     Column() {
-      ToggleRow({
-        title: $r('app.string.pref_backups_title'),
-        subtitle: $r('app.string.pref_backups_summary'),
-        isOn: this.backupsOn(),
-        eid: 'backups_auto_toggle',
-        onChange: (isOn: boolean) => { this.onAutoToggle(isOn); },
-      })
-      .enabled(this.encrypted)
+      AutoBackupRow({ isOn: this.backupsOn(), isEnabled: this.encrypted, onChange: (isOn: boolean) => { this.onAutoToggle(isOn); } })
       Divider().color(AppColors.divider)
       ToggleRow({
         title: $r('app.string.pref_backups_reminder_title'),
@@ -285,8 +279,10 @@ export struct BackupsPage {
         Divider().color(AppColors.divider)
         ListRow({
           title: $r('app.string.pref_backups_versioning_strategy_title'),
-          value: this.strategyText(),
-          valueId: 'backups_strategy_value',
+          // The original's preference shows the summary under the title, not beside it: the title needs
+          // the whole line ("Number of versions to keep" was cut to "Number of versions to ...").
+          subtitle: this.strategyText(),
+          subtitleId: 'backups_strategy_value',
           chevron: true,
           eid: 'backups_strategy',
           onTap: () => { this.openStrategyDialog(); },
@@ -294,7 +290,8 @@ export struct BackupsPage {
         Divider().color(AppColors.divider)
         ListRow({
           title: $r('app.string.pref_backups_location_title'),
-          value: this.locationText(),
+          subtitle: this.locationText(),
+          subtitleId: 'backups_location_value',
           chevron: true,
           eid: 'backups_location',
           onTap: () => { this.repickLocation(); },
@@ -312,8 +309,8 @@ export struct BackupsPage {
           Divider().color(AppColors.divider)
           ListRow({
             title: $r('app.string.pref_backups_versions_title'),
-            value: this.versionsText(),
-            valueId: 'backups_versions_value',
+            subtitle: this.versionsText(),
+            subtitleId: 'backups_versions_value',
             chevron: true,
             eid: 'backups_versions',
             onTap: () => { this.versionsShown = true; },
