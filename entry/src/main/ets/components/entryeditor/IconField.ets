@@ -37,6 +37,7 @@ export struct IconField {
           this.onChange(value);
         },
       })
+      .layoutWeight(1)
     }
     .width('100%')
     .alignItems(VerticalAlign.Bottom)

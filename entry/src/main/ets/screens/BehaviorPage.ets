@@ -8,8 +8,8 @@
 // overlay parts (ConfirmDialog, ContentDialog, BottomSheet, NavDrawer) go last in the Stack.
 // Push other screens with this.pathStack.pushPathByName(<name>, <string param>).
 import { common } from '@kit.AbilityKit';
-import { AppColors, Radius, Space } from '../theme/Theme';
-import { AppBar, ChoiceRow, ContentDialog, PrimaryButton, TextButton, ToggleRow } from '../kit/Kit';
+import { AppColors, Radius, Size, Space, Type } from '../theme/Theme';
+import { AppBar, ChoiceRow, ContentDialog, Icons, PrimaryButton, TextButton, ToggleRow } from '../kit/Kit';
 import { COPY_DOUBLETAP, COPY_NEVER, COPY_SINGLETAP, Prefs } from '../model/Prefs';
 import { SEARCH_IN_GROUPS, SEARCH_IN_ISSUER, SEARCH_IN_NAME, SEARCH_IN_NOTE } from '../model/Sort';
 import { VaultStore } from '../model/VaultStore';
@@ -118,15 +118,29 @@ export struct BehaviorPage {
     this.copyShown = false;
   }
 
-  /** One field of the search behavior dialog: its name, the check mark while the mask holds it, a tap turns it. */
+  /** One field of the search behavior dialog: a checkbox (the original's multi-select), the name, a tap turns it. */
   @Builder
   searchChoice(index: number, eid: string) {
-    ChoiceRow({
-      title: SEARCH_LABELS[index],
-      selected: (this.searchMask & this.searchMaskAt(index)) === this.searchMaskAt(index),
-      eid: eid,
-      onTap: () => { this.toggleSearchType(SEARCH_MASK_ORDER[index]); },
-    })
+    Row({ space: Space.m }) {
+      // A checkbox the original draws on every row: an empty ring when off, a filled check when on.
+      SymbolGlyph((this.searchMask & this.searchMaskAt(index)) === this.searchMaskAt(index)
+        ? Icons.checkCircleFilled : Icons.circle)
+        .fontSize(Size.icon - 4)
+        .fontColor([(this.searchMask & this.searchMaskAt(index)) === this.searchMaskAt(index)
+          ? AppColors.brand : AppColors.iconSecondary])
+        .hitTestBehavior(HitTestMode.None)
+      Text(SEARCH_LABELS[index])
+        .fontSize(Type.body)
+        .fontColor(AppColors.textPrimary)
+        .maxLines(2)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+        .layoutWeight(1)
+    }
+    .id(eid)
+    .width('100%')
+    .constraintSize({ minHeight: Size.row })
+    .padding({ left: Space.l, right: Space.l, top: Space.s, bottom: Space.s })
+    .onClick(() => { this.toggleSearchType(SEARCH_MASK_ORDER[index]); })
   }
 
   @Builder

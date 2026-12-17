@@ -489,6 +489,15 @@ the session's three sessions): it found four real issues, all fixed and re-verif
   original's own sentence verbatim). **V30** (the theme dialog shows a check only on the selected option) needs
   no change.
 
+A second judge session (Security, Behavior, IconPacks, EntryEditor, $0.33) confirmed V26–V29 fixed and raised
+two more, fixed and re-verified:
+- **V31** (blocker): the editor's Name/Note/Secret fields ran past the right edge — `IconField`'s `TextField`
+  had no width beside the leading symbol; it now takes `.layoutWeight(1)`.
+- **V32** (major): the search-behavior dialog's rows showed no marker on the unselected fields (the kit's
+  `ChoiceRow` draws a check only on the selected row, so a multi-select read as a plain list). The dialog's
+  rows now carry a checkbox symbol on every row (`Icons.checkCircleFilled` / `Icons.circle`, as the list's
+  selection does), driven by `searchMask` — the kit has no multi-select row.
+
 ## For a next session
 - The port's scope is complete: 25 of 25 features verified, nothing in `later` that the task asked for. A next
   session would be polish: wire the appearance/behaviour effects into the list, split the long files, fix the
