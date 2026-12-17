@@ -309,6 +309,10 @@ camera is its own app (see below), which switches its own lens.
   leading symbol each, and the automatic-backup row has the original's cloud-upload icon.
 - The port has no separate **backup password** (slice 4's Security screen) and no **Web page (.HTML)**
   export (slice 3's QR encoder), and the export dialog has no Share button.
+- **Q10, Q11 (asked in slice 3)**: Q10 — the port ships an icon pack (see below); Q11 — the scanner uses the
+  platform's camera app rather than a live preview. Both are built on the default ("it stays"); an answer turns
+  them.
+- **Q6/Q7 are settled by the work**: the editor's Group row (the judge's V10/V13) is built, with its dialog.
 - **The port ships an icon pack** (`Aegis icons`, 29 CC0 icons) and installs it into its icon directory on
   first start, because the screen that imports one is slice 4's; the original ships none and its icon chooser
   has nothing to show until a pack is imported. Asked (default: it stays); slice 4's Icon packs screen manages
