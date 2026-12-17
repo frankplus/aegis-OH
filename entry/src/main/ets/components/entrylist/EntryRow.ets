@@ -4,6 +4,7 @@
 // a row rebuilt under a finger loses its touch).
 import { AppColors, Radius, Size, Space, Type } from '../../theme/Theme';
 import { IconButton, Icons } from '../../kit/Kit';
+import { EntryIcon } from '../icons/EntryIcon';
 import { VaultEntryData, entryCode, formatCode } from '../../model/VaultEntry';
 import { millisTillRotation } from '../../model/Otp';
 
@@ -83,14 +84,25 @@ export struct EntryRow {
             .fontColor([this.selected ? AppColors.brand : AppColors.iconSecondary])
             .hitTestBehavior(HitTestMode.None)
         }
-        Text(this.initial())
-          .fontSize(Type.subtitle)
-          .fontColor($r('app.color.avatar_text'))
-          .width(44)
-          .height(44)
-          .borderRadius(Radius.pill)
-          .backgroundColor(this.avatarColor())
-          .textAlign(TextAlign.Center)
+        if (this.entry.icon.length > 0) {
+          // The account has an icon of its own (assigned from an icon pack): it takes the avatar's place.
+          EntryIcon({
+            icon: this.entry.icon,
+            iconMime: this.entry.iconMime,
+            iconHash: this.entry.iconHash,
+            dim: 44,
+            eid: `entry_icon_${this.index}`,
+          })
+        } else {
+          Text(this.initial())
+            .fontSize(Type.subtitle)
+            .fontColor($r('app.color.avatar_text'))
+            .width(44)
+            .height(44)
+            .borderRadius(Radius.pill)
+            .backgroundColor(this.avatarColor())
+            .textAlign(TextAlign.Center)
+        }
         Column({ space: Space.xs }) {
           // The original's card reads "Issuer (Account name)" on one line, the code below it.
           Row({ space: Space.xs }) {

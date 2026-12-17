@@ -61,6 +61,11 @@ export struct SettingsPage {
               // The original's preference rows show the summary under the title, where the kit's ListRow
               // puts it beside it: these two summaries are a whole sentence, and beside the title they
               // were cut mid-sentence ("enable participation in ...").
+              this.categoryRow('settings_appearance', Icons.gridView, $r('app.string.title_Appearance'),
+                $r('app.string.settings_appearance_summary'), () => {
+                  this.pathStack.pushPathByName('Appearance', null);
+                })
+              Divider().color(AppColors.divider)
               this.categoryRow('settings_backups', Icons.upload, $r('app.string.title_Backups'),
                 $r('app.string.settings_backups_summary'), () => {
                   this.pathStack.pushPathByName('Backups', '');

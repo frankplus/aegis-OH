@@ -1086,7 +1086,14 @@
         "doc:README.md#features/lots-of-ways-to-add-new-entries"
       ],
       "files": [],
-      "without": [],
+      "without": [
+        {
+          "ref": "menu:menu_scanner/action_camera",
+          "why": "Switch camera is a control of a camera preview the app draws itself. This platform's camera is the system camera app (cameraPicker), which switches its own lens and hands the app a finished picture: the app has no preview of its own to switch, and no second lens to choose. The port keeps the camera path (the scanner's Scan QR code button opens it) and the image path.",
+          "by": "agent",
+          "at": "2026-12-17T02:08:30.382Z"
+        }
+      ],
       "proposed": {
         "status": "in",
         "reason": "The scanner reads an otpauth QR from the camera or from a picked image and turns it into an entry.",

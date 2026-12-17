@@ -1,0 +1,69 @@
+{
+  "plural": [
+    {
+      "name": "qr_count",
+      "value": [
+        {
+          "quantity": "one",
+          "value": "%d / %d QR code"
+        },
+        {
+          "quantity": "other",
+          "value": "%d / %d QR codes"
+        }
+      ]
+    },
+    {
+      "name": "added_new_entries",
+      "value": [
+        {
+          "quantity": "one",
+          "value": "Added %d new entry to the vault"
+        },
+        {
+          "quantity": "other",
+          "value": "Added %d new entries to the vault"
+        }
+      ]
+    },
+    {
+      "name": "imported_entries_count",
+      "value": [
+        {
+          "quantity": "one",
+          "value": "Imported %d entry"
+        },
+        {
+          "quantity": "other",
+          "value": "Imported %d entries"
+        }
+      ]
+    },
+    {
+      "name": "google_qr_export_scanned",
+      "value": [
+        {
+          "quantity": "one",
+          "value": "Scanned %1$d/%2$d QR codes"
+        },
+        {
+          "quantity": "other",
+          "value": "Scanned %1$d/%2$d QR codes"
+        }
+      ]
+    },
+    {
+      "name": "pref_google_auth_export_incompatible_entries",
+      "value": [
+        {
+          "quantity": "one",
+          "value": "Skipped %d incompatible entry"
+        },
+        {
+          "quantity": "other",
+          "value": "Skipped %d incompatible entries"
+        }
+      ]
+    }
+  ]
+}

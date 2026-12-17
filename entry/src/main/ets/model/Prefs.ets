@@ -10,6 +10,7 @@
 import { common } from '@kit.AbilityKit';
 import { preferences } from '@kit.ArkData';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { SEARCH_IN_ISSUER, SEARCH_IN_NAME } from './Sort';
 
 const DOMAIN = 0x0000;
 const TAG = 'Prefs';
@@ -232,5 +233,58 @@ export class Prefs {
   /** Android's cloud backup system has no equivalent here; the setting stays for the screen's sake. */
   isAndroidBackupsEnabled(): boolean {
     return this.getBool('pref_android_backups', false);
+  }
+
+  // ---- the list's own settings -----------------------------------------------
+
+  /** `pref_current_sort_category`: the mode the list's sort menu last chose (the original's ordinal). */
+  getCurrentSortCategory(): number {
+    return this.getNum('pref_current_sort_category', 0);
+  }
+
+  setCurrentSortCategory(category: number): void {
+    this.put('pref_current_sort_category', category);
+  }
+
+  /** `pref_search_behavior_mask`: the fields the search looks in (issuer and name by default). */
+  getSearchBehaviorMask(): number {
+    return this.getNum('pref_search_behavior_mask', SEARCH_IN_ISSUER | SEARCH_IN_NAME);
+  }
+
+  setSearchBehaviorMask(mask: number): void {
+    this.put('pref_search_behavior_mask', mask);
+  }
+
+  /** `pref_group_filter`: the group chips the list filters by, as uuids ('' is the "No group" chip). */
+  getGroupFilter(): string[] {
+    const text = this.getText('pref_group_filter', '');
+    if (text.length === 0) {
+      return [];
+    }
+    try {
+      const parsed = JSON.parse(text) as Object;
+      if (!Array.isArray(parsed)) {
+        return [];
+      }
+      const out: string[] = [];
+      for (const v of parsed as Object[]) {
+        if (typeof v === 'string') {
+          out.push(v);
+        }
+      }
+      return out;
+    } catch (e) {
+      hilog.error(DOMAIN, TAG, 'the group filter could not be read: %{public}s', JSON.stringify(e));
+      return [];
+    }
+  }
+
+  setGroupFilter(groups: string[]): void {
+    this.put('pref_group_filter', groups.length === 0 ? '' : JSON.stringify(groups));
+  }
+
+  /** `pref_groups_multiselect`: the group chips pick more than one group at a time. Off by default. */
+  isGroupMultiselectEnabled(): boolean {
+    return this.getBool('pref_groups_multiselect', false);
   }
 }

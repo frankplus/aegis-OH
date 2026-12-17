@@ -57,6 +57,16 @@ Port of **Aegis Authenticator** v3.4.3 (beemdevelopment/Aegis) to OpenHarmony, b
 - `factory check`'s arkts-check reads a callback's *parameter names* as component state: an
   `onExport: (format: number, encrypt: boolean) => …` call site is reported as "'@Local' property
   'encrypt' … cannot be initialized here". Rename such parameters (they are `fmt`/`enc` now).
+- **The kit's `BottomSheet` content is built once, when it opens, and never follows the page's state**
+  (the same as `ContentDialog`'s `confirmEnabled`): a chooser inside a sheet must keep its own state in the
+  component inside the sheet and report only its result to the page, and what such a sheet updates on the page
+  must be an `@ObservedV2` class with `@Trace` fields. A port cannot fix the kit (`factory scaffold own Kit.ets`
+  is refused), so every sheet-borne chooser pays for it.
+- **`factory verify`'s walker cannot scroll while the soft keyboard is up**: a step that taps an element the
+  keyboard covers times out with "not-found" even though the element is on the page (the walker's own
+  keyboard-dismissal does not always come first). Flows and seeds work around it with a `keyEvent Back` step.
+- `factory check`'s "unit tests: N suite(s) on the list" lags: it printed 5 while six `*.test.ets` files were
+  present and the generated `List.test.ets` listed all six.
 - **`oniro-app app apply` does not build.** It installs the newest built HAP, so an edit needs
   `oniro-app build && oniro-app app apply` (an hour of confusion once: the app kept running old code).
 - The kit's `ContentDialog` takes its button state (`confirmEnabled`) **once**, when the dialog opens,
@@ -181,6 +191,91 @@ one of the features this port was asked for).
   field for field (`version`/`header`/`slots`/`params`/`db`, `n`/`r`/`p`/`salt`/`repaired`/`is_backup`).
   A vault the original writes opens in the port and the other way round.
 
+## Slice 3 — done (built, verified, committed)
+Sort and search, groups, icons, the QR scanner, transfer by QR, and the Google-Authenticator export row.
+`factory verify --device GS6EVCTU800927 --full`: **NOTHING FAILED** — 80/80 flows (65 F-points and the 15
+routes), 37/37 unit cases (6 suites). `factory scope`: **17 of 25 features in scope verified — every feature
+of slices 1, 2 and 3**. Score 0.811 (M1 1.00, M2 1.00, M3 1.00, M4 1.00, M5 0.50, M7 0.40 — M5/M7 are the
+recording coverage of the screens of later slices; the port's own screens have no recorded state). Quality
+Q 0.983 (labels 0.87: the kit's unlabelled icon controls, see Factory bugs).
+
+### What slice 3 holds, and where
+- **`model/Sort.ets`** — the original's `SortCategory` (its seven modes, in its menu's order) and the
+  comparators of `helpers/comparators`: account/issuer ascending and reversed (account then issuer), usage
+  count, last used, and favourites first in every mode. Plus the search: the query is lower-cased, split on
+  whitespace, and every token must be in one of the fields `pref_search_behavior_mask` allows
+  (`SEARCH_IN_ISSUER|NAME|NOTE|GROUPS`), and the group chips' filter. `visibleEntries(entries, query, mask,
+  groups, groupFilter, category)` is what the list draws; `''` in the group filter is the original's "No group".
+- **`model/Otpauth.ets`** — reading a scanned code: `parseOtpauthUri` (the original's `GoogleAuthInfo.parseUri`
+  and its own error messages: "Secret is not valid base32.", "Parameter 'secret' is not present",
+  "Unsupported protocol: …", "Unsupported OTP type: …", "unsupported algorithm: …", "bad period: …"), the
+  Google Authenticator migration payload (protobuf, `google_auth.proto`) written by `migrationUri` and read by
+  `parseMigrationUri`, `isGoogleAuthCompatible` (the Google style carries only TOTP/HOTP with SHA1 and six
+  digits), and `parseQrText` for both shapes.
+- **`model/IconPacks.ets`** — the icon packs under `<files>/icons/<uuid>/<version>/pack.json` (+ one file per
+  icon), `suggestedIcons` (normal matches before inverse), `assignIcon(entry, pack, icon)` (the vault format's
+  `icon` base64 + `icon_mime` + `icon_hash`, the hash being SHA-256 over the MIME type and then the bytes) and
+  `clearIcon`. **The app ships a pack**: `resources/rawfile/default_icons.json` (29 CC0 icons from the
+  unofficial `aegis-icons` pack, inlined as SVG) is written into the icon directory on first start, because
+  the screen that imports a pack is slice 4's and the chooser would otherwise have nothing to show. The
+  original ships no pack. See "Open".
+- **`model/EntryDraft.ets`** — the account a scanned QR decoded, on its way to the editor (the original's
+  `importScannedEntries` opens the editor for a single scanned account).
+- **`model/qr/`** — `QrEncode.ets` (a QR encoder: byte mode, level L, versions 1-40, ZXing's mask choice),
+  `QrDecode.ets` (image → binarize → finder patterns → perspective → matrix → format/version → unmask →
+  Reed-Solomon → bit stream) and `QrImage.ets` (a picture's pixels as grayscale, and `decodeQrFromImageUri`).
+  The encoder is byte-identical to Python's `qrcode` on 840 matrices (8 masks × 105 payloads, every version's
+  exact capacity) and the tables match ZXing's `Version.java`/`MaskUtil.java`; `Qr.test.ets` proves it.
+- **`components/icons/EntryIcon.ets`** — an account's icon as a `PixelMap`: from a pack's file, or from the
+  entry's own bytes (written once into `<files>/icon_cache/<icon_hash>.<ext>`, because the image framework
+  reads SVG and PNG from a path, not from bytes). `components/entrylist/EntryRow.ets` draws it in place of the
+  letter avatar when the entry has one, and `components/entrylist/GroupChips.ets` is the chip row.
+- **Screens**: `GroupManagerPage.ets` (rename, remove, drag-to-reorder, Delete unused groups, Save, and Back
+  asking when anything changed), `AssignIconsPage.ets` (+ `components/assignicons/*`), `TransferEntriesPage.ets`,
+  `ScannerPage.ets` (+ `components/scanner/ScanActions.ets`), and `AppearancePage.ets` — the original's
+  Appearance screen with only its "Edit groups" row, which is the way to the group manager; slice 4 fills the
+  rest of that screen in.
+- **The list**: the + menu now holds the original's three rows (`add_scan`, `add_scan_image`, `add_manual`);
+  the selection's overflow holds Select all, Assign icons and Assign to group (as the original's
+  `menu_action_mode` has them), the bar holds favourite/copy/edit/transfer/delete; the sort action's id is
+  `action_sort` (matching the recording); the search field clears the filter when it closes; the group chips
+  filter the list and Save persists them (`pref_group_filter`).
+- **The editor**: the Group row (`entry_group`/`entry_group_value`) with the original's chip dialog, Edit icon
+  and Restore default icon in its overflow, the icon beside the title (`editor_icon`/`editor_avatar`), and the
+  scanned account from `EntryDraft`.
+- **Import & Export**: the "Export for Google Authenticator" row (`google_auth_export`), which opens the
+  transfer screen with the migration QR.
+
+### Spec (F-points)
+F1–F37 as in slices 1 and 2, plus F38–F66: the seven sort modes (F38–F42, F38–F41 replaying the recorded
+s13–s16), the search (F43 with s07, F44), the group chip and the group dialogs (F45–F52), the icon chooser
+(F54–F57, F66), the scanner (F58–F61), the transfer (F62–F64) and the Google export row (F65).
+Part left out with a reason: `menu:menu_scanner/action_camera` (the scanner's "Switch camera"): the platform's
+camera is its own app (see below), which switches its own lens.
+
+## Device and platform notes (slice 3)
+- **A sheet's content is built once, when it opens, and is never rebuilt from the page's state.** Everything
+  dynamic inside a `BottomSheet` (the icon chooser's search, its pack, its category expansion) must live in
+  the component *inside* the sheet; the page only receives the result. The same holds for what such a sheet
+  changes: the row it updates is an `@ObservedV2` class with `@Trace` fields (`AssignRow`), or the page's rows
+  never redraw. (This is the same platform behaviour the kit's `ContentDialog` shows with `confirmEnabled`.)
+- **The walker cannot scroll while the soft keyboard is up** (its swipe lands on the keyboard), so a step that
+  taps a field the keyboard covers fails: the seed and the flows close the keyboard first with
+  `{"action": "keyEvent", "key": "Back"}` — with the keyboard up that closes only the keyboard.
+- **Back closes a bottom sheet**, not the keyboard inside it: a flow must not use Back to dismiss the keyboard
+  of an input *inside* a sheet (it closes the sheet instead). Pick before searching, or search and stop there.
+- **The picker's URI is not an image-framework path**: `image.createImageSource(uri)` takes the app's own
+  sandbox paths and fails on the `file://docs/...` URI the document picker returns. `decodeQrFromImageUri`
+  opens it with `fileIo` and reads the picture from the file descriptor.
+- **The camera is the platform's own app** (`cameraPicker`): the app gets a finished picture, has no live
+  preview and no lens to switch, and needs no camera permission. The scanner screen is therefore a page with
+  the camera and the image paths as buttons; the original's preview and its "Switch camera" have no counterpart.
+- `dump layout --flat` lists only what is visible: an element inside a scrolled grid (the icon chooser's cells)
+  is found by `oniro-app input`/the walker by id, but not listed. Do not read a missing line as a missing element.
+- `oniro-app app apply` does not build (see Factory bugs): `oniro-app build && oniro-app app apply`.
+- Driving by hand: unlock with `input --type inputText --selector "id=unlock_password" --text test` then
+  `--type click --selector "id=unlock_submit"`; a row's selection is a `--type longClick`.
+
 ## Open
 - **Q3, Q4** (capture): the recording of the original stops at the camera permission (s10) and at a
   sign-in (s21); what is behind those is built from the code alone.
@@ -204,20 +299,50 @@ one of the features this port was asked for).
   leading symbol each, and the automatic-backup row has the original's cloud-upload icon.
 - The port has no separate **backup password** (slice 4's Security screen) and no **Web page (.HTML)**
   export (slice 3's QR encoder), and the export dialog has no Share button.
+- **The port ships an icon pack** (`Aegis icons`, 29 CC0 icons) and installs it into its icon directory on
+  first start, because the screen that imports one is slice 4's; the original ships none and its icon chooser
+  has nothing to show until a pack is imported. Asked (default: it stays); slice 4's Icon packs screen manages
+  packs. The pack's icons are SVG, which the image framework decodes from a path (not from bytes).
+- **The scanner's camera is the platform's own camera app** (`cameraPicker`): the port has no live preview and
+  no "Switch camera" (that part is left out with its reason in `factory scope`). The camera path is a button on
+  the scanner screen, the image path is the same decode from a picked picture. The camera could not be tested
+  by the walker (it needs a QR code in front of the lens); the decode itself is proven by the image path and by
+  `Qr.test.ets`.
+- **The transfer screen's batch format** (Google Authenticator, `otpauth-migration://`) is written and read by
+  the port, but the scanner's *multi-QR accumulation* of the original (scanning a batch's QRs one after
+  another, with its "Scanned n/m" toasts) has no counterpart: one picture carries a whole batch here.
+- **The chooser's "Add custom" cell** (the original's pick-and-crop a picture) is left out: the kit has no
+  pick-and-crop part.
+- **The HTML export** (the original's third export format, one QR per entry) is still left out: it needs the
+  QR encoder to give PNG bytes and the platform's QR renderer is a screen component; the encoder
+  (`model/qr/QrEncode.ets`) now exists, so slice 4 can add it (`image.createImagePacker` packs a PixelMap).
+- The judge's V10/V13 (the editor's Group row) are answered by this slice: the row is there with its dialog.
 - **"Number of versions to keep" has no effect on this platform**: the picker cannot pick a folder for
   an app and a write next to a picked file is refused, so the backups location is one file the user
   picks and the strategy is the user's own choice (`pref_backups_strategy`). The row, its dialog and the
   stored count are the original's; no old backup is deleted. The rest of the backups work end to end
   (F37, and by hand: a 4.9 KB `aegis-backup-<stamp>.json` appeared where the user chose).
 
-## For slice 3 (scanner, transfer by QR, groups, icons, sort, search)
-- The QR encoder is slice 3's and three things wait on it: the scanner, the transfer-by-QR screen (which
-  `setting:pref_google_auth_style_export` opens — add that row back to the Import & Export screen then)
-  and the original's **Web page (.HTML)** export format (`VaultHtmlExporter`, one QR per entry).
-- Groups are the other thing the editor waits on (the judge's V10/V13): the Group row with its picker.
-- `VaultGroupData` and `parseVaultDb`/`serializeVaultDb` already carry groups; `VaultStore.importEntries`
-  drops a group reference the vault does not know, and `ImportSession.getGroups()` holds what an import
-  decoded — the import screen's group handling (the original's "a group with the same name is reused") is
-  the only part of the import left for then.
-- `string.json` rule: append only names that start with your own screen's prefix.
-- The look (`factory look`) is unchanged from slice 1; the kit's components are the factory's.
+## For slice 4 (biometrics, auto-lock, the remaining settings screens, About)
+- **The screens left**: Security, Behaviour, Icon packs, Audit log, About & licences, and the *rest of the
+  Appearance screen* (theme, language, view mode, show icons, account-name position, code grouping,
+  `pref_groups` is already there as the "Edit groups" row). Each is a preferences screen like `BackupsPage.ets`
+  / `ImportExportPage.ets`: read the original's `preferences_*.xml` and its fragment for the rows.
+- **Biometric unlock**: the setting (`pref_biometrics`), the vault's biometric slot (`slots` type 2 in
+  `Vault.ets` is not written yet — the original's `BiometricSlotInitializer`), and the platform's
+  `@ohos.userIAM.userAuth` for the prompt. Only on the phone.
+- **Auto-lock** (`pref_auto_lock`, `pref_auto_lock_mask`): the original locks on the back button, on the
+  device locking, and after a time; the port has `VaultStore.lock()` and the Unlock route already.
+- **`pref_secure_screen`** (the release build's default, on): the platform's equivalent is the window's
+  privacy mode (`setWindowPrivacyMode`). The port does not set it yet; the recording was made with it off.
+- **`pref_backup_password`**: a second password for backups and exports (the original's `BackupExporter` with
+  its own slots); the Backups screen's warning row waits on it (left out with that reason in slice 2).
+- **Icon packs**: the screen that imports a pack (a ZIP with `pack.json`), removes one and shows which is
+  installed. `IconPacks.ets` already scans the directory and the port ships one pack (see slice 3); the import
+  needs a ZIP reader (`@ohos.zlib`) and `IconPackManager`'s rules (a pack's uuid+version directory, the
+  "already installed" refusal).
+- **The audit log**: `AuditLogEntry` events (the port has none yet — `addEntrySharedEvent` is fired when an
+  entry is transferred), the repository and the screen's list.
+- **About & licences**: the version, the links and the licence list (the original bundles `license.html`).
+- Not in scope anywhere: the importers for other 2FA apps, the panic trigger, the Share-intent receiver, the
+  exit/minimise activity, and the quick-settings tiles (see `factory scope`).

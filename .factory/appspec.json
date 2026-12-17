@@ -1,2200 +1,3357 @@
 {
- "name": "Aegis",
- "bundle": "com.oniro.factory.aegis",
- "summary": "A two-factor authenticator: the accounts and their one-time codes, kept in an encrypted Aegis vault. The intro wizard, the password lock, the entry list with its codes, adding and editing accounts by hand, and the settings that carry the vault's data: import and export of Aegis vaults and Google Authenticator text files, and automatic backups.",
- "screens": [
-  {
-   "name": "Intro",
-   "title": "Aegis",
-   "purpose": "The first launch: a short wizard that explains the app, lets an Aegis vault be imported, chooses how the vault is protected and sets a password, and finishes into the entry list.",
-   "home": true,
-   "mustShow": [
-    "id=intro_next",
-    "id=intro_welcome"
-   ],
-   "source": {
-    "component": "com.beemdevelopment.aegis.ui.IntroActivity",
-    "files": [
-     "app/src/main/java/com/beemdevelopment/aegis/ui/IntroActivity.java",
-     "app/src/main/java/com/beemdevelopment/aegis/ui/slides/SecurityPickerSlide.java",
-     "app/src/main/java/com/beemdevelopment/aegis/ui/slides/SecuritySetupSlide.java",
-     "app/src/main/res/layout/activity_intro.xml"
-    ],
-    "states": [
-     "s01",
-     "s03",
-     "s04",
-     "s05"
-    ]
-   }
-  },
-  {
-   "name": "Unlock",
-   "title": "Aegis",
-   "purpose": "Unlock a vault that has a password: type it (later, biometrics too) to reach the entry list.",
-   "mustShow": [
-    "id=unlock_password",
-    "id=unlock_submit"
-   ],
-   "source": {
-    "component": "com.beemdevelopment.aegis.ui.AuthActivity",
-    "files": [
-     "app/src/main/java/com/beemdevelopment/aegis/ui/AuthActivity.java",
-     "app/src/main/res/layout/activity_auth.xml"
-    ]
-   }
-  },
-  {
-   "name": "EntryList",
-   "title": "Aegis",
-   "purpose": "The accounts and their one-time codes, newest changes first: tap a row to copy its code, long-press to select rows and act on them; a button adds an account; the menu searches, sorts, locks and opens the settings.",
-   "mustShow": [
-    "id=add_entry",
-    "id=empty_state"
-   ],
-   "source": {
-    "component": "com.beemdevelopment.aegis.ui.MainActivity",
-    "files": [
-     "app/src/main/java/com/beemdevelopment/aegis/ui/MainActivity.java",
-     "app/src/main/java/com/beemdevelopment/aegis/ui/views/EntryListView.java",
-     "app/src/main/res/layout/card_entry.xml",
-     "app/src/main/res/menu/menu_main.xml",
-     "app/src/main/res/menu/menu_action_mode.xml"
-    ],
-    "states": [
-     "s06",
-     "s07",
-     "s08",
-     "s09",
-     "s10",
-     "s11",
-     "s12",
-     "s13",
-     "s14",
-     "s15",
-     "s16",
-     "s18"
-    ]
-   }
-  },
-  {
-   "name": "EntryEditor",
-   "title": "Add entry",
-   "purpose": "One account: its issuer, name, secret, note and (under Advanced) its type, algorithm, digits and period or counter. Save keeps it; Delete removes it.",
-   "mustShow": [
-    "id=entry_name",
-    "id=entry_issuer",
-    "id=entry_secret",
-    "id=save_entry"
-   ],
-   "source": {
-    "component": "com.beemdevelopment.aegis.ui.EditEntryActivity",
-    "files": [
-     "app/src/main/java/com/beemdevelopment/aegis/ui/EditEntryActivity.java",
-     "app/src/main/res/layout/activity_edit_entry.xml",
-     "app/src/main/res/menu/menu_edit.xml"
-    ],
-    "states": [
-     "s21"
-    ]
-   }
-  },
-  {
-   "name": "Settings",
-   "title": "Settings",
-   "purpose": "The app's settings: the categories, each opening its own screen. This pass holds the categories the port has so far, Backups and Import & Export; the rest come with their own screens.",
-   "mustShow": [
-    "id=settings_backups",
-    "id=settings_import_export"
-   ],
-   "source": {
-    "component": "com.beemdevelopment.aegis.ui.PreferencesActivity",
-    "files": [
-     "app/src/main/java/com/beemdevelopment/aegis/ui/PreferencesActivity.java",
-     "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/MainPreferencesFragment.java",
-     "app/src/main/res/xml/preferences.xml"
-    ]
-   }
-  },
-  {
-   "name": "Backups",
-   "title": "Backups",
-   "purpose": "Automatic backups of the vault: the switch that turns them on, the reminder, the backup strategy, the location and how many versions to keep, and what the last backup did.",
-   "mustShow": [
-    "id=backups_auto_toggle",
-    "id=backup_reminder_toggle"
-   ],
-   "source": {
-    "component": "com.beemdevelopment.aegis.ui.PreferencesActivity",
-    "files": [
-     "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/BackupsPreferencesFragment.java",
-     "app/src/main/res/xml/preferences_backups.xml",
-     "app/src/main/java/com/beemdevelopment/aegis/vault/VaultBackupManager.java"
-    ],
-    "states": [
-     "s17"
-    ]
-   }
-  },
-  {
-   "name": "ImportExport",
-   "title": "Import & Export",
-   "purpose": "The vault's way in and out: import an Aegis vault from a file, export the vault as an Aegis file (plain or encrypted) or as a Google Authenticator text file.",
-   "mustShow": [
-    "id=import_action",
-    "id=export_action"
-   ],
-   "source": {
-    "component": "com.beemdevelopment.aegis.ui.PreferencesActivity",
-    "files": [
-     "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/ImportExportPreferencesFragment.java",
-     "app/src/main/res/xml/preferences_import_export.xml",
-     "app/src/main/res/layout/dialog_export.xml"
-    ]
-   }
-  },
-  {
-   "name": "ImportEntries",
-   "title": "Import entries",
-   "purpose": "The accounts a file or a scan decoded: each with a checkbox, the menu toggles the checkboxes and can wipe the vault first, and the check button imports what is selected.",
-   "mustShow": [
-    "id=import_fab"
-   ],
-   "source": {
-    "component": "com.beemdevelopment.aegis.ui.ImportEntriesActivity",
-    "files": [
-     "app/src/main/java/com/beemdevelopment/aegis/ui/ImportEntriesActivity.java",
-     "app/src/main/res/layout/activity_import_entries.xml",
-     "app/src/main/res/layout/card_import_entry.xml",
-     "app/src/main/res/menu/menu_import_entries.xml",
-     "app/src/main/java/com/beemdevelopment/aegis/importers/AegisImporter.java"
-    ]
-   }
-  }
- ],
- "routes": [
-  {
-   "from": "Intro",
-   "to": "EntryList",
-   "trigger": "id=intro_next",
-   "setup": [
+  "name": "Aegis",
+  "bundle": "com.oniro.factory.aegis",
+  "summary": "A two-factor authenticator: the accounts and their one-time codes, kept in an encrypted Aegis vault. The intro wizard, the password lock, the entry list with its codes, adding and editing accounts by hand, and the settings that carry the vault's data: import and export of Aegis vaults and Google Authenticator text files, and automatic backups.",
+  "screens": [
     {
-     "action": "click",
-     "selector": "id=intro_next"
+      "name": "Intro",
+      "title": "Aegis",
+      "purpose": "The first launch: a short wizard that explains the app, lets an Aegis vault be imported, chooses how the vault is protected and sets a password, and finishes into the entry list.",
+      "home": true,
+      "mustShow": [
+        "id=intro_next",
+        "id=intro_welcome"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.IntroActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/IntroActivity.java",
+          "app/src/main/java/com/beemdevelopment/aegis/ui/slides/SecurityPickerSlide.java",
+          "app/src/main/java/com/beemdevelopment/aegis/ui/slides/SecuritySetupSlide.java",
+          "app/src/main/res/layout/activity_intro.xml"
+        ],
+        "states": [
+          "s01",
+          "s03",
+          "s04",
+          "s05"
+        ]
+      }
     },
     {
-     "action": "click",
-     "selector": "id=security_password"
+      "name": "Unlock",
+      "title": "Aegis",
+      "purpose": "Unlock a vault that has a password: type it (later, biometrics too) to reach the entry list.",
+      "mustShow": [
+        "id=unlock_password",
+        "id=unlock_submit"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.AuthActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/AuthActivity.java",
+          "app/src/main/res/layout/activity_auth.xml"
+        ]
+      }
     },
     {
-     "action": "click",
-     "selector": "id=intro_next"
+      "name": "EntryList",
+      "title": "Aegis",
+      "purpose": "The accounts and their one-time codes, newest changes first: tap a row to copy its code, long-press to select rows and act on them; a button adds an account; the menu searches, sorts, locks and opens the settings.",
+      "mustShow": [
+        "id=add_entry",
+        "id=empty_state"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.MainActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/MainActivity.java",
+          "app/src/main/java/com/beemdevelopment/aegis/ui/views/EntryListView.java",
+          "app/src/main/res/layout/card_entry.xml",
+          "app/src/main/res/menu/menu_main.xml",
+          "app/src/main/res/menu/menu_action_mode.xml"
+        ],
+        "states": [
+          "s06",
+          "s07",
+          "s08",
+          "s09",
+          "s10",
+          "s11",
+          "s12",
+          "s13",
+          "s14",
+          "s15",
+          "s16",
+          "s18"
+        ]
+      }
     },
     {
-     "action": "inputText",
-     "selector": "id=intro_password",
-     "text": "test"
+      "name": "EntryEditor",
+      "title": "Add entry",
+      "purpose": "One account: its issuer, name, secret, note and (under Advanced) its type, algorithm, digits and period or counter. Save keeps it; Delete removes it.",
+      "mustShow": [
+        "id=entry_name",
+        "id=entry_issuer",
+        "id=entry_secret",
+        "id=save_entry"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.EditEntryActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/EditEntryActivity.java",
+          "app/src/main/res/layout/activity_edit_entry.xml",
+          "app/src/main/res/menu/menu_edit.xml"
+        ],
+        "states": [
+          "s21"
+        ]
+      }
     },
     {
-     "action": "inputText",
-     "selector": "id=intro_password_confirm",
-     "text": "test"
+      "name": "Settings",
+      "title": "Settings",
+      "purpose": "The app's settings: the categories, each opening its own screen. This pass holds the categories the port has so far — Appearance (the group manager), Backups and Import & Export; the rest come with their own screens.",
+      "mustShow": [
+        "id=settings_appearance",
+        "id=settings_backups",
+        "id=settings_import_export"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.PreferencesActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/PreferencesActivity.java",
+          "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/MainPreferencesFragment.java",
+          "app/src/main/res/xml/preferences.xml"
+        ]
+      }
+    },
+    {
+      "name": "Backups",
+      "title": "Backups",
+      "purpose": "Automatic backups of the vault: the switch that turns them on, the reminder, the backup strategy, the location and how many versions to keep, and what the last backup did.",
+      "mustShow": [
+        "id=backups_auto_toggle",
+        "id=backup_reminder_toggle"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.PreferencesActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/BackupsPreferencesFragment.java",
+          "app/src/main/res/xml/preferences_backups.xml",
+          "app/src/main/java/com/beemdevelopment/aegis/vault/VaultBackupManager.java"
+        ],
+        "states": [
+          "s17"
+        ]
+      }
+    },
+    {
+      "name": "ImportExport",
+      "title": "Import & Export",
+      "purpose": "The vault's way in and out: import an Aegis vault from a file, export the vault as an Aegis file (plain or encrypted) or as a Google Authenticator text file.",
+      "mustShow": [
+        "id=import_action",
+        "id=export_action"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.PreferencesActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/ImportExportPreferencesFragment.java",
+          "app/src/main/res/xml/preferences_import_export.xml",
+          "app/src/main/res/layout/dialog_export.xml"
+        ]
+      }
+    },
+    {
+      "name": "ImportEntries",
+      "title": "Import entries",
+      "purpose": "The accounts a file or a scan decoded: each with a checkbox, the menu toggles the checkboxes and can wipe the vault first, and the check button imports what is selected.",
+      "mustShow": [
+        "id=import_fab"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.ImportEntriesActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/ImportEntriesActivity.java",
+          "app/src/main/res/layout/activity_import_entries.xml",
+          "app/src/main/res/layout/card_import_entry.xml",
+          "app/src/main/res/menu/menu_import_entries.xml",
+          "app/src/main/java/com/beemdevelopment/aegis/importers/AegisImporter.java"
+        ]
+      }
+    },
+    {
+      "name": "Appearance",
+      "title": "Appearance",
+      "purpose": "The app's look. This pass holds the row that opens the group manager; the theme and the other appearance settings come with this screen's own slice.",
+      "mustShow": [
+        "id=appearance_edit_groups"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.PreferencesActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/fragments/preferences/AppearancePreferencesFragment.java",
+          "app/src/main/res/xml/preferences_appearance.xml"
+        ]
+      }
+    },
+    {
+      "name": "GroupManager",
+      "title": "Manage groups",
+      "purpose": "The vault's groups: rename one, remove one, arrange them and delete the groups no entry uses; Save keeps the changes and Back asks first when there are any.",
+      "mustShow": [
+        "id=groups_menu"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.GroupManagerActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/GroupManagerActivity.java",
+          "app/src/main/java/com/beemdevelopment/aegis/ui/views/GroupAdapter.java",
+          "app/src/main/res/layout/activity_groups.xml",
+          "app/src/main/res/layout/card_group.xml",
+          "app/src/main/res/menu/menu_groups.xml"
+        ]
+      }
+    },
+    {
+      "name": "AssignIcons",
+      "title": "Assign icons",
+      "purpose": "The entries picked on the list, each with the icon it would get: tapping one opens the icon chooser, and Save gives every one of them the icon it shows.",
+      "mustShow": [
+        "id=assign_icons_list"
+      ],
+      "param": "the entries to assign icons to (their uuids)",
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.AssignIconsActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/AssignIconsActivity.java",
+          "app/src/main/java/com/beemdevelopment/aegis/ui/dialogs/IconPickerDialog.java",
+          "app/src/main/res/layout/activity_assign_icons.xml",
+          "app/src/main/res/layout/card_assign_icon.xml",
+          "app/src/main/res/layout/dialog_icon_picker.xml",
+          "app/src/main/res/menu/menu_assign_icons.xml"
+        ]
+      }
+    },
+    {
+      "name": "TransferEntries",
+      "title": "Transfer entries",
+      "purpose": "An entry's otpauth code as a QR another Aegis scans: Next and Previous walk several entries, the count says which one is shown and Copy puts its URI on the clipboard.",
+      "mustShow": [
+        "id=transfer_qr"
+      ],
+      "param": "the entries to show (their uuids, or a batch for the Google Authenticator format)",
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.TransferEntriesActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/TransferEntriesActivity.java",
+          "app/src/main/res/layout/activity_share_entry.xml"
+        ]
+      }
+    },
+    {
+      "name": "Scanner",
+      "title": "Scan a QR code",
+      "purpose": "Read an otpauth QR code and turn it into an entry: with the camera, or from an image the user picks.",
+      "mustShow": [
+        "id=scanner_camera"
+      ],
+      "source": {
+        "component": "com.beemdevelopment.aegis.ui.ScannerActivity",
+        "files": [
+          "app/src/main/java/com/beemdevelopment/aegis/ui/ScannerActivity.java",
+          "app/src/main/java/com/beemdevelopment/aegis/helpers/QrCodeHelper.java",
+          "app/src/main/res/layout/activity_scanner.xml",
+          "app/src/main/res/menu/menu_scanner.xml"
+        ]
+      }
     }
-   ]
-  },
-  {
-   "from": "EntryList",
-   "to": "Unlock",
-   "trigger": "id=lock_action",
-   "setup": [
-    {
-     "action": "click",
-     "selector": "id=menu_button"
-    }
-   ]
-  },
-  {
-   "from": "Unlock",
-   "to": "EntryList",
-   "trigger": "id=unlock_submit",
-   "setup": [
-    {
-     "action": "inputText",
-     "selector": "id=unlock_password",
-     "text": "test"
-    }
-   ]
-  },
-  {
-   "from": "EntryList",
-   "to": "EntryEditor",
-   "trigger": "id=add_manual",
-   "setup": [
-    {
-     "action": "click",
-     "selector": "id=add_entry"
-    }
-   ]
-  },
-  {
-   "from": "EntryList",
-   "to": "Settings",
-   "trigger": "id=settings_action",
-   "setup": [
-    {
-     "action": "click",
-     "selector": "id=menu_button"
-    }
-   ],
-   "given": "seed"
-  },
-  {
-   "from": "Settings",
-   "to": "Backups",
-   "trigger": "id=settings_backups",
-   "given": "seed"
-  },
-  {
-   "from": "Settings",
-   "to": "ImportExport",
-   "trigger": "id=settings_import_export",
-   "given": "seed"
-  },
-  {
-   "from": "EntryList",
-   "to": "Backups",
-   "trigger": "text=Set up backups",
-   "setup": [
-    {
-     "action": "click",
-     "selector": "id=card_error"
-    },
-    {
-     "action": "wait",
-     "selector": "text=Changes are not backed up"
-    }
-   ],
-   "given": "seed",
-   "param": "the title the screen shows; the original leaves it as 'Settings' on this path"
-  },
-  {
-   "from": "ImportExport",
-   "to": "ImportEntries",
-   "trigger": "text=Done",
-   "setup": [
-    {
-     "action": "click",
-     "selector": "id=import_action"
-    },
-    {
-     "action": "wait",
-     "selector": "text=My phone"
-    },
-    {
-     "action": "click",
-     "selector": "text=My phone"
-    },
-    {
-     "action": "wait",
-     "selector": "text=Download"
-    },
-    {
-     "action": "click",
-     "selector": "text=Download"
-    },
-    {
-     "action": "wait",
-     "selector": "text=aegis_plain.json"
-    },
-    {
-     "action": "click",
-     "selector": "text=aegis_plain.json"
-    }
-   ],
-   "given": "seed"
-  }
- ],
- "entities": [],
- "fPoints": [
-  {
-   "id": "F1",
-   "screen": "Unlock",
-   "description": "The vault unlocks with its password and the entry list appears.",
-   "steps": [
-    {
-     "action": "inputText",
-     "selector": "id=unlock_password",
-     "text": "test"
-    },
-    {
-     "action": "click",
-     "selector": "id=unlock_submit",
-     "expect": "id=entry_list"
-    }
-   ],
-   "given": "seed",
-   "trajectory": "s21",
-   "feature": "unlock-the-vault-with-a-password-and-lock-it-again",
-   "parts": [
-    "setting:pref_password"
-   ]
-  },
-  {
-   "id": "F2",
-   "screen": "EntryList",
-   "description": "The list shows every account with a one-time code and its issuer and name.",
-   "steps": [
-    {
-     "action": "wait",
-     "selector": "id=entry_row_0"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_code_0"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_row_6"
-    },
-    {
-     "action": "wait",
-     "selector": "text*=Boeing"
-    },
-    {
-     "action": "wait",
-     "selector": "text*=Deno"
-    }
-   ],
-   "given": "seed",
-   "trajectory": "s06",
-   "feature": "the-entry-list-and-one-time-codes"
-  },
-  {
-   "id": "F3",
-   "screen": "EntryList",
-   "description": "Tapping an account copies its code and a message says so.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=entry_row_0",
-     "expect": "text*=Copied"
-    }
-   ],
-   "given": "seed",
-   "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
-   "parts": [
-    "menu:menu_action_mode/action_copy"
-   ]
-  },
-  {
-   "id": "F4",
-   "screen": "EntryList",
-   "description": "A new account added by hand appears in the list with its issuer.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=add_entry"
-    },
-    {
-     "action": "click",
-     "selector": "id=add_manual"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=entry_issuer",
-     "text": "Example"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=entry_name",
-     "text": "alice"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=entry_secret",
-     "text": "JBSWY3DPEHPK3PXP"
-    },
-    {
-     "action": "click",
-     "selector": "id=save_entry",
-     "expect": "text*=Example"
-    }
-   ],
-   "given": "seed",
-   "trajectory": "s21",
-   "feature": "add-or-edit-an-entry-by-hand",
-   "parts": [
-    "menu:menu_edit/action_save"
-   ]
-  },
-  {
-   "id": "F5",
-   "screen": "EntryList",
-   "description": "An account's issuer and name can be edited and the change shows in the list.",
-   "steps": [
-    {
-     "action": "longClick",
-     "selector": "id=entry_row_0"
-    },
-    {
-     "action": "click",
-     "selector": "id=action_edit"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=entry_name",
-     "text": "Renamed",
-     "clear": true
-    },
-    {
-     "action": "click",
-     "selector": "id=save_entry",
-     "expect": "text*=Renamed"
-    }
-   ],
-   "given": "seed",
-   "trajectory": "s21",
-   "feature": "add-or-edit-an-entry-by-hand",
-   "parts": [
-    "menu:menu_action_mode/action_edit"
-   ]
-  },
-  {
-   "id": "F6",
-   "screen": "EntryList",
-   "description": "Selecting an account and deleting it removes it from the list after a confirmation.",
-   "steps": [
-    {
-     "action": "longClick",
-     "selector": "id=entry_row_0"
-    },
-    {
-     "action": "click",
-     "selector": "id=action_delete"
-    },
-    {
-     "action": "click",
-     "selector": "text=Delete"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_row_0",
-     "gone": true
-    }
-   ],
-   "given": "seed",
-   "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
-   "parts": [
-    "menu:menu_action_mode/action_delete"
-   ]
-  },
-  {
-   "id": "F7",
-   "screen": "EntryList",
-   "description": "Select-all marks every account in the list.",
-   "steps": [
-    {
-     "action": "longClick",
-     "selector": "id=entry_row_0"
-    },
-    {
-     "action": "click",
-     "selector": "id=action_select_all"
-    },
-    {
-     "action": "wait",
-     "selector": "id=selection_count"
-    }
-   ],
-   "given": "seed",
-   "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
-   "parts": [
-    "menu:menu_action_mode/action_select_all"
-   ]
-  },
-  {
-   "id": "F8",
-   "screen": "EntryList",
-   "description": "An account can be marked a favourite.",
-   "steps": [
-    {
-     "action": "longClick",
-     "selector": "id=entry_row_0"
-    },
-    {
-     "action": "click",
-     "selector": "id=action_favorite"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_fav_0"
-    }
-   ],
-   "given": "seed",
-   "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
-   "parts": [
-    "menu:menu_action_mode/action_toggle_favorite"
-   ]
-  },
-  {
-   "id": "F9",
-   "screen": "Intro",
-   "description": "The intro wizard sets a password and lands on an empty entry list.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=intro_next"
-    },
-    {
-     "action": "click",
-     "selector": "id=security_password"
-    },
-    {
-     "action": "click",
-     "selector": "id=intro_next"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=intro_password",
-     "text": "test"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=intro_password_confirm",
-     "text": "test"
-    },
-    {
-     "action": "click",
-     "selector": "id=intro_next",
-     "expect": "id=empty_state"
-    }
-   ],
-   "feature": "first-run-setup-the-intro-wizard"
-  },
-  {
-   "id": "F10",
-   "screen": "EntryList",
-   "description": "The list survives a restart: an added account is still there after the app is closed and opened again.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=add_entry"
-    },
-    {
-     "action": "click",
-     "selector": "id=add_manual"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=entry_issuer",
-     "text": "Persist"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=entry_name",
-     "text": "bob"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=entry_secret",
-     "text": "JBSWY3DPEHPK3PXP"
-    },
-    {
-     "action": "click",
-     "selector": "id=save_entry",
-     "expect": "text*=Persist"
-    },
-    {
-     "action": "relaunch"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=unlock_password",
-     "text": "test"
-    },
-    {
-     "action": "click",
-     "selector": "id=unlock_submit"
-    },
-    {
-     "action": "wait",
-     "selector": "text*=Persist"
-    }
-   ],
-   "given": "seed",
-   "feature": "the-entry-list-and-one-time-codes"
-  },
-  {
-   "id": "F11",
-   "screen": "EntryList",
-   "description": "Locking the vault from the list returns to the unlock screen.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=menu_button"
-    },
-    {
-     "action": "click",
-     "selector": "id=lock_action",
-     "expect": "id=unlock_password"
-    }
-   ],
-   "given": "seed",
-   "trajectory": "s11",
-   "feature": "unlock-the-vault-with-a-password-and-lock-it-again",
-   "parts": [
-    "menu:menu_main/action_lock"
-   ]
-  },
-  {
-   "id": "F12",
-   "screen": "EntryList",
-   "description": "Back on the entry list leaves the app: the intro and the lock screen do not come back.",
-   "steps": [
-    {
-     "action": "keyEvent",
-     "key": "Back",
-     "waitMs": 1500
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_EntryList",
-     "gone": true
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_Unlock",
-     "gone": true
-    }
-   ],
-   "given": "seed",
-   "feature": "the-entry-list-and-one-time-codes"
-  },
-  {
-   "id": "F13",
-   "screen": "Intro",
-   "description": "After the wizard, Back does not bring the intro or the lock screen back.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=intro_next"
-    },
-    {
-     "action": "click",
-     "selector": "id=security_password"
-    },
-    {
-     "action": "click",
-     "selector": "id=intro_next"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=intro_password",
-     "text": "test"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=intro_password_confirm",
-     "text": "test"
-    },
-    {
-     "action": "click",
-     "selector": "id=intro_next",
-     "expect": "id=empty_state"
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back",
-     "waitMs": 1500
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_Unlock",
-     "gone": true
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_EntryList",
-     "gone": true
-    }
-   ],
-   "feature": "first-run-setup-the-intro-wizard"
-  },
-  {
-   "id": "F14",
-   "screen": "EntryList",
-   "description": "Back leaves the selection before it leaves the list.",
-   "steps": [
-    {
-     "action": "longClick",
-     "selector": "id=entry_row_0"
-    },
-    {
-     "action": "wait",
-     "selector": "id=selection_count"
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back"
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_EntryList"
-    },
-    {
-     "action": "wait",
-     "selector": "id=menu_button"
-    },
-    {
-     "action": "wait",
-     "selector": "id=selection_count",
-     "gone": true
-    }
-   ],
-   "given": "seed",
-   "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete"
-  },
-  {
-   "id": "F15",
-   "screen": "EntryEditor",
-   "description": "Back from the editor returns to the list and what was changed there is not saved.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=advanced_toggle"
-    },
-    {
-     "action": "click",
-     "selector": "id=entry_type"
-    },
-    {
-     "action": "click",
-     "selector": "id=type_hotp"
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back"
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_EntryList"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_refresh_0",
-     "gone": true
-    }
-   ],
-   "given": "seed",
-   "feature": "add-or-edit-an-entry-by-hand"
-  },
-  {
-   "id": "F16",
-   "screen": "Unlock",
-   "description": "Back on the lock screen leaves the app.",
-   "steps": [
-    {
-     "action": "keyEvent",
-     "key": "Back",
-     "waitMs": 1500
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_Unlock",
-     "gone": true
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_EntryList",
-     "gone": true
-    }
-   ],
-   "given": "seed",
-   "feature": "unlock-the-vault-with-a-password-and-lock-it-again"
-  },
-  {
-   "id": "F17",
-   "screen": "EntryEditor",
-   "description": "A secret the original refuses is refused with the original's message and Save stays off.",
-   "steps": [
-    {
-     "action": "inputText",
-     "selector": "id=entry_secret",
-     "text": "MZX"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_secret_error"
-    },
-    {
-     "action": "wait",
-     "selector": "id=save_entry,enabled=false"
-    }
-   ],
-   "given": "seed",
-   "feature": "add-or-edit-an-entry-by-hand"
-  },
-  {
-   "id": "F18",
-   "screen": "Unlock",
-   "description": "The unlock derives its key natively and is over in under a second.",
-   "steps": [
-    {
-     "action": "inputText",
-     "selector": "id=unlock_password",
-     "text": "test"
-    },
-    {
-     "action": "click",
-     "selector": "id=unlock_submit",
-     "expect": "id=entry_list",
-     "observe": {
-      "with": "log",
-      "pattern": "scrypt took [0-9]{1,3} ms",
-      "expect": "appears",
-      "withinMs": 8000
-     }
-    }
-   ],
-   "given": "seed",
-   "feature": "unlock-the-vault-with-a-password-and-lock-it-again"
-  },
-  {
-   "id": "F19",
-   "screen": "EntryList",
-   "description": "Closing the list menu leaves the list as it was: nothing of the menu stays on screen.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=menu_button"
-    },
-    {
-     "action": "wait",
-     "selector": "id=lock_action"
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back",
-     "waitMs": 600,
-     "observe": {
-      "with": "frames",
-      "selector": "id=text_error_bar",
-      "expect": "stays",
-      "forMs": 2500,
-      "samples": 4
-     }
-    },
-    {
-     "action": "wait",
-     "selector": "id=lock_action",
-     "gone": true
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_EntryList"
-    }
-   ],
-   "given": "seed",
-   "feature": "the-entry-list-and-one-time-codes",
-   "note": "the frames of the reminder bar hold still once the menu is gone; a menu shadow over it would move them"
-  },
-  {
-   "id": "F20",
-   "screen": "EntryList",
-   "description": "Reset usage count sets the entry usage back to zero.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=entry_row_0",
-     "expect": "text*=Copied"
-    },
-    {
-     "action": "longClick",
-     "selector": "id=entry_row_0"
-    },
-    {
-     "action": "click",
-     "selector": "id=action_edit"
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_EntryEditor"
-    },
-    {
-     "action": "click",
-     "selector": "id=advanced_toggle"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_usage_count,text=1"
-    },
-    {
-     "action": "click",
-     "selector": "id=editor_menu"
-    },
-    {
-     "action": "click",
-     "selector": "id=reset_usage_count"
-    },
-    {
-     "action": "click",
-     "selector": "text=Yes"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_usage_count,text=0"
-    }
-   ],
-   "given": "seed",
-   "feature": "add-or-edit-an-entry-by-hand",
-   "parts": [
-    "menu:menu_edit/action_reset_usage_count"
-   ]
-  },
-  {
-   "id": "F21",
-   "screen": "EntryList",
-   "description": "Delete in the editor's menu removes the entry from the list.",
-   "steps": [
-    {
-     "action": "longClick",
-     "selector": "id=entry_row_0"
-    },
-    {
-     "action": "click",
-     "selector": "id=action_edit"
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_EntryEditor"
-    },
-    {
-     "action": "click",
-     "selector": "id=editor_menu"
-    },
-    {
-     "action": "click",
-     "selector": "id=delete_entry"
-    },
-    {
-     "action": "click",
-     "selector": "text=Delete"
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_EntryList"
-    },
-    {
-     "action": "wait",
-     "selector": "text*=Deno",
-     "gone": true
-    }
-   ],
-   "given": "seed",
-   "feature": "add-or-edit-an-entry-by-hand",
-   "parts": [
-    "menu:menu_edit/action_delete"
-   ]
-  },
-  {
-   "id": "F22",
-   "screen": "EntryList",
-   "description": "The list generates the standard algorithms: the seed holds a TOTP, a HOTP and a Steam entry, a TOTP window moves and a HOTP moves on when its counter does.",
-   "steps": [
-    {
-     "action": "wait",
-     "selector": "id=entry_code_0"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_code_3"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_code_6"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_row_0",
-     "observe": {
-      "with": "frames",
-      "selector": "id=entry_row_0",
-      "expect": "changes",
-      "forMs": 2500,
-      "samples": 3
-     }
-    },
-    {
-     "action": "click",
-     "selector": "id=entry_row_3",
-     "expect": "id=entry_code_3,text=178 033"
-    }
-   ],
-   "given": "seed",
-   "feature": "the-entry-list-and-one-time-codes",
-   "parts": [
-    "doc:README.md#features/supports-industry-standard-algorithms"
-   ],
-   "note": "entry_code_0/3/6 are the seed's TOTP, HOTP and Steam entries; the TOTP row's window moves every second and the HOTP's code changes to the next counter when it is copied."
-  },
-  {
-   "id": "F23",
-   "screen": "EntryList",
-   "description": "The list's menu opens the settings screen.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=menu_button"
-    },
-    {
-     "action": "click",
-     "selector": "id=settings_action",
-     "expect": "id=page_Settings"
-    }
-   ],
-   "given": "seed",
-   "feature": "the-settings-screen-and-its-categories",
-   "parts": [
-    "menu:menu_main/action_settings"
-   ]
-  },
-  {
-   "id": "F24",
-   "screen": "Settings",
-   "description": "The settings screen lists its categories and opens one; Back returns to the list.",
-   "steps": [
-    {
-     "action": "wait",
-     "selector": "id=settings_backups"
-    },
-    {
-     "action": "click",
-     "selector": "id=settings_import_export",
-     "expect": "id=page_ImportExport"
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back"
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_Settings"
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back"
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_EntryList"
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_Settings",
-     "gone": true
-    }
-   ],
-   "given": "seed",
-   "feature": "the-settings-screen-and-its-categories"
-  },
-  {
-   "id": "F25",
-   "screen": "Settings",
-   "description": "Import & Export opens from the settings screen and holds the vault's import and export actions.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=settings_import_export",
-     "expect": "id=page_ImportExport"
-    },
-    {
-     "action": "wait",
-     "selector": "id=import_action"
-    },
-    {
-     "action": "wait",
-     "selector": "text=Import from file"
-    },
-    {
-     "action": "wait",
-     "selector": "id=export_action"
-    },
-    {
-     "action": "wait",
-     "selector": "text=Export"
-    }
-   ],
-   "given": "seed",
-   "feature": "the-import-export-settings-screen",
-   "parts": [
-    "setting:Import & Export"
-   ]
-  },
-  {
-   "id": "F26",
-   "screen": "ImportExport",
-   "description": "Export opens the original's dialog: the Aegis format is chosen and encryption is on, so OK is ready; choosing the text file turns encryption off and asks for the plain-export warning to be accepted before OK can be used again.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=export_action",
-     "expect": "id=export_dialog"
-    },
-    {
-     "action": "wait",
-     "selector": "id=export_format,text=Aegis (.JSON)"
-    },
-    {
-     "action": "wait",
-     "selector": "id=export_encrypt,checked=true"
-    },
-    {
-     "action": "wait",
-     "selector": "id=export_ok,enabled=true"
-    },
-    {
-     "action": "click",
-     "selector": "id=export_format"
-    },
-    {
-     "action": "click",
-     "selector": "id=format_google_auth"
-    },
-    {
-     "action": "wait",
-     "selector": "id=export_warning"
-    },
-    {
-     "action": "wait",
-     "selector": "id=export_ok,enabled=false"
-    },
-    {
-     "action": "click",
-     "selector": "id=export_accept"
-    },
-    {
-     "action": "wait",
-     "selector": "id=export_ok,enabled=true"
-    },
-    {
-     "action": "click",
-     "selector": "id=export_cancel"
-    },
-    {
-     "action": "wait",
-     "selector": "id=export_dialog",
-     "gone": true
-    }
-   ],
-   "given": "seed",
-   "feature": "export-the-vault-plain-or-encrypted-aegis-or-google-authenti",
-   "parts": [
-    "setting:pref_export"
-   ]
-  },
-  {
-   "id": "F27",
-   "screen": "ImportExport",
-   "description": "Exporting the vault as a Google Authenticator text file writes the file the user picks, and the list then warns that the vault was exported in plain text.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=export_action",
-     "expect": "id=export_dialog"
-    },
-    {
-     "action": "click",
-     "selector": "id=export_format"
-    },
-    {
-     "action": "click",
-     "selector": "id=format_google_auth"
-    },
-    {
-     "action": "click",
-     "selector": "id=export_accept"
-    },
-    {
-     "action": "click",
-     "selector": "id=export_ok"
-    },
-    {
-     "action": "wait",
-     "selector": "text=My phone"
-    },
-    {
-     "action": "click",
-     "selector": "type=Button[3]"
-    },
-    {
-     "action": "wait",
-     "selector": "id=exported_message"
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back",
-     "waitMs": 600
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back",
-     "waitMs": 600
-    },
-    {
-     "action": "wait",
-     "selector": "id=card_error"
-    },
-    {
-     "action": "wait",
-     "selector": "id=text_error_bar,text=The vault was recently exported in plain text"
-    }
-   ],
-   "given": "seed",
-   "feature": "export-the-vault-plain-or-encrypted-aegis-or-google-authenti",
-   "parts": [
-    "setting:pref_export",
-    "doc:README.md#features/export-plaintext-or-encrypted",
-    "doc:README.md#features/compatible-with-google-authenticator"
-   ]
-  },
-  {
-   "id": "F28",
-   "screen": "ImportExport",
-   "description": "The Aegis export is encrypted by default: exporting it hides the reminder that the vault's changes are not backed up.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=export_action",
-     "expect": "id=export_dialog"
-    },
-    {
-     "action": "click",
-     "selector": "id=export_ok"
-    },
-    {
-     "action": "wait",
-     "selector": "text=My phone"
-    },
-    {
-     "action": "click",
-     "selector": "type=Button[3]"
-    },
-    {
-     "action": "wait",
-     "selector": "id=exported_message"
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back",
-     "waitMs": 600
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back",
-     "waitMs": 600
-    },
-    {
-     "action": "wait",
-     "selector": "id=card_error",
-     "gone": true
-    }
-   ],
-   "given": "seed",
-   "feature": "export-the-vault-plain-or-encrypted-aegis-or-google-authenti",
-   "parts": [
-    "setting:pref_export",
-    "doc:README.md#features/export-plaintext-or-encrypted"
-   ]
-  },
-  {
-   "id": "F29",
-   "screen": "ImportExport",
-   "description": "Importing the original's plain vault file opens the import screen with its seven accounts.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=import_action"
-    },
-    {
-     "action": "wait",
-     "selector": "text=My phone"
-    },
-    {
-     "action": "click",
-     "selector": "text=My phone"
-    },
-    {
-     "action": "wait",
-     "selector": "text=Download"
-    },
-    {
-     "action": "click",
-     "selector": "text=Download"
-    },
-    {
-     "action": "wait",
-     "selector": "text=aegis_plain.json"
-    },
-    {
-     "action": "click",
-     "selector": "text=aegis_plain.json"
-    },
-    {
-     "action": "wait",
-     "selector": "text=Done"
-    },
-    {
-     "action": "click",
-     "selector": "text=Done"
-    },
-    {
-     "action": "wait",
-     "selector": "id=page_ImportEntries"
-    },
-    {
-     "action": "wait",
-     "selector": "id=import_row_6"
-    }
-   ],
-   "given": "seed",
-   "feature": "import-an-aegis-vault-plain-or-encrypted",
-   "parts": [
-    "setting:pref_import"
-   ]
-  },
-  {
-   "id": "F30",
-   "screen": "ImportExport",
-   "description": "Importing an encrypted vault asks for its password and opens the import screen once it is right.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=import_action"
-    },
-    {
-     "action": "wait",
-     "selector": "text=My phone"
-    },
-    {
-     "action": "click",
-     "selector": "text=My phone"
-    },
-    {
-     "action": "wait",
-     "selector": "text=Download"
-    },
-    {
-     "action": "click",
-     "selector": "text=Download"
-    },
-    {
-     "action": "wait",
-     "selector": "text=aegis_encrypted.json"
-    },
-    {
-     "action": "click",
-     "selector": "text=aegis_encrypted.json"
-    },
-    {
-     "action": "wait",
-     "selector": "text=Done"
-    },
-    {
-     "action": "click",
-     "selector": "text=Done"
-    },
-    {
-     "action": "wait",
-     "selector": "id=import_password"
-    },
-    {
-     "action": "inputText",
-     "selector": "id=import_password",
-     "text": "test"
-    },
-    {
-     "action": "click",
-     "selector": "id=import_unlock",
-     "expect": "id=page_ImportEntries"
-    },
-    {
-     "action": "wait",
-     "selector": "id=import_row_6"
-    }
-   ],
-   "given": "seed",
-   "feature": "import-an-aegis-vault-plain-or-encrypted",
-   "parts": [
-    "setting:pref_import"
-   ]
-  },
-  {
-   "id": "F31",
-   "screen": "ImportEntries",
-   "description": "The import screen lists the decoded accounts with a checkbox each, and the menu's Toggle checkboxes checks them all and then none.",
-   "steps": [
-    {
-     "action": "wait",
-     "selector": "id=import_row_0"
-    },
-    {
-     "action": "click",
-     "selector": "id=import_menu"
-    },
-    {
-     "action": "wait",
-     "selector": "id=menu_toggle_checkboxes"
-    },
-    {
-     "action": "click",
-     "selector": "id=menu_toggle_checkboxes",
-     "expect": "id=import_check_0,checked=true"
-    },
-    {
-     "action": "click",
-     "selector": "id=import_menu"
-    },
-    {
-     "action": "click",
-     "selector": "id=menu_toggle_checkboxes"
-    },
-    {
-     "action": "wait",
-     "selector": "id=import_check_0,checked=false"
-    }
-   ],
-   "given": "seed",
-   "feature": "import-entries-from-a-file-or-a-scan",
-   "parts": [
-    "menu:menu_import_entries/toggle_checkboxes"
-   ]
-  },
-  {
-   "id": "F32",
-   "screen": "ImportEntries",
-   "description": "Importing the selected accounts adds them to the vault and returns to the list.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=import_fab",
-     "expect": "id=page_EntryList"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_row_6"
-    },
-    {
-     "action": "wait",
-     "selector": "text*=Boeing"
-    }
-   ],
-   "given": "seed",
-   "feature": "import-entries-from-a-file-or-a-scan"
-  },
-  {
-   "id": "F33",
-   "screen": "ImportEntries",
-   "description": "The menu's Wipe vault contents makes the import ask first (the vault's entries go), and the vault then holds only what the import brought in.",
-   "steps": [
-    {
-     "action": "click",
-     "selector": "id=import_menu"
-    },
-    {
-     "action": "wait",
-     "selector": "id=menu_toggle_checkboxes"
-    },
-    {
-     "action": "click",
-     "selector": "id=menu_toggle_checkboxes"
-    },
-    {
-     "action": "click",
-     "selector": "id=import_menu"
-    },
-    {
-     "action": "wait",
-     "selector": "id=menu_wipe_vault"
-    },
-    {
-     "action": "click",
-     "selector": "id=menu_wipe_vault"
-    },
-    {
-     "action": "click",
-     "selector": "id=import_fab"
-    },
-    {
-     "action": "wait",
-     "selector": "id=wipe_dialog"
-    },
-    {
-     "action": "wait",
-     "selector": "text=Wipe vault contents"
-    },
-    {
-     "action": "wait",
-     "selector": "id=wipe_confirm,enabled=false"
-    },
-    {
-     "action": "click",
-     "selector": "id=wipe_wipe"
-    },
-    {
-     "action": "click",
-     "selector": "id=wipe_confirm",
-     "expect": "id=page_EntryList"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_row_6"
-    },
-    {
-     "action": "wait",
-     "selector": "text*=Boeing"
-    },
-    {
-     "action": "wait",
-     "selector": "id=entry_row_7",
-     "gone": true
-    }
-   ],
-   "given": "seed",
-   "feature": "import-entries-from-a-file-or-a-scan",
-   "parts": [
-    "menu:menu_import_entries/toggle_wipe_vault"
-   ],
-   "note": "the seed's seven accounts and the file's are the same seven, so the wipe shows as the list holding seven rows and no eighth"
-  },
-  {
-   "id": "F34",
-   "screen": "Backups",
-   "description": "The reminder on the list opens the backups settings, which hold the automatic backup switch, the reminder, the strategy, the location, the trigger and the number of versions.",
-   "steps": [
-    {
-     "action": "wait",
-     "selector": "id=backups_auto_toggle",
-     "shows": "s17"
-    },
-    {
-     "action": "wait",
-     "selector": "id=backup_reminder_toggle"
-    },
-    {
-     "action": "click",
-     "selector": "id=backups_auto_toggle"
-    },
-    {
-     "action": "wait",
-     "selector": "id=strategy_dialog"
-    },
-    {
-     "action": "click",
-     "selector": "id=strategy_ok"
-    },
-    {
-     "action": "wait",
-     "selector": "text=My phone"
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back",
-     "waitMs": 800
-    },
-    {
-     "action": "wait",
-     "selector": "id=backups_strategy_value,text=Keep a number of versions"
-    },
-    {
-     "action": "wait",
-     "selector": "id=backups_location"
-    },
-    {
-     "action": "wait",
-     "selector": "id=backups_trigger"
-    },
-    {
-     "action": "wait",
-     "selector": "id=backups_versions"
-    }
-   ],
-   "given": "seed",
-   "feature": "automatic-backups-of-the-vault",
-   "parts": [
-    "setting:Backups",
-    "setting:pref_backups",
-    "setting:pref_backup_reminder",
-    "setting:pref_versioning_strategy",
-    "setting:pref_backups_location",
-    "setting:pref_backups_trigger",
-    "setting:pref_backups_versions",
-    "setting:pref_status_backup_builtin",
-    "doc:README.md#features/automatic-backups-of-the-vault-to-a-location-of"
-   ]
-  },
-  {
-   "id": "F35",
-   "screen": "Backups",
-   "description": "The backup strategy and the number of versions are chosen in the original's dialogs, and the number of versions the screen then shows is the one that was picked.",
-   "steps": [
-    {
-     "action": "wait",
-     "selector": "id=backups_auto_toggle"
-    },
-    {
-     "action": "click",
-     "selector": "id=backups_auto_toggle"
-    },
-    {
-     "action": "wait",
-     "selector": "id=strategy_dialog"
-    },
-    {
-     "action": "click",
-     "selector": "id=strategy_ok"
-    },
-    {
-     "action": "wait",
-     "selector": "text=My phone"
-    },
-    {
-     "action": "keyEvent",
-     "key": "Back",
-     "waitMs": 800
-    },
-    {
-     "action": "wait",
-     "selector": "id=backups_versions"
-    },
-    {
-     "action": "click",
-     "selector": "id=backups_versions"
-    },
-    {
-     "action": "wait",
-     "selector": "id=versions_dialog"
-    },
-    {
-     "action": "click",
-     "selector": "id=versions_3"
-    },
-    {
-     "action": "wait",
-     "selector": "id=backups_versions_value,text=Keep 3 versions of the backup"
-    },
-    {
-     "action": "click",
-     "selector": "id=backups_strategy"
-    },
-    {
-     "action": "wait",
-     "selector": "id=strategy_dialog"
-    },
-    {
-     "action": "click",
-     "selector": "id=strategy_single"
-    },
-    {
-     "action": "wait",
-     "selector": "id=strategy_warning"
-    }
-   ],
-   "given": "seed",
-   "feature": "automatic-backups-of-the-vault",
-   "parts": [
-    "setting:pref_versioning_strategy",
-    "setting:pref_backups_versions"
-   ]
-  },
-  {
-   "id": "F36",
-   "screen": "EntryList",
-   "description": "The reminder on the list says the vault's changes are not backed up, and tapping it opens the dialog the original shows; its Set up backups opens the backups settings.",
-   "steps": [
-    {
-     "action": "wait",
-     "selector": "id=text_error_bar,text=Changes are not backed up"
-    },
-    {
-     "action": "click",
-     "selector": "id=card_error"
-    },
-    {
-     "action": "wait",
-     "selector": "text=Set up backups"
-    },
-    {
-     "action": "click",
-     "selector": "text=Set up backups",
-     "expect": "id=page_Backups"
-    },
-    {
-     "action": "wait",
-     "selector": "id=backups_auto_toggle"
-    }
-   ],
-   "given": "seed",
-   "feature": "automatic-backups-of-the-vault"
-  },
-  {
-   "id": "F37",
-   "screen": "Backups",
-   "description": "The backup the user set up is written where they chose, and Trigger backup runs one again and reports what it did.",
-   "steps": [
-    {
-     "action": "wait",
-     "selector": "id=backups_auto_toggle"
-    },
-    {
-     "action": "click",
-     "selector": "id=backups_auto_toggle"
-    },
-    {
-     "action": "wait",
-     "selector": "id=strategy_dialog"
-    },
-    {
-     "action": "click",
-     "selector": "id=strategy_ok"
-    },
-    {
-     "action": "wait",
-     "selector": "text=My phone"
-    },
-    {
-     "action": "click",
-     "selector": "type=Button[3]"
-    },
-    {
-     "action": "wait",
-     "selector": "id=backups_status,text*=Most recent backup successful"
-    },
-    {
-     "action": "click",
-     "selector": "id=backups_trigger"
-    },
-    {
-     "action": "wait",
-     "selector": "id=backups_status,text*=Most recent backup successful"
-    },
-    {
-     "action": "wait",
-     "selector": "id=backups_location"
-    }
-   ],
-   "given": "seed",
-   "feature": "automatic-backups-of-the-vault",
-   "parts": [
-    "setting:pref_backups_trigger",
-    "setting:pref_backups_location",
-    "doc:README.md#features/automatic-backups-of-the-vault-to-a-location-of"
-   ],
-   "note": "the status row is the original's own report of the last backup; the file it wrote was also checked by hand (a 4.9 KB aegis-backup-<stamp>.json appeared in the phone's Documents/Download)"
-  }
- ],
- "seed": {
-  "description": "the test vault: password `test`, and the 7 accounts of the original's aegis_plain.json (three TOTP, three HOTP, one Steam)",
-  "steps": [
-   {
-    "action": "click",
-    "selector": "id=intro_next"
-   },
-   {
-    "action": "click",
-    "selector": "id=security_password"
-   },
-   {
-    "action": "click",
-    "selector": "id=intro_next"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=intro_password",
-    "text": "test"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=intro_password_confirm",
-    "text": "test"
-   },
-   {
-    "action": "click",
-    "selector": "id=intro_next"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_manual"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_issuer",
-    "text": "Deno"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_name",
-    "text": "Mason"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_secret",
-    "text": "4SJHB4GSD43FZBAI7C2HLRJGPQ"
-   },
-   {
-    "action": "click",
-    "selector": "id=save_entry"
-   },
-   {
-    "action": "wait",
-    "selector": "id=entry_row_0"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_manual"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_issuer",
-    "text": "SPDX"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_name",
-    "text": "James"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_secret",
-    "text": "5OM4WOOGPLQEF6UGN3CPEOOLWU"
-   },
-   {
-    "action": "click",
-    "selector": "id=advanced_toggle"
-   },
-   {
-    "action": "click",
-    "selector": "id=entry_algo"
-   },
-   {
-    "action": "click",
-    "selector": "id=algo_sha256"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_digits",
-    "text": "7",
-    "clear": true
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_period",
-    "text": "20",
-    "clear": true
-   },
-   {
-    "action": "click",
-    "selector": "id=save_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_manual"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_issuer",
-    "text": "Airbnb"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_name",
-    "text": "Elijah"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_secret",
-    "text": "7ELGJSGXNCCTV3O6LKJWYFV2RA"
-   },
-   {
-    "action": "click",
-    "selector": "id=advanced_toggle"
-   },
-   {
-    "action": "click",
-    "selector": "id=entry_algo"
-   },
-   {
-    "action": "click",
-    "selector": "id=algo_sha512"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_digits",
-    "text": "8",
-    "clear": true
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_period",
-    "text": "50",
-    "clear": true
-   },
-   {
-    "action": "click",
-    "selector": "id=save_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_manual"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_issuer",
-    "text": "Issuu"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_name",
-    "text": "James"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_secret",
-    "text": "YOOMIXWS5GN6RTBPUFFWKTW5M4"
-   },
-   {
-    "action": "click",
-    "selector": "id=advanced_toggle"
-   },
-   {
-    "action": "click",
-    "selector": "id=entry_type"
-   },
-   {
-    "action": "click",
-    "selector": "id=type_hotp"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_counter",
-    "text": "1",
-    "clear": true
-   },
-   {
-    "action": "click",
-    "selector": "id=save_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_manual"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_issuer",
-    "text": "Air Canada"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_name",
-    "text": "Benjamin"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_secret",
-    "text": "KUVJJOM753IHTNDSZVCNKL7GII"
-   },
-   {
-    "action": "click",
-    "selector": "id=advanced_toggle"
-   },
-   {
-    "action": "click",
-    "selector": "id=entry_type"
-   },
-   {
-    "action": "click",
-    "selector": "id=type_hotp"
-   },
-   {
-    "action": "click",
-    "selector": "id=entry_algo"
-   },
-   {
-    "action": "click",
-    "selector": "id=algo_sha256"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_digits",
-    "text": "7",
-    "clear": true
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_counter",
-    "text": "50",
-    "clear": true
-   },
-   {
-    "action": "click",
-    "selector": "id=save_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_manual"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_issuer",
-    "text": "WWE"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_name",
-    "text": "Mason"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_secret",
-    "text": "5VAML3X35THCEBVRLV24CGBKOY"
-   },
-   {
-    "action": "click",
-    "selector": "id=advanced_toggle"
-   },
-   {
-    "action": "click",
-    "selector": "id=entry_type"
-   },
-   {
-    "action": "click",
-    "selector": "id=type_hotp"
-   },
-   {
-    "action": "click",
-    "selector": "id=entry_algo"
-   },
-   {
-    "action": "click",
-    "selector": "id=algo_sha512"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_digits",
-    "text": "8",
-    "clear": true
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_counter",
-    "text": "10300",
-    "clear": true
-   },
-   {
-    "action": "click",
-    "selector": "id=save_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_entry"
-   },
-   {
-    "action": "click",
-    "selector": "id=add_manual"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_issuer",
-    "text": "Boeing"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_name",
-    "text": "Sophia"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_secret",
-    "text": "JRZCL47CMXVOQMNPZR2F7J4RGI"
-   },
-   {
-    "action": "click",
-    "selector": "id=advanced_toggle"
-   },
-   {
-    "action": "click",
-    "selector": "id=entry_type"
-   },
-   {
-    "action": "click",
-    "selector": "id=type_steam"
-   },
-   {
-    "action": "inputText",
-    "selector": "id=entry_digits",
-    "text": "5",
-    "clear": true
-   },
-   {
-    "action": "click",
-    "selector": "id=save_entry"
-   },
-   {
-    "action": "wait",
-    "selector": "id=entry_row_6",
-    "shows": "s06"
-   }
   ],
-  "opens": "Unlock"
- },
- "design": {
-  "look": {
-   "type": {
-    "display": 24,
-    "title": 20,
-    "subtitle": 18,
-    "body": 16,
-    "secondary": 14,
-    "caption": 13
-   },
-   "space": {
-    "l": 16
-   },
-   "radius": {
-    "m": 4
-   },
-   "size": {
-    "icon": 24
-   }
-  }
- },
- "permissions": [
-  {
-   "name": "ohos.permission.FILE_ACCESS_PERSIST",
-   "reason": "to keep access to the folder or file the vault's backups are written to"
-  }
- ]
+  "routes": [
+    {
+      "from": "Intro",
+      "to": "EntryList",
+      "trigger": "id=intro_next",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "click",
+          "selector": "id=security_password"
+        },
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password",
+          "text": "test"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password_confirm",
+          "text": "test"
+        }
+      ]
+    },
+    {
+      "from": "EntryList",
+      "to": "Unlock",
+      "trigger": "id=lock_action",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=menu_button"
+        }
+      ]
+    },
+    {
+      "from": "Unlock",
+      "to": "EntryList",
+      "trigger": "id=unlock_submit",
+      "setup": [
+        {
+          "action": "inputText",
+          "selector": "id=unlock_password",
+          "text": "test"
+        }
+      ]
+    },
+    {
+      "from": "EntryList",
+      "to": "EntryEditor",
+      "trigger": "id=add_manual",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=add_entry"
+        }
+      ]
+    },
+    {
+      "from": "EntryList",
+      "to": "Settings",
+      "trigger": "id=settings_action",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=menu_button"
+        }
+      ],
+      "given": "seed"
+    },
+    {
+      "from": "Settings",
+      "to": "Backups",
+      "trigger": "id=settings_backups",
+      "given": "seed"
+    },
+    {
+      "from": "Settings",
+      "to": "ImportExport",
+      "trigger": "id=settings_import_export",
+      "given": "seed"
+    },
+    {
+      "from": "EntryList",
+      "to": "Backups",
+      "trigger": "text=Set up backups",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=card_error"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Changes are not backed up"
+        }
+      ],
+      "given": "seed",
+      "param": "the title the screen shows; the original leaves it as 'Settings' on this path"
+    },
+    {
+      "from": "ImportExport",
+      "to": "ImportEntries",
+      "trigger": "text=Done",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=import_action"
+        },
+        {
+          "action": "wait",
+          "selector": "text=My phone"
+        },
+        {
+          "action": "click",
+          "selector": "text=My phone"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Download"
+        },
+        {
+          "action": "click",
+          "selector": "text=Download"
+        },
+        {
+          "action": "wait",
+          "selector": "text=aegis_plain.json"
+        },
+        {
+          "action": "click",
+          "selector": "text=aegis_plain.json"
+        }
+      ],
+      "given": "seed"
+    },
+    {
+      "from": "Settings",
+      "to": "Appearance",
+      "trigger": "id=settings_appearance",
+      "given": "seed"
+    },
+    {
+      "from": "Appearance",
+      "to": "GroupManager",
+      "trigger": "id=appearance_edit_groups",
+      "given": "seed"
+    },
+    {
+      "from": "EntryList",
+      "to": "Scanner",
+      "trigger": "id=add_scan",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=add_entry"
+        }
+      ],
+      "given": "seed"
+    },
+    {
+      "from": "EntryList",
+      "to": "AssignIcons",
+      "trigger": "id=action_assign_icons",
+      "setup": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_menu"
+        }
+      ],
+      "given": "seed"
+    },
+    {
+      "from": "EntryList",
+      "to": "TransferEntries",
+      "trigger": "id=action_transfer",
+      "setup": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_row_1"
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_row_2"
+        }
+      ],
+      "given": "seed"
+    },
+    {
+      "from": "ImportExport",
+      "to": "TransferEntries",
+      "trigger": "id=google_auth_export",
+      "given": "seed"
+    }
+  ],
+  "entities": [],
+  "fPoints": [
+    {
+      "id": "F1",
+      "screen": "Unlock",
+      "description": "The vault unlocks with its password and the entry list appears.",
+      "steps": [
+        {
+          "action": "inputText",
+          "selector": "id=unlock_password",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=unlock_submit",
+          "expect": "id=entry_list"
+        }
+      ],
+      "given": "seed",
+      "trajectory": "s21",
+      "feature": "unlock-the-vault-with-a-password-and-lock-it-again",
+      "parts": [
+        "setting:pref_password"
+      ]
+    },
+    {
+      "id": "F2",
+      "screen": "EntryList",
+      "description": "The list shows every account with a one-time code and its issuer and name.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_code_0"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_row_6"
+        },
+        {
+          "action": "wait",
+          "selector": "text*=Boeing"
+        },
+        {
+          "action": "wait",
+          "selector": "text*=Deno"
+        }
+      ],
+      "given": "seed",
+      "trajectory": "s06",
+      "feature": "the-entry-list-and-one-time-codes"
+    },
+    {
+      "id": "F3",
+      "screen": "EntryList",
+      "description": "Tapping an account copies its code and a message says so.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=entry_row_0",
+          "expect": "text*=Copied"
+        }
+      ],
+      "given": "seed",
+      "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
+      "parts": [
+        "menu:menu_action_mode/action_copy"
+      ]
+    },
+    {
+      "id": "F4",
+      "screen": "EntryList",
+      "description": "A new account added by hand appears in the list with its issuer.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_entry"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_manual"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_issuer",
+          "text": "Example"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_name",
+          "text": "alice"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_secret",
+          "text": "JBSWY3DPEHPK3PXP"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_entry",
+          "expect": "text*=Example"
+        }
+      ],
+      "given": "seed",
+      "trajectory": "s21",
+      "feature": "add-or-edit-an-entry-by-hand",
+      "parts": [
+        "menu:menu_edit/action_save"
+      ]
+    },
+    {
+      "id": "F5",
+      "screen": "EntryList",
+      "description": "An account's issuer and name can be edited and the change shows in the list.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_name",
+          "text": "Renamed",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_entry",
+          "expect": "text*=Renamed"
+        }
+      ],
+      "given": "seed",
+      "trajectory": "s21",
+      "feature": "add-or-edit-an-entry-by-hand",
+      "parts": [
+        "menu:menu_action_mode/action_edit"
+      ]
+    },
+    {
+      "id": "F6",
+      "screen": "EntryList",
+      "description": "Selecting an account and deleting it removes it from the list after a confirmation.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_delete"
+        },
+        {
+          "action": "click",
+          "selector": "text=Delete"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_row_0",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
+      "parts": [
+        "menu:menu_action_mode/action_delete"
+      ]
+    },
+    {
+      "id": "F7",
+      "screen": "EntryList",
+      "description": "Select-all marks every account in the list.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0",
+          "expect": "id=selection_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_menu",
+          "expect": "id=action_select_all"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_select_all",
+          "expect": "id=selection_count"
+        },
+        {
+          "action": "wait",
+          "selector": "id=selection_count"
+        }
+      ],
+      "given": "seed",
+      "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
+      "parts": [
+        "menu:menu_action_mode/action_select_all"
+      ]
+    },
+    {
+      "id": "F8",
+      "screen": "EntryList",
+      "description": "An account can be marked a favourite.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_favorite"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_fav_0"
+        }
+      ],
+      "given": "seed",
+      "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete",
+      "parts": [
+        "menu:menu_action_mode/action_toggle_favorite"
+      ]
+    },
+    {
+      "id": "F9",
+      "screen": "Intro",
+      "description": "The intro wizard sets a password and lands on an empty entry list.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "click",
+          "selector": "id=security_password"
+        },
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password",
+          "text": "test"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password_confirm",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=intro_next",
+          "expect": "id=empty_state"
+        }
+      ],
+      "feature": "first-run-setup-the-intro-wizard"
+    },
+    {
+      "id": "F10",
+      "screen": "EntryList",
+      "description": "The list survives a restart: an added account is still there after the app is closed and opened again.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_entry"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_manual"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_issuer",
+          "text": "Persist"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_name",
+          "text": "bob"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_secret",
+          "text": "JBSWY3DPEHPK3PXP"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_entry",
+          "expect": "text*=Persist"
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=unlock_password",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=unlock_submit"
+        },
+        {
+          "action": "wait",
+          "selector": "text*=Persist"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-entry-list-and-one-time-codes"
+    },
+    {
+      "id": "F11",
+      "screen": "EntryList",
+      "description": "Locking the vault from the list returns to the unlock screen.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=menu_button"
+        },
+        {
+          "action": "click",
+          "selector": "id=lock_action",
+          "expect": "id=unlock_password"
+        }
+      ],
+      "given": "seed",
+      "trajectory": "s11",
+      "feature": "unlock-the-vault-with-a-password-and-lock-it-again",
+      "parts": [
+        "menu:menu_main/action_lock"
+      ]
+    },
+    {
+      "id": "F12",
+      "screen": "EntryList",
+      "description": "Back on the entry list leaves the app: the intro and the lock screen do not come back.",
+      "steps": [
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 1500
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Unlock",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "the-entry-list-and-one-time-codes"
+    },
+    {
+      "id": "F13",
+      "screen": "Intro",
+      "description": "After the wizard, Back does not bring the intro or the lock screen back.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "click",
+          "selector": "id=security_password"
+        },
+        {
+          "action": "click",
+          "selector": "id=intro_next"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password",
+          "text": "test"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=intro_password_confirm",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=intro_next",
+          "expect": "id=empty_state"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 1500
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Unlock",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList",
+          "gone": true
+        }
+      ],
+      "feature": "first-run-setup-the-intro-wizard"
+    },
+    {
+      "id": "F14",
+      "screen": "EntryList",
+      "description": "Back leaves the selection before it leaves the list.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "wait",
+          "selector": "id=selection_count"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList"
+        },
+        {
+          "action": "wait",
+          "selector": "id=menu_button"
+        },
+        {
+          "action": "wait",
+          "selector": "id=selection_count",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "entry-actions-on-the-list-copy-favourite-select-all-delete"
+    },
+    {
+      "id": "F15",
+      "screen": "EntryEditor",
+      "description": "Back from the editor returns to the list and what was changed there is not saved.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=advanced_toggle"
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_type"
+        },
+        {
+          "action": "click",
+          "selector": "id=type_hotp"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_refresh_0",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "add-or-edit-an-entry-by-hand"
+    },
+    {
+      "id": "F16",
+      "screen": "Unlock",
+      "description": "Back on the lock screen leaves the app.",
+      "steps": [
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 1500
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Unlock",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "unlock-the-vault-with-a-password-and-lock-it-again"
+    },
+    {
+      "id": "F17",
+      "screen": "EntryEditor",
+      "description": "A secret the original refuses is refused with the original's message and Save stays off.",
+      "steps": [
+        {
+          "action": "inputText",
+          "selector": "id=entry_secret",
+          "text": "MZX"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_secret_error"
+        },
+        {
+          "action": "wait",
+          "selector": "id=save_entry,enabled=false"
+        }
+      ],
+      "given": "seed",
+      "feature": "add-or-edit-an-entry-by-hand"
+    },
+    {
+      "id": "F18",
+      "screen": "Unlock",
+      "description": "The unlock derives its key natively and is over in under a second.",
+      "steps": [
+        {
+          "action": "inputText",
+          "selector": "id=unlock_password",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=unlock_submit",
+          "expect": "id=entry_list",
+          "observe": {
+            "with": "log",
+            "pattern": "scrypt took [0-9]{1,3} ms",
+            "expect": "appears",
+            "withinMs": 8000
+          }
+        }
+      ],
+      "given": "seed",
+      "feature": "unlock-the-vault-with-a-password-and-lock-it-again"
+    },
+    {
+      "id": "F19",
+      "screen": "EntryList",
+      "description": "Closing the list menu leaves the list as it was: nothing of the menu stays on screen.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=menu_button"
+        },
+        {
+          "action": "wait",
+          "selector": "id=lock_action"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 600,
+          "observe": {
+            "with": "frames",
+            "selector": "id=text_error_bar",
+            "expect": "stays",
+            "forMs": 2500,
+            "samples": 4
+          }
+        },
+        {
+          "action": "wait",
+          "selector": "id=lock_action",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-entry-list-and-one-time-codes",
+      "note": "the frames of the reminder bar hold still once the menu is gone; a menu shadow over it would move them"
+    },
+    {
+      "id": "F20",
+      "screen": "EntryList",
+      "description": "Reset usage count sets the entry usage back to zero.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=entry_row_0",
+          "expect": "text*=Copied"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryEditor"
+        },
+        {
+          "action": "click",
+          "selector": "id=advanced_toggle"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_usage_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=editor_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=reset_usage_count"
+        },
+        {
+          "action": "click",
+          "selector": "text=Yes"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_usage_count,text=0"
+        }
+      ],
+      "given": "seed",
+      "feature": "add-or-edit-an-entry-by-hand",
+      "parts": [
+        "menu:menu_edit/action_reset_usage_count"
+      ]
+    },
+    {
+      "id": "F21",
+      "screen": "EntryList",
+      "description": "Delete in the editor's menu removes the entry from the list.",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryEditor"
+        },
+        {
+          "action": "click",
+          "selector": "id=editor_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=delete_entry"
+        },
+        {
+          "action": "click",
+          "selector": "text=Delete"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList"
+        },
+        {
+          "action": "wait",
+          "selector": "text*=Deno",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "add-or-edit-an-entry-by-hand",
+      "parts": [
+        "menu:menu_edit/action_delete"
+      ]
+    },
+    {
+      "id": "F22",
+      "screen": "EntryList",
+      "description": "The list generates the standard algorithms: the seed holds a TOTP, a HOTP and a Steam entry, a TOTP window moves and a HOTP moves on when its counter does.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=entry_code_0"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_code_3"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_code_6"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_row_0",
+          "observe": {
+            "with": "frames",
+            "selector": "id=entry_row_0",
+            "expect": "changes",
+            "forMs": 2500,
+            "samples": 3
+          }
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_row_3",
+          "expect": "id=entry_code_3,text=178 033"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-entry-list-and-one-time-codes",
+      "parts": [
+        "doc:README.md#features/supports-industry-standard-algorithms"
+      ],
+      "note": "entry_code_0/3/6 are the seed's TOTP, HOTP and Steam entries; the TOTP row's window moves every second and the HOTP's code changes to the next counter when it is copied."
+    },
+    {
+      "id": "F23",
+      "screen": "EntryList",
+      "description": "The list's menu opens the settings screen.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=menu_button"
+        },
+        {
+          "action": "click",
+          "selector": "id=settings_action",
+          "expect": "id=page_Settings"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-settings-screen-and-its-categories",
+      "parts": [
+        "menu:menu_main/action_settings"
+      ]
+    },
+    {
+      "id": "F24",
+      "screen": "Settings",
+      "description": "The settings screen lists its categories and opens one; Back returns to the list.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=settings_backups"
+        },
+        {
+          "action": "click",
+          "selector": "id=settings_import_export",
+          "expect": "id=page_ImportExport"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Settings"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_EntryList"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_Settings",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "the-settings-screen-and-its-categories"
+    },
+    {
+      "id": "F25",
+      "screen": "Settings",
+      "description": "Import & Export opens from the settings screen and holds the vault's import and export actions.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=settings_import_export",
+          "expect": "id=page_ImportExport"
+        },
+        {
+          "action": "wait",
+          "selector": "id=import_action"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Import from file"
+        },
+        {
+          "action": "wait",
+          "selector": "id=export_action"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Export"
+        }
+      ],
+      "given": "seed",
+      "feature": "the-import-export-settings-screen",
+      "parts": [
+        "setting:Import & Export"
+      ]
+    },
+    {
+      "id": "F26",
+      "screen": "ImportExport",
+      "description": "Export opens the original's dialog: the Aegis format is chosen and encryption is on, so OK is ready; choosing the text file turns encryption off and asks for the plain-export warning to be accepted before OK can be used again.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=export_action",
+          "expect": "id=export_dialog"
+        },
+        {
+          "action": "wait",
+          "selector": "id=export_format,text=Aegis (.JSON)"
+        },
+        {
+          "action": "wait",
+          "selector": "id=export_encrypt,checked=true"
+        },
+        {
+          "action": "wait",
+          "selector": "id=export_ok,enabled=true"
+        },
+        {
+          "action": "click",
+          "selector": "id=export_format"
+        },
+        {
+          "action": "click",
+          "selector": "id=format_google_auth"
+        },
+        {
+          "action": "wait",
+          "selector": "id=export_warning"
+        },
+        {
+          "action": "wait",
+          "selector": "id=export_ok,enabled=false"
+        },
+        {
+          "action": "click",
+          "selector": "id=export_accept"
+        },
+        {
+          "action": "wait",
+          "selector": "id=export_ok,enabled=true"
+        },
+        {
+          "action": "click",
+          "selector": "id=export_cancel"
+        },
+        {
+          "action": "wait",
+          "selector": "id=export_dialog",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "export-the-vault-plain-or-encrypted-aegis-or-google-authenti",
+      "parts": [
+        "setting:pref_export"
+      ]
+    },
+    {
+      "id": "F27",
+      "screen": "ImportExport",
+      "description": "Exporting the vault as a Google Authenticator text file writes the file the user picks, and the list then warns that the vault was exported in plain text.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=export_action",
+          "expect": "id=export_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=export_format"
+        },
+        {
+          "action": "click",
+          "selector": "id=format_google_auth"
+        },
+        {
+          "action": "click",
+          "selector": "id=export_accept"
+        },
+        {
+          "action": "click",
+          "selector": "id=export_ok"
+        },
+        {
+          "action": "wait",
+          "selector": "text=My phone"
+        },
+        {
+          "action": "click",
+          "selector": "type=Button[3]"
+        },
+        {
+          "action": "wait",
+          "selector": "id=exported_message"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 600
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 600
+        },
+        {
+          "action": "wait",
+          "selector": "id=card_error"
+        },
+        {
+          "action": "wait",
+          "selector": "id=text_error_bar,text=The vault was recently exported in plain text"
+        }
+      ],
+      "given": "seed",
+      "feature": "export-the-vault-plain-or-encrypted-aegis-or-google-authenti",
+      "parts": [
+        "setting:pref_export",
+        "doc:README.md#features/export-plaintext-or-encrypted",
+        "doc:README.md#features/compatible-with-google-authenticator"
+      ]
+    },
+    {
+      "id": "F28",
+      "screen": "ImportExport",
+      "description": "The Aegis export is encrypted by default: exporting it hides the reminder that the vault's changes are not backed up.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=export_action",
+          "expect": "id=export_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=export_ok"
+        },
+        {
+          "action": "wait",
+          "selector": "text=My phone"
+        },
+        {
+          "action": "click",
+          "selector": "type=Button[3]"
+        },
+        {
+          "action": "wait",
+          "selector": "id=exported_message"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 600
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 600
+        },
+        {
+          "action": "wait",
+          "selector": "id=card_error",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "export-the-vault-plain-or-encrypted-aegis-or-google-authenti",
+      "parts": [
+        "setting:pref_export",
+        "doc:README.md#features/export-plaintext-or-encrypted"
+      ]
+    },
+    {
+      "id": "F29",
+      "screen": "ImportExport",
+      "description": "Importing the original's plain vault file opens the import screen with its seven accounts.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=import_action"
+        },
+        {
+          "action": "wait",
+          "selector": "text=My phone"
+        },
+        {
+          "action": "click",
+          "selector": "text=My phone"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Download"
+        },
+        {
+          "action": "click",
+          "selector": "text=Download"
+        },
+        {
+          "action": "wait",
+          "selector": "text=aegis_plain.json"
+        },
+        {
+          "action": "click",
+          "selector": "text=aegis_plain.json"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Done"
+        },
+        {
+          "action": "click",
+          "selector": "text=Done"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_ImportEntries"
+        },
+        {
+          "action": "wait",
+          "selector": "id=import_row_6"
+        }
+      ],
+      "given": "seed",
+      "feature": "import-an-aegis-vault-plain-or-encrypted",
+      "parts": [
+        "setting:pref_import"
+      ]
+    },
+    {
+      "id": "F30",
+      "screen": "ImportExport",
+      "description": "Importing an encrypted vault asks for its password and opens the import screen once it is right.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=import_action"
+        },
+        {
+          "action": "wait",
+          "selector": "text=My phone"
+        },
+        {
+          "action": "click",
+          "selector": "text=My phone"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Download"
+        },
+        {
+          "action": "click",
+          "selector": "text=Download"
+        },
+        {
+          "action": "wait",
+          "selector": "text=aegis_encrypted.json"
+        },
+        {
+          "action": "click",
+          "selector": "text=aegis_encrypted.json"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Done"
+        },
+        {
+          "action": "click",
+          "selector": "text=Done"
+        },
+        {
+          "action": "wait",
+          "selector": "id=import_password"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=import_password",
+          "text": "test"
+        },
+        {
+          "action": "click",
+          "selector": "id=import_unlock",
+          "expect": "id=page_ImportEntries"
+        },
+        {
+          "action": "wait",
+          "selector": "id=import_row_6"
+        }
+      ],
+      "given": "seed",
+      "feature": "import-an-aegis-vault-plain-or-encrypted",
+      "parts": [
+        "setting:pref_import"
+      ]
+    },
+    {
+      "id": "F31",
+      "screen": "ImportEntries",
+      "description": "The import screen lists the decoded accounts with a checkbox each, and the menu's Toggle checkboxes checks them all and then none.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=import_row_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=import_menu"
+        },
+        {
+          "action": "wait",
+          "selector": "id=menu_toggle_checkboxes"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_toggle_checkboxes",
+          "expect": "id=import_check_0,checked=true"
+        },
+        {
+          "action": "click",
+          "selector": "id=import_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_toggle_checkboxes"
+        },
+        {
+          "action": "wait",
+          "selector": "id=import_check_0,checked=false"
+        }
+      ],
+      "given": "seed",
+      "feature": "import-entries-from-a-file-or-a-scan",
+      "parts": [
+        "menu:menu_import_entries/toggle_checkboxes"
+      ]
+    },
+    {
+      "id": "F32",
+      "screen": "ImportEntries",
+      "description": "Importing the selected accounts adds them to the vault and returns to the list.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=import_fab",
+          "expect": "id=page_EntryList"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_row_6"
+        },
+        {
+          "action": "wait",
+          "selector": "text*=Boeing"
+        }
+      ],
+      "given": "seed",
+      "feature": "import-entries-from-a-file-or-a-scan"
+    },
+    {
+      "id": "F33",
+      "screen": "ImportEntries",
+      "description": "The menu's Wipe vault contents makes the import ask first (the vault's entries go), and the vault then holds only what the import brought in.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=import_menu"
+        },
+        {
+          "action": "wait",
+          "selector": "id=menu_toggle_checkboxes"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_toggle_checkboxes"
+        },
+        {
+          "action": "click",
+          "selector": "id=import_menu"
+        },
+        {
+          "action": "wait",
+          "selector": "id=menu_wipe_vault"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_wipe_vault"
+        },
+        {
+          "action": "click",
+          "selector": "id=import_fab"
+        },
+        {
+          "action": "wait",
+          "selector": "id=wipe_dialog"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Wipe vault contents"
+        },
+        {
+          "action": "wait",
+          "selector": "id=wipe_confirm,enabled=false"
+        },
+        {
+          "action": "click",
+          "selector": "id=wipe_wipe"
+        },
+        {
+          "action": "click",
+          "selector": "id=wipe_confirm",
+          "expect": "id=page_EntryList"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_row_6"
+        },
+        {
+          "action": "wait",
+          "selector": "text*=Boeing"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_row_7",
+          "gone": true
+        }
+      ],
+      "given": "seed",
+      "feature": "import-entries-from-a-file-or-a-scan",
+      "parts": [
+        "menu:menu_import_entries/toggle_wipe_vault"
+      ],
+      "note": "the seed's seven accounts and the file's are the same seven, so the wipe shows as the list holding seven rows and no eighth"
+    },
+    {
+      "id": "F34",
+      "screen": "Backups",
+      "description": "The reminder on the list opens the backups settings, which hold the automatic backup switch, the reminder, the strategy, the location, the trigger and the number of versions.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=backups_auto_toggle",
+          "shows": "s17"
+        },
+        {
+          "action": "wait",
+          "selector": "id=backup_reminder_toggle"
+        },
+        {
+          "action": "click",
+          "selector": "id=backups_auto_toggle"
+        },
+        {
+          "action": "wait",
+          "selector": "id=strategy_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=strategy_ok"
+        },
+        {
+          "action": "wait",
+          "selector": "text=My phone"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 800
+        },
+        {
+          "action": "wait",
+          "selector": "id=backups_strategy_value,text=Keep a number of versions"
+        },
+        {
+          "action": "wait",
+          "selector": "id=backups_location"
+        },
+        {
+          "action": "wait",
+          "selector": "id=backups_trigger"
+        },
+        {
+          "action": "wait",
+          "selector": "id=backups_versions"
+        }
+      ],
+      "given": "seed",
+      "feature": "automatic-backups-of-the-vault",
+      "parts": [
+        "setting:Backups",
+        "setting:pref_backups",
+        "setting:pref_backup_reminder",
+        "setting:pref_versioning_strategy",
+        "setting:pref_backups_location",
+        "setting:pref_backups_trigger",
+        "setting:pref_backups_versions",
+        "setting:pref_status_backup_builtin",
+        "doc:README.md#features/automatic-backups-of-the-vault-to-a-location-of"
+      ]
+    },
+    {
+      "id": "F35",
+      "screen": "Backups",
+      "description": "The backup strategy and the number of versions are chosen in the original's dialogs, and the number of versions the screen then shows is the one that was picked.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=backups_auto_toggle"
+        },
+        {
+          "action": "click",
+          "selector": "id=backups_auto_toggle"
+        },
+        {
+          "action": "wait",
+          "selector": "id=strategy_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=strategy_ok"
+        },
+        {
+          "action": "wait",
+          "selector": "text=My phone"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "waitMs": 800
+        },
+        {
+          "action": "wait",
+          "selector": "id=backups_versions"
+        },
+        {
+          "action": "click",
+          "selector": "id=backups_versions"
+        },
+        {
+          "action": "wait",
+          "selector": "id=versions_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=versions_3"
+        },
+        {
+          "action": "wait",
+          "selector": "id=backups_versions_value,text=Keep 3 versions of the backup"
+        },
+        {
+          "action": "click",
+          "selector": "id=backups_strategy"
+        },
+        {
+          "action": "wait",
+          "selector": "id=strategy_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=strategy_single"
+        },
+        {
+          "action": "wait",
+          "selector": "id=strategy_warning"
+        }
+      ],
+      "given": "seed",
+      "feature": "automatic-backups-of-the-vault",
+      "parts": [
+        "setting:pref_versioning_strategy",
+        "setting:pref_backups_versions"
+      ]
+    },
+    {
+      "id": "F36",
+      "screen": "EntryList",
+      "description": "The reminder on the list says the vault's changes are not backed up, and tapping it opens the dialog the original shows; its Set up backups opens the backups settings.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=text_error_bar,text=Changes are not backed up"
+        },
+        {
+          "action": "click",
+          "selector": "id=card_error"
+        },
+        {
+          "action": "wait",
+          "selector": "text=Set up backups"
+        },
+        {
+          "action": "click",
+          "selector": "text=Set up backups",
+          "expect": "id=page_Backups"
+        },
+        {
+          "action": "wait",
+          "selector": "id=backups_auto_toggle"
+        }
+      ],
+      "given": "seed",
+      "feature": "automatic-backups-of-the-vault"
+    },
+    {
+      "id": "F37",
+      "screen": "Backups",
+      "description": "The backup the user set up is written where they chose, and Trigger backup runs one again and reports what it did.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=backups_auto_toggle"
+        },
+        {
+          "action": "click",
+          "selector": "id=backups_auto_toggle"
+        },
+        {
+          "action": "wait",
+          "selector": "id=strategy_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=strategy_ok"
+        },
+        {
+          "action": "wait",
+          "selector": "text=My phone"
+        },
+        {
+          "action": "click",
+          "selector": "type=Button[3]"
+        },
+        {
+          "action": "wait",
+          "selector": "id=backups_status,text*=Most recent backup successful"
+        },
+        {
+          "action": "click",
+          "selector": "id=backups_trigger"
+        },
+        {
+          "action": "wait",
+          "selector": "id=backups_status,text*=Most recent backup successful"
+        },
+        {
+          "action": "wait",
+          "selector": "id=backups_location"
+        }
+      ],
+      "given": "seed",
+      "feature": "automatic-backups-of-the-vault",
+      "parts": [
+        "setting:pref_backups_trigger",
+        "setting:pref_backups_location",
+        "doc:README.md#features/automatic-backups-of-the-vault-to-a-location-of"
+      ],
+      "note": "the status row is the original's own report of the last backup; the file it wrote was also checked by hand (a 4.9 KB aegis-backup-<stamp>.json appeared in the phone's Documents/Download)"
+    },
+    {
+      "id": "F38",
+      "screen": "EntryList",
+      "description": "The sort action opens the original's sort menu, and Account (A to Z) puts the accounts in that order.",
+      "feature": "sort-the-entry-list",
+      "parts": [
+        "menu:menu_main/action_sort",
+        "menu:menu_main/menu_sort_alphabetically_name"
+      ],
+      "given": "seed",
+      "trajectory": "s13",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=action_sort",
+          "expect": "id=menu_sort_alphabetically_name"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort_alphabetically_name",
+          "expect": "id=entry_title_0,text*=Air Canada"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "screen": "EntryList",
+      "description": "Account (Z to A) puts the accounts in the reverse order.",
+      "feature": "sort-the-entry-list",
+      "parts": [
+        "menu:menu_main/menu_sort_alphabetically_name_reverse"
+      ],
+      "given": "seed",
+      "trajectory": "s14",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=action_sort",
+          "expect": "id=menu_sort_alphabetically_name_reverse"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort_alphabetically_name_reverse",
+          "expect": "id=entry_title_0,text*=Boeing"
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "screen": "EntryList",
+      "description": "Issuer (A to Z) sorts by the issuer and then by the account name.",
+      "feature": "sort-the-entry-list",
+      "parts": [
+        "menu:menu_main/menu_sort_alphabetically"
+      ],
+      "given": "seed",
+      "trajectory": "s15",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=action_sort",
+          "expect": "id=menu_sort_alphabetically"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort_alphabetically",
+          "expect": "id=entry_title_2,text*=Boeing"
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "screen": "EntryList",
+      "description": "Issuer (Z to A) sorts by the issuer in the reverse order.",
+      "feature": "sort-the-entry-list",
+      "parts": [
+        "menu:menu_main/menu_sort_alphabetically_reverse"
+      ],
+      "given": "seed",
+      "trajectory": "s16",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=action_sort",
+          "expect": "id=menu_sort_alphabetically_reverse"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort_alphabetically_reverse",
+          "expect": "id=entry_title_0,text*=WWE"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "screen": "EntryList",
+      "description": "Custom keeps the vault's own order, and Usage count and Last used lift the account whose code was copied to the top.",
+      "feature": "sort-the-entry-list",
+      "parts": [
+        "menu:menu_main/menu_sort_custom",
+        "menu:menu_main/menu_sort_usage_count",
+        "menu:menu_main/menu_sort_last_used"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=entry_row_6",
+          "expect": "id=copied_snackbar"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_sort",
+          "expect": "id=menu_sort_usage_count"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort_usage_count",
+          "expect": "id=entry_title_0,text*=Boeing"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_sort",
+          "expect": "id=menu_sort_last_used"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort_last_used",
+          "expect": "id=entry_title_0,text*=Boeing"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_sort",
+          "expect": "id=menu_sort_custom"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort_custom",
+          "expect": "id=entry_title_0,text*=Deno"
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "screen": "EntryList",
+      "description": "The search action opens the list's search field.",
+      "feature": "search-entries",
+      "parts": [
+        "menu:menu_main/mi_search"
+      ],
+      "given": "seed",
+      "trajectory": "s07",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=search_button",
+          "expect": "id=search_input"
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "screen": "EntryList",
+      "description": "The search field filters the list by issuer and account name, and closing it brings every account back.",
+      "feature": "search-entries",
+      "parts": [
+        "menu:menu_main/mi_search"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=search_button",
+          "expect": "id=search_input"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=search_input",
+          "text": "Boeing",
+          "expect": "id=entry_title_0,text*=Boeing"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_title_1",
+          "gone": true
+        },
+        {
+          "action": "click",
+          "selector": "id=search_button",
+          "expect": "id=entry_title_1"
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "screen": "EntryList",
+      "description": "An account's Group row says No group, and the group dialog puts it into a new group it names; the list then offers that group as a chip.",
+      "feature": "groups",
+      "parts": [
+        "doc:README.md#features/organization"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0",
+          "expect": "id=action_edit"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit",
+          "expect": "id=entry_group_value"
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_group",
+          "expect": "id=group_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=group_add",
+          "expect": "id=group_name_input"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=group_name_input",
+          "text": "Team"
+        },
+        {
+          "action": "click",
+          "selector": "id=group_name_ok",
+          "expect": "text=Team"
+        },
+        {
+          "action": "click",
+          "selector": "id=group_save",
+          "expect": "id=entry_group_value,text=Team"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_entry",
+          "expect": "id=group_chip_0,text=Team"
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "screen": "EntryList",
+      "description": "A new group with no name is refused and the dialog stays open.",
+      "feature": "groups",
+      "parts": [
+        "doc:README.md#features/organization"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0",
+          "expect": "id=action_edit"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit",
+          "expect": "id=entry_group_value"
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_group",
+          "expect": "id=group_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=group_add",
+          "expect": "id=group_name_input"
+        },
+        {
+          "action": "click",
+          "selector": "id=group_name_ok",
+          "expect": "id=group_name_error"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=group_dialog"
+        }
+      ]
+    },
+    {
+      "id": "F47",
+      "screen": "GroupManager",
+      "description": "A group can be renamed and Save keeps the new name.",
+      "feature": "groups",
+      "parts": [
+        "menu:menu_groups/action_save"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=group_row_0",
+          "expect": "id=group_rename_input"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=group_rename_input",
+          "text": "Home",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=group_rename_ok",
+          "expect": "id=group_name_0,text=Home"
+        },
+        {
+          "action": "click",
+          "selector": "id=groups_menu",
+          "expect": "id=groups_save"
+        },
+        {
+          "action": "click",
+          "selector": "id=groups_save",
+          "expect": "id=appearance_edit_groups"
+        }
+      ]
+    },
+    {
+      "id": "F48",
+      "screen": "GroupManager",
+      "description": "Delete unused groups asks first and then removes the group no account uses.",
+      "feature": "groups",
+      "parts": [
+        "menu:menu_groups/action_delete_unused_groups"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=groups_menu",
+          "expect": "id=groups_delete_unused"
+        },
+        {
+          "action": "click",
+          "selector": "id=groups_delete_unused",
+          "expect": "text*=not assigned to an entry"
+        },
+        {
+          "action": "click",
+          "selector": "text=Yes",
+          "expect": "id=groups_empty"
+        }
+      ]
+    },
+    {
+      "id": "F49",
+      "screen": "GroupManager",
+      "description": "Removing a group asks first, the group goes, and Back with that change asks whether to save it.",
+      "feature": "groups",
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=group_delete_0",
+          "expect": "text=Remove group"
+        },
+        {
+          "action": "click",
+          "selector": "text=Yes",
+          "expect": "id=groups_empty"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "text=Discard changes?"
+        },
+        {
+          "action": "click",
+          "selector": "text=Save",
+          "expect": "id=appearance_edit_groups"
+        }
+      ]
+    },
+    {
+      "id": "F50",
+      "screen": "GroupManager",
+      "description": "Back with nothing changed leaves the group manager at once.",
+      "feature": "groups",
+      "given": "seed",
+      "steps": [
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=appearance_edit_groups"
+        }
+      ]
+    },
+    {
+      "id": "F51",
+      "screen": "EntryList",
+      "description": "Assign to group puts the selected account into a new group named in the dialog.",
+      "feature": "groups",
+      "parts": [
+        "menu:menu_action_mode/action_assign_groups"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0",
+          "expect": "id=selection_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_menu",
+          "expect": "id=action_assign_groups"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_assign_groups",
+          "expect": "id=assign_groups_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=assign_group_new",
+          "expect": "id=assign_group_new_input"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=assign_group_new_input",
+          "text": "Team"
+        },
+        {
+          "action": "click",
+          "selector": "id=assign_groups_ok",
+          "expect": "id=group_chip_0,text=Team"
+        }
+      ]
+    },
+    {
+      "id": "F52",
+      "screen": "EntryList",
+      "description": "The list's group chip filters the list to that group and lets it go again.",
+      "feature": "groups",
+      "parts": [
+        "doc:README.md#features/organization"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0",
+          "expect": "id=selection_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_menu",
+          "expect": "id=action_assign_groups"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_assign_groups",
+          "expect": "id=assign_groups_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=assign_group_new",
+          "expect": "id=assign_group_new_input"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=assign_group_new_input",
+          "text": "Team"
+        },
+        {
+          "action": "click",
+          "selector": "id=assign_groups_ok",
+          "expect": "id=group_chip_0,text=Team"
+        },
+        {
+          "action": "click",
+          "selector": "id=group_chip_0",
+          "expect": "id=entry_title_0,text*=Deno"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_title_1",
+          "gone": true
+        },
+        {
+          "action": "click",
+          "selector": "id=group_chip_0",
+          "expect": "id=entry_title_1"
+        }
+      ]
+    },
+    {
+      "id": "F54",
+      "screen": "EntryList",
+      "description": "Assign icons opens the icon screen with the selected account on it.",
+      "feature": "icons",
+      "parts": [
+        "menu:menu_action_mode/action_assign_icons"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0",
+          "expect": "id=selection_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_menu",
+          "expect": "id=action_assign_icons"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_assign_icons",
+          "expect": "id=assign_icons_list"
+        }
+      ]
+    },
+    {
+      "id": "F55",
+      "screen": "AssignIcons",
+      "description": "An account's icon is picked in the chooser and Save gives it to the account, which the list then shows.",
+      "feature": "icons",
+      "parts": [
+        "menu:menu_assign_icons/action_save"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=assign_row_0",
+          "expect": "id=icon_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=icon_category_0",
+          "expect": "id=icon_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=icon_0",
+          "expect": "id=assign_icon_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=assign_icons_menu",
+          "expect": "id=assign_icons_save"
+        },
+        {
+          "action": "click",
+          "selector": "id=assign_icons_save",
+          "expect": "id=entry_icon_0"
+        }
+      ]
+    },
+    {
+      "id": "F56",
+      "screen": "EntryList",
+      "description": "Edit icon opens the chooser from the editor and the icon it picks is the account's.",
+      "feature": "icons",
+      "parts": [
+        "menu:menu_edit/action_edit_icon"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0",
+          "expect": "id=action_edit"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit",
+          "expect": "id=editor_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=editor_menu",
+          "expect": "id=action_edit_icon"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit_icon",
+          "expect": "id=icon_picker"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=icon_search",
+          "text": "GitHub"
+        },
+        {
+          "action": "click",
+          "selector": "id=icon_0",
+          "expect": "id=editor_icon"
+        }
+      ]
+    },
+    {
+      "id": "F57",
+      "screen": "EntryList",
+      "description": "Restore default icon takes the icon off the account again.",
+      "feature": "icons",
+      "parts": [
+        "menu:menu_edit/action_default_icon"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0",
+          "expect": "id=action_edit"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit",
+          "expect": "id=editor_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=editor_menu",
+          "expect": "id=action_edit_icon"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_edit_icon",
+          "expect": "id=icon_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=icon_0",
+          "expect": "id=editor_icon"
+        },
+        {
+          "action": "click",
+          "selector": "id=editor_menu",
+          "expect": "id=action_default_icon"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_default_icon",
+          "expect": "id=editor_avatar"
+        },
+        {
+          "action": "wait",
+          "selector": "id=editor_icon",
+          "gone": true
+        }
+      ]
+    },
+    {
+      "id": "F58",
+      "screen": "EntryList",
+      "description": "The + menu offers scanning a QR code, scanning an image and entering an account by hand, and the scan opens the scanner.",
+      "feature": "add-an-entry-by-scanning-a-qr-code-camera-or-from-an-image",
+      "parts": [
+        "doc:README.md#features/lots-of-ways-to-add-new-entries"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_entry",
+          "expect": "id=add_scan"
+        },
+        {
+          "action": "wait",
+          "selector": "id=add_scan_image"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_scan",
+          "expect": "id=scanner_camera"
+        }
+      ]
+    },
+    {
+      "id": "F59",
+      "screen": "EntryList",
+      "description": "Scanning an image that holds an otpauth QR code opens the editor with that account in it, and saving adds it.",
+      "feature": "add-an-entry-by-scanning-a-qr-code-camera-or-from-an-image",
+      "parts": [
+        "doc:README.md#features/lots-of-ways-to-add-new-entries"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_entry",
+          "expect": "id=add_scan_image"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_scan_image",
+          "expect": "text=My phone"
+        },
+        {
+          "action": "click",
+          "selector": "text=My phone",
+          "expect": "text=Download"
+        },
+        {
+          "action": "click",
+          "selector": "text=Download",
+          "expect": "text=aegis_qr_deno.png"
+        },
+        {
+          "action": "click",
+          "selector": "text=aegis_qr_deno.png"
+        },
+        {
+          "action": "click",
+          "selector": "text=Done",
+          "expect": "id=entry_issuer"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_entry",
+          "expect": "id=entry_title_7,text*=Deno"
+        }
+      ]
+    },
+    {
+      "id": "F60",
+      "screen": "EntryList",
+      "description": "An image without a QR code is refused with the original's message and nothing is added.",
+      "feature": "add-an-entry-by-scanning-a-qr-code-camera-or-from-an-image",
+      "parts": [
+        "doc:README.md#features/lots-of-ways-to-add-new-entries"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_entry",
+          "expect": "id=add_scan_image"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_scan_image",
+          "expect": "text=My phone"
+        },
+        {
+          "action": "click",
+          "selector": "text=My phone",
+          "expect": "text=Download"
+        },
+        {
+          "action": "click",
+          "selector": "text=Download",
+          "expect": "text=aegis_qr_empty.png"
+        },
+        {
+          "action": "click",
+          "selector": "text=aegis_qr_empty.png"
+        },
+        {
+          "action": "click",
+          "selector": "text=Done",
+          "expect": "text*=Unable to read and process QR code"
+        },
+        {
+          "action": "click",
+          "selector": "text=OK",
+          "expect": "id=entry_title_6"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_title_7",
+          "gone": true
+        }
+      ]
+    },
+    {
+      "id": "F61",
+      "screen": "Scanner",
+      "description": "Back on the scanner returns to the list.",
+      "feature": "add-an-entry-by-scanning-a-qr-code-camera-or-from-an-image",
+      "given": "seed",
+      "steps": [
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=add_entry"
+        }
+      ]
+    },
+    {
+      "id": "F62",
+      "screen": "EntryList",
+      "description": "Transfer in the selection menu opens the transfer screen with the accounts' QR codes on it.",
+      "feature": "transfer-entries-between-devices-by-qr-code",
+      "parts": [
+        "menu:menu_action_mode/action_share_qr"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "longClick",
+          "selector": "id=entry_row_0",
+          "expect": "id=action_transfer"
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_row_1"
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_row_2"
+        },
+        {
+          "action": "click",
+          "selector": "id=action_transfer",
+          "expect": "id=transfer_count,text*=1 / 3"
+        },
+        {
+          "action": "click",
+          "selector": "id=transfer_qr",
+          "expect": "id=transfer_qr",
+          "observe": [
+            {
+              "with": "frames",
+              "selector": "id=transfer_qr",
+              "expect": "not-blank"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F63",
+      "screen": "TransferEntries",
+      "description": "Next and Previous walk the accounts of the transfer and the count follows them.",
+      "feature": "transfer-entries-between-devices-by-qr-code",
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=transfer_next",
+          "expect": "id=transfer_count,text*=2 / 3"
+        },
+        {
+          "action": "click",
+          "selector": "id=transfer_next",
+          "expect": "id=transfer_count,text*=3 / 3"
+        },
+        {
+          "action": "click",
+          "selector": "id=transfer_previous",
+          "expect": "id=transfer_count,text*=2 / 3"
+        }
+      ]
+    },
+    {
+      "id": "F64",
+      "screen": "TransferEntries",
+      "description": "Copy puts the shown account's otpauth URI on the clipboard.",
+      "feature": "transfer-entries-between-devices-by-qr-code",
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=transfer_copy",
+          "expect": "id=transfer_copy",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "uri copied",
+              "expect": "appears"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F65",
+      "screen": "ImportExport",
+      "description": "The Export for Google Authenticator row opens the transfer screen with the batch QR code.",
+      "feature": "export-the-vault-plain-or-encrypted-aegis-or-google-authenti",
+      "parts": [
+        "setting:pref_google_auth_style_export"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=google_auth_export",
+          "expect": "id=transfer_qr"
+        }
+      ]
+    },
+    {
+      "id": "F66",
+      "screen": "AssignIcons",
+      "description": "The chooser's search narrows the pack to the icons that match it.",
+      "feature": "icons",
+      "parts": [
+        "menu:menu_assign_icons/action_save"
+      ],
+      "given": "seed",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=assign_row_0",
+          "expect": "id=icon_picker"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=icon_search",
+          "text": "GitHub",
+          "expect": "text*=GitHub"
+        }
+      ]
+    }
+  ],
+  "seed": {
+    "description": "the test vault: password `test`, the 7 accounts of the original's aegis_plain.json (three TOTP, three HOTP, one Steam), and one group (`Work`) that no account uses",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "id=intro_next"
+      },
+      {
+        "action": "click",
+        "selector": "id=security_password"
+      },
+      {
+        "action": "click",
+        "selector": "id=intro_next"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=intro_password",
+        "text": "test"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=intro_password_confirm",
+        "text": "test"
+      },
+      {
+        "action": "click",
+        "selector": "id=intro_next"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "Deno"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "Mason"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "4SJHB4GSD43FZBAI7C2HLRJGPQ"
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "wait",
+        "selector": "id=entry_row_0"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "SPDX"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "James"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "5OM4WOOGPLQEF6UGN3CPEOOLWU"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_algo"
+      },
+      {
+        "action": "click",
+        "selector": "id=algo_sha256"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_digits",
+        "text": "7",
+        "clear": true
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_period",
+        "text": "20",
+        "clear": true
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "Airbnb"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "Elijah"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "7ELGJSGXNCCTV3O6LKJWYFV2RA"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_algo"
+      },
+      {
+        "action": "click",
+        "selector": "id=algo_sha512"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_digits",
+        "text": "8",
+        "clear": true
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_period",
+        "text": "50",
+        "clear": true
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "Issuu"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "James"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "YOOMIXWS5GN6RTBPUFFWKTW5M4"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_type"
+      },
+      {
+        "action": "click",
+        "selector": "id=type_hotp"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_counter",
+        "text": "1",
+        "clear": true
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "Air Canada"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "Benjamin"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "KUVJJOM753IHTNDSZVCNKL7GII"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_type"
+      },
+      {
+        "action": "click",
+        "selector": "id=type_hotp"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_algo"
+      },
+      {
+        "action": "click",
+        "selector": "id=algo_sha256"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_digits",
+        "text": "7",
+        "clear": true
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_counter",
+        "text": "50",
+        "clear": true
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "WWE"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "Mason"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "5VAML3X35THCEBVRLV24CGBKOY"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_type"
+      },
+      {
+        "action": "click",
+        "selector": "id=type_hotp"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_algo"
+      },
+      {
+        "action": "click",
+        "selector": "id=algo_sha512"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_digits",
+        "text": "8",
+        "clear": true
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_counter",
+        "text": "10300",
+        "clear": true
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_entry"
+      },
+      {
+        "action": "click",
+        "selector": "id=add_manual"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_issuer",
+        "text": "Boeing"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_name",
+        "text": "Sophia"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_secret",
+        "text": "JRZCL47CMXVOQMNPZR2F7J4RGI"
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "click",
+        "selector": "id=advanced_toggle"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_type"
+      },
+      {
+        "action": "click",
+        "selector": "id=type_steam"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=entry_digits",
+        "text": "5",
+        "clear": true
+      },
+      {
+        "action": "keyEvent",
+        "key": "Back"
+      },
+      {
+        "action": "click",
+        "selector": "id=entry_group"
+      },
+      {
+        "action": "click",
+        "selector": "id=group_add"
+      },
+      {
+        "action": "inputText",
+        "selector": "id=group_name_input",
+        "text": "Work"
+      },
+      {
+        "action": "click",
+        "selector": "id=group_name_ok"
+      },
+      {
+        "action": "click",
+        "selector": "id=group_clear"
+      },
+      {
+        "action": "click",
+        "selector": "id=group_save"
+      },
+      {
+        "action": "click",
+        "selector": "id=save_entry"
+      },
+      {
+        "action": "wait",
+        "selector": "id=entry_row_6",
+        "shows": "s06"
+      }
+    ],
+    "opens": "Unlock"
+  },
+  "design": {
+    "look": {
+      "type": {
+        "display": 24,
+        "title": 20,
+        "subtitle": 18,
+        "body": 16,
+        "secondary": 14,
+        "caption": 13
+      },
+      "space": {
+        "l": 16
+      },
+      "radius": {
+        "m": 4
+      },
+      "size": {
+        "icon": 24
+      }
+    }
+  },
+  "permissions": [
+    {
+      "name": "ohos.permission.FILE_ACCESS_PERSIST",
+      "reason": "to keep access to the folder or file the vault's backups are written to"
+    }
+  ]
 }

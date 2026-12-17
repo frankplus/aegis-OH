@@ -44,6 +44,34 @@ export async function pickFileToWrite(context: common.Context, name: string): Pr
   }
 }
 
+/** Let the user pick an image to read (the scanner's "Scan from image"); the URI, or '' when they cancelled. */
+export async function pickImageToRead(context: common.Context): Promise<string> {
+  const options = new picker.DocumentSelectOptions();
+  options.maxSelectNumber = 1;
+  options.fileSuffixFilters = [context.resourceManager.getStringByNameSync('picker_filter_images')];
+  const viewPicker = new picker.DocumentViewPicker(context);
+  try {
+    const uris = await viewPicker.select(options);
+    return uris.length > 0 ? uris[0] : '';
+  } catch (e) {
+    hilog.warn(DOMAIN, TAG, 'the image picker returned nothing: %{public}s', JSON.stringify(e));
+    return '';
+  }
+}
+
+/** The bytes of a file the user picked. Throws when it cannot be read. */
+export function readBinaryFile(uri: string): Uint8Array {
+  const file = fs.openSync(uri, fs.OpenMode.READ_ONLY);
+  try {
+    const stat = fs.statSync(file.fd);
+    const buffer = new ArrayBuffer(stat.size);
+    fs.readSync(file.fd, buffer);
+    return new Uint8Array(buffer);
+  } finally {
+    fs.closeSync(file);
+  }
+}
+
 /** The text of a file the user picked. Throws when it cannot be read. */
 export function readTextFile(uri: string): string {
   const file = fs.openSync(uri, fs.OpenMode.READ_ONLY);

@@ -55,6 +55,14 @@
     {
       "name": "warning_soft",
       "value": "#FBE3E4"
+    },
+    {
+      "name": "transfer_qr_background",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "transfer_qr_module",
+      "value": "#000000"
     }
   ]
 }

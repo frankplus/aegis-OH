@@ -1,18 +1,26 @@
-// Screen "EntryEditor": one account — its name, issuer, secret and note, and under Advanced its type,
-// algorithm, digits and period or counter. Save keeps it; Delete (in the overflow menu) removes it.
+// Screen "EntryEditor": one account — its icon, name, issuer, group, note and secret, and under Advanced
+// its type, algorithm, digits and period or counter. Save keeps it; Delete (in the overflow menu) removes it.
 // Keep the root id 'page_EntryEditor', the pathStack consumer and this frame (Stack > Column > AppBar, then
 // the content): the factory's walker and the navigation host rely on them. A floating button and the kit's
 // overlay parts (ConfirmDialog, ContentDialog, BottomSheet, NavDrawer) go last in the Stack.
 // Push other screens with this.pathStack.pushPathByName(<name>, <string param>).
 import { common } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { AppColors, Radius, Size, Space, Type } from '../theme/Theme';
-import { AppBar, BottomSheet, ConfirmDialog, IconButton, Icons, TextButton, TextField } from '../kit/Kit';
+import { AppColors, Space } from '../theme/Theme';
+import { AppBar, BottomSheet, ConfirmDialog, TextButton } from '../kit/Kit';
 import { AdvancedFields } from '../components/entryeditor/AdvancedFields';
+import { AdvancedHeader } from '../components/entryeditor/AdvancedHeader';
+import { EditorFields } from '../components/entryeditor/EditorFields';
+import { EditorIconBlock } from '../components/entryeditor/EditorIconBlock';
+import { EditorMenu } from '../components/entryeditor/EditorMenu';
+import { GroupDialogs } from '../components/entryeditor/GroupDialogs';
+import { IconPickerSheet } from '../components/entryeditor/IconPickerSheet';
 import { TypeChoices } from '../components/entryeditor/TypeChoices';
 import { AlgoChoices } from '../components/entryeditor/AlgoChoices';
-import { base32SecretIsValid } from '../model/Bytes';
+import { cleanSecret, isBase32Secret, numberField } from '../components/entryeditor/EntryForm';
 import { VaultEntryData } from '../model/VaultEntry';
+import { EntryDraft } from '../model/EntryDraft';
+import { IconPack, PackIcon, assignIcon, clearIcon } from '../model/IconPacks';
 import { VaultStore } from '../model/VaultStore';
 
 const DOMAIN = 0x0000;
@@ -40,13 +48,22 @@ export struct EntryEditorPage {
   @Local counter: string = '0';
   /** The entry's usage count, as the advanced section's disabled field shows it. */
   @Local usageCount: string = '0';
+  /** The groups the entry is in; the group dialog hands the chosen ones back on Save. */
+  @Local entryGroups: string[] = [];
+  @Local groupShown: boolean = false;
+  /** The icon the entry holds now: the one it came with, or the one the chooser gave it. */
+  @Local icon: string = '';
+  @Local iconMime: string = '';
+  @Local iconHash: string = '';
+  @Local iconPickerShown: boolean = false;
   @Local advancedShown: boolean = false;
   @Local typeSheetShown: boolean = false;
   @Local algoSheetShown: boolean = false;
-  @Local menuShown: boolean = false;
   @Local deleteShown: boolean = false;
   @Local resetShown: boolean = false;
   @Local errorShown: boolean = false;
+  /** What the failure dialog is about; each failing action sets its own. */
+  @Local errorTitle: ResourceStr = $r('app.string.editor_save_error');
   /** The entry as it is stored; the form's values are copied out of it and back into it on Save. */
   private entry: VaultEntryData = new VaultEntryData();
   private scroller: Scroller = new Scroller();
@@ -81,6 +98,18 @@ export struct EntryEditorPage {
       this.entry = found.copy();
     } else {
       this.entry = store.newEntry();
+      // A scanned QR code arrives as a new account, for the user to check before it enters the vault.
+      const draft = EntryDraft.take();
+      if (draft !== null) {
+        this.entry.issuer = draft.issuer;
+        this.entry.name = draft.name;
+        this.entry.secret = draft.secret;
+        this.entry.type = draft.type;
+        this.entry.algo = draft.algo;
+        this.entry.digits = draft.digits;
+        this.entry.period = draft.period;
+        this.entry.counter = draft.counter;
+      }
     }
     this.name = this.entry.name;
     this.issuer = this.entry.issuer;
@@ -92,33 +121,14 @@ export struct EntryEditorPage {
     this.period = `${this.entry.period}`;
     this.counter = `${this.entry.counter}`;
     this.usageCount = `${this.entry.usageCount}`;
-  }
-
-  // ---- the form's values ---------------------------------------------------------------------
-
-  /** The secret without the spacing a user may paste in with it, upper case as the vault stores it. */
-  private cleanSecret(text: string): string {
-    let out = '';
-    for (let i = 0; i < text.length; i++) {
-      const ch = text.charAt(i);
-      if (ch !== ' ' && ch !== '\t' && ch !== '-' && ch !== '\n') {
-        out += ch;
-      }
-    }
-    return out.toUpperCase();
-  }
-
-  /** RFC 4648 base32 (A-Z and 2-7), the only secret the original accepts. */
-  private isBase32(text: string): boolean {
-    const clean = this.cleanSecret(text);
-    if (clean.length === 0) {
-      return false;
-    }
-    return base32SecretIsValid(clean);
+    this.entryGroups = this.entry.groups.slice();
+    this.icon = this.entry.icon;
+    this.iconMime = this.entry.iconMime;
+    this.iconHash = this.entry.iconHash;
   }
 
   private secretError(): ResourceStr {
-    if (this.secret.length > 0 && !this.isBase32(this.secret)) {
+    if (this.secret.length > 0 && !isBase32Secret(this.secret)) {
       return $r('app.string.editor_secret_invalid');
     }
     return '';
@@ -126,19 +136,32 @@ export struct EntryEditorPage {
 
   /** Save is offered only for an entry the original would accept: an issuer, a name and a base32 secret. */
   private canSave(): boolean {
-    return this.name.trim().length > 0 && this.issuer.trim().length > 0 && this.isBase32(this.secret);
+    return this.name.trim().length > 0 && this.issuer.trim().length > 0 && isBase32Secret(this.secret);
   }
 
-  /** A number field's value, or its default when it is empty or out of range. */
-  private numberField(text: string, fallback: number, min: number, max: number): number {
-    const value = parseInt(text, 10);
-    if (Number.isNaN(value) || value < min || value > max) {
-      return fallback;
+  /** The groups the entry is in, as the Group row reads them: their names, or "No group" when it has none. */
+  private groupText(): ResourceStr {
+    const store = VaultStore.getInstance();
+    if (this.entryGroups.length === 0 || !store.isUnlocked()) {
+      return $r('app.string.no_group');
     }
-    return value;
+    const names: string[] = [];
+    for (const uuid of this.entryGroups) {
+      const group = store.getDb().findGroup(uuid);
+      if (group !== null) {
+        names.push(group.name);
+      }
+    }
+    if (names.length === 0) {
+      return $r('app.string.no_group');
+    }
+    return names.join(', ');
   }
 
-  // ---- the actions ---------------------------------------------------------------------------
+  private showError(title: ResourceStr): void {
+    this.errorTitle = title;
+    this.errorShown = true;
+  }
 
   /** Selecting a type resets what depends on it and swaps the period/counter field, as the original does. */
   private chooseType(next: string): void {
@@ -162,7 +185,6 @@ export struct EntryEditorPage {
     this.algo = next;
   }
 
-  /** The bottom sheet is the system's and sits at the foot of the window: put the keyboard away first. */
   private openSheet(type: boolean): void {
     this.getUIContext().getFocusController().clearFocus();
     if (type) {
@@ -170,6 +192,39 @@ export struct EntryEditorPage {
     } else {
       this.algoSheetShown = true;
     }
+  }
+
+  private openGroupSheet(): void {
+    this.getUIContext().getFocusController().clearFocus();
+    this.groupShown = true;
+  }
+
+  private openIconPicker(): void {
+    this.getUIContext().getFocusController().clearFocus();
+    this.iconPickerShown = true;
+  }
+
+  /** The chooser gave an icon: it shows on the account at once, and Save writes it into the vault. */
+  private pickIcon(pack: IconPack, icon: PackIcon): void {
+    this.errorShown = false;
+    this.iconPickerShown = false;
+    const chosen = new VaultEntryData();
+    if (!assignIcon(chosen, pack, icon)) {
+      hilog.error(DOMAIN, TAG, 'the icon of the pack could not be read');
+      this.showError($r('app.string.saving_assign_icons_error'));
+      return;
+    }
+    this.icon = chosen.icon;
+    this.iconMime = chosen.iconMime;
+    this.iconHash = chosen.iconHash;
+  }
+
+  /** The original's "Restore default icon": the account goes back to having no icon of its own. */
+  private useDefaultIcon(): void {
+    clearIcon(this.entry);
+    this.icon = this.entry.icon;
+    this.iconMime = this.entry.iconMime;
+    this.iconHash = this.entry.iconHash;
   }
 
   private toggleAdvanced(): void {
@@ -188,6 +243,7 @@ export struct EntryEditorPage {
   }
 
   private saveEntry(): void {
+    this.errorShown = false;
     if (!this.canSave()) {
       return;
     }
@@ -195,39 +251,45 @@ export struct EntryEditorPage {
     entry.name = this.name.trim();
     entry.issuer = this.issuer.trim();
     entry.note = this.note;
-    entry.secret = this.cleanSecret(this.secret);
+    entry.secret = cleanSecret(this.secret);
     entry.type = this.type;
     entry.algo = this.algo;
-    entry.digits = this.numberField(this.digits, this.type === 'steam' ? 5 : 6, 1, 10);
-    entry.period = this.numberField(this.period, 30, 1, 86400);
-    entry.counter = this.numberField(this.counter, 0, 0, MAX_COUNTER);
+    entry.digits = numberField(this.digits, this.type === 'steam' ? 5 : 6, 1, 10);
+    entry.period = numberField(this.period, 30, 1, 86400);
+    entry.counter = numberField(this.counter, 0, 0, MAX_COUNTER);
+    // What the group dialog and the icon chooser left on the screen goes into the vault with the rest.
+    entry.groups = this.entryGroups.slice();
+    entry.icon = this.icon;
+    entry.iconMime = this.iconMime;
+    entry.iconHash = this.iconHash;
     try {
       VaultStore.getInstance().put(entry);
     } catch (e) {
       hilog.error(DOMAIN, TAG, 'save failed: %{public}s', JSON.stringify(e));
-      this.errorShown = true;
+      this.showError($r('app.string.editor_save_error'));
       return;
     }
     this.leave();
   }
 
-  /** The original's "Reset usage count": the entry keeps its place in the form; only its usage goes to zero. */
   private resetUsage(): void {
+    this.errorShown = false;
     try {
       VaultStore.getInstance().resetUsageCount(this.uuid);
       this.usageCount = '0';
     } catch (e) {
       hilog.error(DOMAIN, TAG, 'resetting the usage count failed: %{public}s', JSON.stringify(e));
-      this.errorShown = true;
+      this.showError($r('app.string.editor_save_error'));
     }
   }
 
   private deleteEntry(): void {
+    this.errorShown = false;
     try {
       VaultStore.getInstance().deleteEntries([this.uuid]);
     } catch (e) {
       hilog.error(DOMAIN, TAG, 'delete failed: %{public}s', JSON.stringify(e));
-      this.errorShown = true;
+      this.showError($r('app.string.editor_save_error'));
       return;
     }
     this.leave();
@@ -238,41 +300,20 @@ export struct EntryEditorPage {
     this.pathStack.pop();
   }
 
-  // ---- the parts -----------------------------------------------------------------------------
-
   @Builder
   fields() {
-    TextField({
-      label: $r('app.string.name'),
-      text: this.name,
-      hint: this.name.trim().length === 0 ? $r('app.string.editor_required') : '',
-      eid: 'entry_name',
-      onChange: (value: string) => { this.name = value; },
-    })
-    TextField({
-      label: $r('app.string.issuer'),
-      text: this.issuer,
-      hint: this.issuer.trim().length === 0 ? $r('app.string.editor_required') : '',
-      eid: 'entry_issuer',
-      onChange: (value: string) => { this.issuer = value; },
-    })
-    TextField({
-      label: $r('app.string.note'),
-      text: this.note,
-      eid: 'entry_note',
-      onChange: (value: string) => { this.note = value; },
-    })
-    // The required line is a hint while the field is empty; once it has a value it goes (the original's
-    // helper line under a filled field would contradict it — the judge's V11).
-    TextField({
-      label: $r('app.string.secret'),
-      text: this.secret,
-      inputType: InputType.Password,
-      hint: this.secret.length === 0 ? $r('app.string.editor_secret_required') : '',
-      error: this.secretError(),
-      errorId: 'entry_secret_error',
-      eid: 'entry_secret',
-      onChange: (value: string) => { this.secret = value; },
+    EditorFields({
+      name: this.name,
+      issuer: this.issuer,
+      group: this.groupText(),
+      note: this.note,
+      secret: this.secret,
+      secretError: this.secretError(),
+      onName: (value: string) => { this.name = value; },
+      onIssuer: (value: string) => { this.issuer = value; },
+      onNote: (value: string) => { this.note = value; },
+      onSecret: (value: string) => { this.secret = value; },
+      onOpenGroup: () => { this.openGroupSheet(); },
     })
   }
 
@@ -286,42 +327,18 @@ export struct EntryEditorPage {
     })
     // The original hides Delete while the entry is new: the overflow is there only to edit one.
     if (this.uuid.length > 0) {
-      IconButton({
-        symbol: Icons.more,
-        label: $r('app.string.more_options'),
-        eid: 'editor_menu',
-        onTap: () => { this.menuShown = true; },
+      EditorMenu({
+        onEditIcon: () => { this.openIconPicker(); },
+        onResetUsage: () => { this.resetShown = true; },
+        onDefaultIcon: () => { this.useDefaultIcon(); },
+        onDelete: () => { this.deleteShown = true; },
       })
-        .bindMenu(this.menuShown, this.menu, { onDisappear: () => { this.menuShown = false; } })
     }
   }
 
-  /**
-   * The Advanced header. The kit's ListRow chevron always points right and does not show whether the
-   * section is open (the judge's V12); the original's accordion flips its arrow, so this row does too.
-   */
   @Builder
-  advancedRow() {
-    Row({ space: Space.m }) {
-      Text($r('app.string.advanced'))
-        .fontSize(Type.body)
-        .fontColor(AppColors.textPrimary)
-        .layoutWeight(1)
-      SymbolGlyph(this.advancedShown ? Icons.chevronUp : Icons.chevronDown)
-        .fontSize(Size.icon - 4)
-        .fontColor([AppColors.iconSecondary])
-    }
-    .id('advanced_toggle')
-    .width('100%')
-    .constraintSize({ minHeight: Size.row })
-    .padding({ left: Space.l, right: Space.l, top: Space.s, bottom: Space.s })
-    .backgroundColor(AppColors.surface)
-    .borderRadius(Radius.l)
-    .onClick(() => { this.toggleAdvanced(); })
-  }
-
-  @Builder
-  typeSheetBody() {    TypeChoices({
+  typeSheetBody() {
+    TypeChoices({
       selected: this.type,
       onPick: (picked: string) => { this.chooseType(picked); },
     })
@@ -336,21 +353,11 @@ export struct EntryEditorPage {
   }
 
   @Builder
-  menu() {
-    Menu() {
-      MenuItem({ content: $r('app.string.editor_reset_usage_count') })
-        .id('reset_usage_count')
-        .onClick(() => {
-          this.menuShown = false;
-          this.resetShown = true;
-        })
-      MenuItem({ content: $r('app.string.delete_entry') })
-        .id('delete_entry')
-        .onClick(() => {
-          this.menuShown = false;
-          this.deleteShown = true;
-        })
-    }
+  iconPickerBody() {
+    IconPickerSheet({
+      issuer: this.issuer,
+      onPick: (pack: IconPack, icon: PackIcon) => { this.pickIcon(pack, icon); },
+    })
   }
 
   build() {
@@ -367,8 +374,19 @@ export struct EntryEditorPage {
           })
           Scroll(this.scroller) {
             Column({ space: Space.l }) {
+              EditorIconBlock({
+                icon: this.icon,
+                iconMime: this.iconMime,
+                iconHash: this.iconHash,
+                issuer: this.issuer,
+                name: this.name,
+                onTap: () => { this.openIconPicker(); },
+              })
               this.fields()
-              this.advancedRow()
+              AdvancedHeader({
+                expanded: this.advancedShown,
+                onToggle: () => { this.toggleAdvanced(); },
+              })
               if (this.advancedShown) {
                 AdvancedFields({
                   type: this.type,
@@ -398,6 +416,21 @@ export struct EntryEditorPage {
         .width('100%')
         .height('100%')
 
+        GroupDialogs({
+          shown: this.groupShown,
+          selected: this.entryGroups,
+          onSaved: (uuids: string[]) => { this.entryGroups = uuids; },
+          onClose: () => { this.groupShown = false; },
+        })
+        BottomSheet({
+          shown: this.iconPickerShown,
+          title: $r('app.string.pick_icon'),
+          eid: 'icon_picker',
+          onClose: () => { this.iconPickerShown = false; },
+          content: () => {
+            this.iconPickerBody();
+          },
+        })
         BottomSheet({
           shown: this.typeSheetShown,
           title: $r('app.string.type'),
@@ -439,7 +472,7 @@ export struct EntryEditorPage {
         })
         ConfirmDialog({
           shown: this.errorShown,
-          title: $r('app.string.editor_save_error'),
+          title: this.errorTitle,
           showCancel: false,
           onConfirm: () => { this.errorShown = false; },
           onCancel: () => { this.errorShown = false; },

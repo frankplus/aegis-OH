@@ -361,6 +361,10 @@
       "value": "Scan from image"
     },
     {
+      "name": "scanner_hint",
+      "value": "Take a picture of a QR code with the camera, or pick an image that holds one."
+    },
+    {
       "name": "editor_required",
       "value": "Required"
     },
@@ -626,7 +630,7 @@
     },
     {
       "name": "pref_backups_versions_infinite",
-      "value": "\u221e"
+      "value": "∞"
     },
     {
       "name": "pref_backups_versions_one",
@@ -731,6 +735,290 @@
     {
       "name": "import_save_error",
       "value": "An error occurred while trying to save the vault"
+    },
+    {
+      "name": "sort",
+      "value": "Sort"
+    },
+    {
+      "name": "action_transfer",
+      "value": "Transfer"
+    },
+    {
+      "name": "title_activity_transfer",
+      "value": "Transfer entries"
+    },
+    {
+      "name": "title_activity_scan_qr",
+      "value": "Scan a QR code"
+    },
+    {
+      "name": "title_activity_manage_groups",
+      "value": "Manage groups"
+    },
+    {
+      "name": "title_activity_assign_icons",
+      "value": "Assign icons"
+    },
+    {
+      "name": "switch_camera",
+      "value": "Switch camera"
+    },
+    {
+      "name": "no_cameras_available",
+      "value": "No cameras available"
+    },
+    {
+      "name": "read_qr_error",
+      "value": "An error occurred while trying to read the QR code"
+    },
+    {
+      "name": "unable_to_generate_qrcode",
+      "value": "Unable to generate QR code"
+    },
+    {
+      "name": "unable_to_read_qrcode_file",
+      "value": "Unable to read and process QR code from file: %s."
+    },
+    {
+      "name": "unable_to_read_qrcode_files",
+      "value": "Unable to read and process some of the QR codes. Only %1$d/%2$d entries will be imported."
+    },
+    {
+      "name": "import_error_title",
+      "value": "One or more errors occurred during the import"
+    },
+    {
+      "name": "no_tokens_can_be_imported",
+      "value": "No tokens can be imported as a result"
+    },
+    {
+      "name": "import_google_auth_failure",
+      "value": "Importing Google Authenticator export failed"
+    },
+    {
+      "name": "unrelated_google_auth_batches_error",
+      "value": "Export contains information for an unrelated batch. Try importing 1 batch at a time."
+    },
+    {
+      "name": "google_qr_export_unrelated",
+      "value": "Unrelated QR code found. Try restarting the scanner."
+    },
+    {
+      "name": "google_qr_export_unexpected",
+      "value": "Expected QR code #%1$d, but scanned #%2$d instead"
+    },
+    {
+      "name": "google_auth_compatible_transfer_description",
+      "value": "Scan these QR codes with Aegis or Google Authenticator.\n\nDue to limitations of the Google Authenticator app, only TOTP & HOTP tokens that use SHA1 and produce 6-digit codes are included"
+    },
+    {
+      "name": "copy_uri",
+      "value": "Copy URI"
+    },
+    {
+      "name": "previous",
+      "value": "Previous"
+    },
+    {
+      "name": "transfer_entry_description",
+      "value": "Scan this QR code with the authenticator app you would like to transfer this entry to"
+    },
+    {
+      "name": "transfer_entry_brightness",
+      "value": "Tap the QR code to toggle full screen brightness"
+    },
+    {
+      "name": "uri_copied_to_clipboard",
+      "value": "URI copied to clipboard"
+    },
+    {
+      "name": "unable_to_copy_uri_to_clipboard",
+      "value": "Unable to copy URI to clipboard"
+    },
+    {
+      "name": "select_picture",
+      "value": "Select picture"
+    },
+    {
+      "name": "picker_filter_images",
+      "value": "Images (*.png, *.jpg, *.jpeg, *.svg)|.png,.jpg,.jpeg,.svg"
+    },
+    {
+      "name": "assign_icons",
+      "value": "Assign icons"
+    },
+    {
+      "name": "assign_groups",
+      "value": "Assign to group"
+    },
+    {
+      "name": "assign_groups_dialog_summary",
+      "value": "Select a group you wish to assign the selected entries to."
+    },
+    {
+      "name": "assign_groups_dialog_dropdown",
+      "value": "Select group"
+    },
+    {
+      "name": "remove_unused_groups",
+      "value": "Delete unused groups"
+    },
+    {
+      "name": "remove_unused_groups_description",
+      "value": "Are you sure you want to delete all groups that are not assigned to an entry?"
+    },
+    {
+      "name": "remove_group",
+      "value": "Remove group"
+    },
+    {
+      "name": "remove_group_description",
+      "value": "Are you sure you want to remove this group? Entries in this group will automatically switch to 'No group'."
+    },
+    {
+      "name": "rename_group",
+      "value": "Rename Group"
+    },
+    {
+      "name": "new_group",
+      "value": "New group…"
+    },
+    {
+      "name": "no_group",
+      "value": "No group"
+    },
+    {
+      "name": "group_name_hint",
+      "value": "Group name"
+    },
+    {
+      "name": "set_group",
+      "value": "Please enter a group name"
+    },
+    {
+      "name": "no_group_selection",
+      "value": "If an entry is not part of any group, it can be found under \"No group\"."
+    },
+    {
+      "name": "empty_group_list_title",
+      "value": "No groups found"
+    },
+    {
+      "name": "empty_group_list",
+      "value": "There are no groups to be shown. Add groups in the edit screen of an entry"
+    },
+    {
+      "name": "groups_yes",
+      "value": "Yes"
+    },
+    {
+      "name": "groups_no",
+      "value": "No"
+    },
+    {
+      "name": "groups_saving_error",
+      "value": "An error occurred while trying to save the vault"
+    },
+    {
+      "name": "action_edit_icon",
+      "value": "Edit icon"
+    },
+    {
+      "name": "action_default_icon",
+      "value": "Restore default icon"
+    },
+    {
+      "name": "saving_assign_icons_error",
+      "value": "Error assigning icons"
+    },
+    {
+      "name": "pick_icon",
+      "value": "Pick an icon"
+    },
+    {
+      "name": "icon_picker_no_packs",
+      "value": "No icon packs installed"
+    },
+    {
+      "name": "pref_google_auth_export_title",
+      "value": "Export for Google Authenticator"
+    },
+    {
+      "name": "pref_google_auth_export_descriptor",
+      "value": "Generates export QR codes compatible with Google Authenticator"
+    },
+    {
+      "name": "pref_google_auth_export_no_data",
+      "value": "No data to export"
+    },
+    {
+      "name": "discard_changes",
+      "value": "Discard changes?"
+    },
+    {
+      "name": "title_Appearance",
+      "value": "Appearance"
+    },
+    {
+      "name": "settings_appearance_summary",
+      "value": "Adjust the theme, language and other settings that affect the appearance of the app."
+    },
+    {
+      "name": "preference_manage_groups",
+      "value": "Edit groups"
+    },
+    {
+      "name": "preference_manage_groups_summary",
+      "value": "Manage and delete your groups here"
+    },
+    {
+      "name": "discard",
+      "value": "Discard"
+    },
+    {
+      "name": "discard_changes_description",
+      "value": "Your changes have not been saved"
+    },
+    {
+      "name": "title_GroupManager",
+      "value": "Manage groups"
+    },
+    {
+      "name": "title_AssignIcons",
+      "value": "Assign icons"
+    },
+    {
+      "name": "title_TransferEntries",
+      "value": "Transfer entries"
+    },
+    {
+      "name": "title_Scanner",
+      "value": "Scan a QR code"
+    },
+    {
+      "name": "error_required_field",
+      "value": "This field is required"
+    },
+    {
+      "name": "groups",
+      "value": "Groups"
+    },
+    {
+      "name": "clear",
+      "value": "Clear"
+    },
+    {
+      "name": "assign_icons_reset",
+      "value": "Reset icon"
+    },
+    {
+      "name": "assign_icons_suggested",
+      "value": "Suggested"
+    },
+    {
+      "name": "assign_icons_uncategorized",
+      "value": "Uncategorized"
     }
   ]
 }

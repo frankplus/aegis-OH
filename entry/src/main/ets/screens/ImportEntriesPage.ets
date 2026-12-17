@@ -165,7 +165,7 @@ export struct ImportEntriesPage {
         store.wipeContents();
       }
       picked = ImportSession.checkedEntries();
-      store.importEntries(picked);
+      store.importEntries(picked, ImportSession.getGroups());
     } catch (e) {
       hilog.error(DOMAIN, TAG, 'the import failed: %{public}s', JSON.stringify(e));
       this.importing = false;

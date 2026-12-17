@@ -136,6 +136,16 @@ export struct ImportExportPage {
 
   // ---- export ----------------------------------------------------------------
 
+  /**
+   * The original's `startGoogleAuthenticatorStyleExport`: the transfer screen shows the whole vault as the
+   * batch of QR codes Google Authenticator reads. It passes the accounts, not the codes: that screen builds
+   * them, as it does for the selection menu's Transfer.
+   */
+  private exportForGoogleAuth(): void {
+    const uuids = VaultStore.getInstance().getEntries().map((e) => e.uuid);
+    this.pathStack.pushPathByName('TransferEntries', JSON.stringify({ uuids: uuids, google: true }));
+  }
+
   private exportFileName(format: number, encrypt: boolean): string {
     const stamp = formatStamp(Date.now());
     if (format === FORMAT_GOOGLE_AUTH) {
@@ -278,6 +288,16 @@ export struct ImportExportPage {
                 chevron: true,
                 eid: 'export_action',
                 onTap: () => { this.exportShown = true; },
+              })
+              Divider().color(AppColors.divider)
+              // The original's `pref_google_auth_style_export`: the whole vault in the format Google
+              // Authenticator reads, as a batch of QR codes on the transfer screen.
+              ListRow({
+                title: $r('app.string.pref_google_auth_export_title'),
+                subtitle: $r('app.string.pref_google_auth_export_descriptor'),
+                chevron: true,
+                eid: 'google_auth_export',
+                onTap: () => { this.exportForGoogleAuth(); },
               })
             }
             .width('100%')

@@ -3,10 +3,14 @@ import AbilitySuite from './Ability.test';
 import IndexSuite from './Index.test';
 import OtpSuite from './Otp.test';
 import PortabilitySuite from './Portability.test';
+import QrSuite from './Qr.test';
+import Slice3Suite from './Slice3.test';
 
 export default function testsuite() {
   AbilitySuite();
   IndexSuite();
   OtpSuite();
   PortabilitySuite();
+  QrSuite();
+  Slice3Suite();
 }

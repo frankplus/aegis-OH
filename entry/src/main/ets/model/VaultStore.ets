@@ -19,6 +19,7 @@ import {
 } from './Vault';
 import { Prefs } from './Prefs';
 import { BackupManager } from './BackupManager';
+import { IconPacks } from './IconPacks';
 
 const DOMAIN = 0x0000;
 const TAG = 'VaultStore';
@@ -49,6 +50,7 @@ export class VaultStore {
     }
     this.context = context;
     Prefs.init(context);
+    IconPacks.init(context);
     // A backup location picked in an earlier run is usable again only after the grant is activated.
     BackupManager.activate();
     this.path = `${context.filesDir}/${FILENAME}`;
@@ -211,11 +213,39 @@ export class VaultStore {
   }
 
   /**
-   * Add imported entries. A duplicate of what the vault holds gets a fresh uuid and is added anyway,
-   * as the original does; a group reference the vault does not know is dropped.
+   * Add imported entries, and the groups they came with: the original's `ImportEntriesActivity.saveAndFinish`.
+   * A group an entry refers to is added unless the vault already knows a group with that name, in which case
+   * the entry is rewritten to point at the existing one; a duplicate of an entry the vault holds gets a fresh
+   * uuid and is added anyway.
    */
-  importEntries(entries: VaultEntryData[]): void {
+  importEntries(entries: VaultEntryData[], importedGroups: VaultGroupData[]): void {
     const db = this.getDb();
+    const selectedGroups: string[] = [];
+    for (const entry of entries) {
+      for (const g of entry.groups) {
+        if (!selectedGroups.includes(g)) {
+          selectedGroups.push(g);
+        }
+      }
+    }
+    for (const group of importedGroups) {
+      if (!selectedGroups.includes(group.uuid)) {
+        continue;
+      }
+      if (db.findGroup(group.uuid) !== null) {
+        continue;
+      }
+      const existing = this.findGroupByName(group.name);
+      if (existing === null) {
+        db.groups.push(group.copy());
+      } else {
+        for (const entry of entries) {
+          if (entry.groups.includes(group.uuid)) {
+            entry.groups = entry.groups.filter((g) => g !== group.uuid).concat([existing.uuid]);
+          }
+        }
+      }
+    }
     for (const entry of entries) {
       const e = entry.copy();
       if (this.isDuplicate(e)) {
@@ -226,6 +256,68 @@ export class VaultStore {
       }
       e.groups = e.groups.filter((g) => db.findGroup(g) !== null);
       db.entries.push(e);
+    }
+    this.save();
+  }
+
+  // ---- groups -----------------------------------------------------------------
+
+  findGroupByName(name: string): VaultGroupData | null {
+    for (const g of this.getDb().groups) {
+      if (g.name === name) {
+        return g;
+      }
+    }
+    return null;
+  }
+
+  /** The groups at least one entry belongs to, the original's `getUsedGroups`. */
+  getUsedGroups(): VaultGroupData[] {
+    return this.getDb().groups.filter((g) => this.getDb().entries.some((e) => e.groups.includes(g.uuid)));
+  }
+
+  /** The groups no entry belongs to, what the groups screen's "Delete unused groups" removes. */
+  getUnusedGroups(): VaultGroupData[] {
+    return this.getDb().groups.filter((g) => !this.getDb().entries.some((e) => e.groups.includes(g.uuid)));
+  }
+
+  newGroup(name: string): VaultGroupData {
+    const group = new VaultGroupData();
+    group.uuid = util.generateRandomUUID(true);
+    group.name = name;
+    return group;
+  }
+
+  /** Add a group that no entry refers to yet (the editor's and the assign dialog's "new group"). */
+  addGroup(group: VaultGroupData): void {
+    this.getDb().groups.push(group);
+    this.save();
+  }
+
+  /** The groups screen's Save: the whole list, in the order the user arranged it. */
+  replaceGroups(groups: VaultGroupData[]): void {
+    this.getDb().groups = groups;
+    this.save();
+  }
+
+  /** Removing a group takes it off every entry, which the original's "Remove group" says it will. */
+  removeGroup(uuid: string): void {
+    const db = this.getDb();
+    db.groups = db.groups.filter((g) => g.uuid !== uuid);
+    for (const entry of db.entries) {
+      entry.groups = entry.groups.filter((g) => g !== uuid);
+    }
+    this.save();
+  }
+
+  /** The assign dialogs: the selected entries go into `groups` and leave every other group. */
+  setEntryGroups(uuids: string[], groups: string[]): void {
+    const db = this.getDb();
+    for (const uuid of uuids) {
+      const entry = db.findEntry(uuid);
+      if (entry !== null) {
+        entry.groups = groups.slice();
+      }
     }
     this.save();
   }
