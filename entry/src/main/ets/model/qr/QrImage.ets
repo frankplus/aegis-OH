@@ -30,13 +30,14 @@ export async function decodeQrFromImageUri(uri: string): Promise<string | null> 
   // descriptor. The descriptor stays open until the pixels have been read.
   let file: fs.File | null = null;
   try {
-    file = fs.openSync(uri, fs.OpenMode.READ_ONLY);
+    file = await fs.open(uri, fs.OpenMode.READ_ONLY);
   } catch (e) {
     hilog.warn(DOMAIN, TAG, 'the image could not be opened: %{public}s', JSON.stringify(e));
     return null;
   }
+  let source: image.ImageSource | null = null;
   try {
-    const source = image.createImageSource(file.fd);
+    source = image.createImageSource(file.fd);
     const info = await source.getImageInfo();
     const width = info.size.width;
     const height = info.size.height;
@@ -46,9 +47,19 @@ export async function decodeQrFromImageUri(uri: string): Promise<string | null> 
     }
     const options: image.DecodingOptions = { desiredPixelFormat: image.PixelMapFormat.RGBA_8888 };
     const pixelMap = await source.createPixelMap(options);
-    const rowBytes = pixelMap.getBytesNumberPerRow();
-    const buffer = new ArrayBuffer(rowBytes * height);
-    await pixelMap.readPixelsToBuffer(buffer);
+    let rowBytes: number;
+    let buffer: ArrayBuffer;
+    try {
+      rowBytes = pixelMap.getBytesNumberPerRow();
+      buffer = new ArrayBuffer(rowBytes * height);
+      await pixelMap.readPixelsToBuffer(buffer);
+    } finally {
+      try {
+        await pixelMap.release();
+      } catch (e) {
+        hilog.warn(DOMAIN, TAG, 'releasing the pixels failed: %{public}s', JSON.stringify(e));
+      }
+    }
     const bytes = new Uint8Array(buffer);
     let gray: Uint8Array;
     if (rowBytes === width * 4) {
@@ -70,8 +81,15 @@ export async function decodeQrFromImageUri(uri: string): Promise<string | null> 
     hilog.warn(DOMAIN, TAG, 'reading the image failed: %{public}s', JSON.stringify(e));
     return null;
   } finally {
+    if (source !== null) {
+      try {
+        await source.release();
+      } catch (e) {
+        hilog.warn(DOMAIN, TAG, 'releasing the image failed: %{public}s', JSON.stringify(e));
+      }
+    }
     try {
-      fs.closeSync(file);
+      await fs.close(file);
     } catch (e) {
       // already closed
     }

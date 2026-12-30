@@ -11,25 +11,42 @@ import { base64Decode } from '../../model/Base64';
 const DOMAIN = 0x0000;
 const TAG = 'EntryIcon';
 
+// Rows with the same icon must wait for the first writer to close the file.
+const pendingIcons: Map<string, Promise<string>> = new Map<string, Promise<string>>();
+
 /** The file the entry's icon is cached in; '' when the entry has no icon. */
-export function cachedIconPath(context: common.Context, icon: string, iconMime: string,
-  iconHash: string): string {
+export async function cachedIconPath(context: common.Context, icon: string, iconMime: string,
+  iconHash: string): Promise<string> {
   if (icon.length === 0) {
     return '';
   }
   const ext = iconMime === 'image/svg+xml' ? 'svg' : (iconMime === 'image/png' ? 'png' : 'jpg');
   const dir = `${context.filesDir}/icon_cache`;
   const path = `${dir}/${iconHash.length > 0 ? iconHash : 'icon'}.${ext}`;
+  const pending = pendingIcons.get(path);
+  if (pending !== undefined) {
+    return pending;
+  }
+  const task: Promise<string> = cacheIcon(dir, path, icon);
+  pendingIcons.set(path, task);
   try {
-    if (fs.accessSync(path)) {
+    return await task;
+  } finally {
+    pendingIcons.delete(path);
+  }
+}
+
+async function cacheIcon(dir: string, path: string, icon: string): Promise<string> {
+  try {
+    if (await fs.access(path)) {
       return path;
     }
-    fs.mkdirSync(dir, true);
-    const file = fs.openSync(path, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
+    await fs.mkdir(dir, true);
+    const file: fs.File = await fs.open(path, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
     try {
-      fs.writeSync(file.fd, base64Decode(icon).buffer as ArrayBuffer);
+      await fs.write(file.fd, base64Decode(icon).buffer as ArrayBuffer);
     } finally {
-      fs.closeSync(file);
+      await fs.close(file);
     }
     return path;
   } catch (e) {
@@ -51,6 +68,8 @@ export struct EntryIcon {
   @Param eid: string = '';
   @Local pixel: PixelMap | undefined = undefined;
 
+  private loadId: number = 0;
+
   aboutToAppear(): void {
     this.load();
   }
@@ -61,10 +80,14 @@ export struct EntryIcon {
   }
 
   private async load(): Promise<void> {
+    const id: number = ++this.loadId;
     let source = this.path;
     if (source.length === 0 && this.icon.length > 0) {
       const context = this.getUIContext().getHostContext() as common.Context;
-      source = cachedIconPath(context, this.icon, this.iconMime, this.iconHash);
+      source = await cachedIconPath(context, this.icon, this.iconMime, this.iconHash);
+      if (id !== this.loadId) {
+        return;
+      }
     }
     if (source.length === 0) {
       this.pixel = undefined;
@@ -72,12 +95,19 @@ export struct EntryIcon {
     }
     try {
       const imageSource = image.createImageSource(source);
-      this.pixel = await imageSource.createPixelMap({
+      const pixel: PixelMap = await imageSource.createPixelMap({
         desiredSize: { width: this.dim, height: this.dim },
       });
+      if (id !== this.loadId) {
+        await pixel.release();
+        return;
+      }
+      this.pixel = pixel;
     } catch (e) {
       hilog.error(DOMAIN, TAG, 'an icon could not be read: %{public}s', JSON.stringify(e));
-      this.pixel = undefined;
+      if (id === this.loadId) {
+        this.pixel = undefined;
+      }
     }
   }
 

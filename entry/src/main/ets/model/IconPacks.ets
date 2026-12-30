@@ -333,7 +333,7 @@ export class IconPacks {
       IconPacks.removeDir(tmp);
       fs.mkdirSync(tmp, true);
       await zlib.decompressFile(zipPath, tmp);
-      const defText = fs.readTextSync(`${tmp}/${PACK_DEF}`);
+      const defText: string = await fs.readText(`${tmp}/${PACK_DEF}`);
       const pack = parsePack(defText, tmp);
       if (pack === null || pack.uuid.length === 0 || pack.version <= 0) {
         result.status = 'error';
